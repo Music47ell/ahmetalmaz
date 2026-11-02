@@ -1,34 +1,27 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import GoodreadsStats from './GoodreadsStats'
+import OpenLibraryStats from './OpenLibraryStats'
 import BooksRead from './BooksRead'
 
 const BooksStats = () => {
 	const [stats, setStats] = useState<{
-		accountAgeYears: number
 		totalBooks: number
-		totalPages: number
-		totalWords: number
-		totalDaysReading: number
 		uniqueAuthors: number
+		lastReadAt: string | null
 	}>({
-		accountAgeYears: 0,
 		totalBooks: 0,
-		totalPages: 0,
-		totalWords: 0,
-		totalDaysReading: 0,
 		uniqueAuthors: 0,
+		lastReadAt: null,
 	})
 
 	const [books, setBooks] = useState<
 		{
 			title: string
-			link: string
-			readDate: string
-			rating: number
 			author: string
+			link: string
 			poster: string
+			readDate: string
 		}[]
 	>([])
 
@@ -36,8 +29,8 @@ const BooksStats = () => {
 		const fetchData = async () => {
 			try {
 				const [statsRes, booksRes] = await Promise.all([
-					fetch('/api/goodreads/stats'),
-					fetch('/api/goodreads/books-read'),
+					fetch('/api/openlibrary/stats'),
+					fetch('/api/openlibrary/books-read'),
 				])
 
 				if (statsRes.ok && booksRes.ok) {
@@ -62,22 +55,29 @@ const BooksStats = () => {
 			<div className="border border-dracula-dracula px-4 py-3 flex items-center justify-between">
 				<h2 className="uppercase font-semibold tracking-wide">Books Stats</h2>
 				<span className="text-xs text-yellow-400 tracking-wider whitespace-nowrap flex items-center">
-					<svg
-						role="img"
-						viewBox="0 0 24 24"
-						xmlns="http://www.w3.org/2000/svg"
-						className="h-6 w-6"
+					<a
+						href="https://openlibrary.org"
+						target="_blank"
+						rel="noopener noreferrer"
+						title="Data from Open Library, an Internet Archive project"
 					>
-						<title>Powered by Goodreads</title>
-						<path
-							fill="#FFFFFF"
-							d="M17.346.026c.422-.083.859.037 1.179.325.346.284.55.705.557 1.153-.023.457-.247.88-.612 1.156l-2.182 1.748a.601.601 0 0 0-.255.43.52.52 0 0 0 .11.424 5.886 5.886 0 0 1 .832 6.58c-1.394 2.79-4.503 3.99-7.501 2.927a.792.792 0 0 0-.499-.01c-.224.07-.303.18-.453.383l-.014.02-.941 1.254s-.792.985.457.935c3.027-.119 3.817-.119 5.439-.01 2.641.18 3.806 1.903 3.806 3.275 0 1.623-1.036 3.383-3.809 3.383a117.46 117.46 0 0 0-5.517-.03c-.31.005-.597.013-.835.02-.228.006-.41.011-.52.011-.712 0-1.648-.186-1.66-1.068-.008-.729.624-1.12 1.11-1.172.43-.045.815.007 1.24.064.252.034.518.07.815.088.185.011.366.025.552.038.53.038 1.102.08 1.926.087.427.005.759.01 1.025.015.695.012.941.016 1.28-.015 1.248-.112 1.832-.61 1.832-1.376 0-.805-.584-1.264-1.698-1.414-1.564-.213-2.33-.163-3.72-.074a87.66 87.66 0 0 1-1.669.095c-.608.029-2.449.026-2.682-1.492-.053-.416-.073-1.116.807-2.325l.75-1.003c.36-.49.582-.898.053-1.559 0 0-.39-.468-.52-.638-1.215-1.587-1.512-4.08-.448-6.114 1.577-3.011 5.4-4.26 8.37-2.581.253.143.438.203.655.163.201-.032.27-.167.363-.344.02-.04.042-.082.067-.126.004-.01.241-.465.535-1.028l.734-1.41a1.493 1.493 0 0 1 1.041-.785ZM9.193 13.243c1.854.903 3.912.208 5.254-2.47 1.352-2.699.827-5.11-1.041-6.023C10.918 3.537 8.81 5.831 8.017 7.41c-1.355 2.698-.717 4.886 1.147 5.818Z"
-						/>
-					</svg>
+						<svg
+							role="img"
+							viewBox="0 0 24 24"
+							xmlns="http://www.w3.org/2000/svg"
+							className="h-6 w-6"
+						>
+							<title>Internet Archive</title>
+							<path
+								fill="#666666"
+								d="M22.667 22.884V24H1.333v-1.116zm-.842-1.675v1.396H2.175v-1.396zM4.233 6.14l.234.118.118 1.882.117 3.058v2.941l-.117 3.666-.02 2.47-.332.098H3.062l-.352-.098-.136-2.47-.118-3.646v-2.941l.118-3.078.107-1.892.244-.107zm16.842 0l.235.118.117 1.882.117 3.058v2.941l-.117 3.666-.02 2.47-.332.098h-1.171l-.352-.098-.137-2.47-.117-3.646v-2.941l.117-3.078.108-1.892.244-.107zm-11.79 0l.235.118.117 1.882.117 3.058v2.941l-.117 3.666-.02 2.47-.331.098H8.114l-.352-.098-.136-2.47-.117-3.646v-2.941l.117-3.078.107-1.892.244-.107zm6.457 0l.234.118.117 1.882.118 3.058v2.941l-.118 3.666-.019 2.47-.332.098H14.57l-.351-.098-.137-2.47-.117-3.646v-2.941l.117-3.078.108-1.892.244-.107zm6.083-2.511V5.58H2.175V3.628zM11.798 0l10.307 2.347-.413.723H1.951l-.618-.587Z"
+							/>
+						</svg>
+					</a>
 				</span>
 			</div>
 
-			<GoodreadsStats stats={stats} />
+			<OpenLibraryStats stats={stats} />
 
 			<div className="border border-dracula-dracula px-4 py-2">
 				<h2 className="uppercase">Recently Read Books</h2>

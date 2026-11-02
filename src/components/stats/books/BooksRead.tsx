@@ -2,16 +2,17 @@ import type React from 'react'
 
 interface Book {
 	title: string
-	link: string
-	readDate: string
-	rating: number
 	author: string
+	link: string
 	poster: string
+	readDate: string
 }
 
 interface BooksReadProps {
 	books: Book[]
 }
+
+const PLACEHOLDER_IMAGE = '/images/others/black-square.png'
 
 const BooksRead: React.FC<BooksReadProps> = ({ books }) => {
 	if (!books.length) {
@@ -32,21 +33,25 @@ const BooksRead: React.FC<BooksReadProps> = ({ books }) => {
 					rel="noopener noreferrer"
 					className="relative flex items-center gap-5 overflow-hidden p-4"
 				>
-					{book.poster ? (
-						<img
-							src={book.poster}
-							alt={book.title}
-							className="h-40 w-28 object-cover"
-							loading="lazy"
-						/>
-					) : (
-						<div className="h-32 w-32 animate-pulse bg-white" />
-					)}
+					<img
+						src={book.poster || PLACEHOLDER_IMAGE}
+						alt={book.title}
+						className="h-40 w-28 object-cover"
+						loading="lazy"
+						onError={(event) => {
+							const img = event.currentTarget
+							if (img.getAttribute('src') !== PLACEHOLDER_IMAGE) {
+								img.src = PLACEHOLDER_IMAGE
+							}
+						}}
+					/>
 					<div className="flex flex-col">
 						<p className="text-base font-semibold text-dracula-cullen md:text-xl">
 							{book.title}
 						</p>
-						<p className="text-xs text-yellow-400">Rating: {book.rating} ★</p>
+						{book.author && (
+							<p className="text-sm text-dracula-cullen/80">{book.author}</p>
+						)}
 					</div>
 				</a>
 			))}
