@@ -1,43 +1,51 @@
-import { getDb } from '../db'
-
-const SITE_HOSTS = ['ahmetalmaz.com', 'www.ahmetalmaz.com']
+import { ensureSchema, getDb } from '../db'
+import type { PageViewPayload } from './payload'
 
 const removeTrailingSlash = (v: string) =>
 	v === '/' ? '/' : v.replace(/\/+$/, '')
 
-export interface PageViewPayload {
-	title?: string
-	slug?: string
-	referrer?: string
+/**
+ * Astro's `security.checkOrigin` already rejects a POST whose `Origin` is not exactly
+ * the page's own origin, so the endpoint only ever receives first-party requests.
+ * Re-check here so the guarantee does not depend on a single config flag.
+ */
+const isSameOriginRequest = (request: Request, siteUrl: URL): boolean => {
+	const origin = request.headers.get('origin')
+	// `sendBeacon`/`fetch(keepalive)` always send `Origin`; a request without one is
+	// not a browser navigation and must prove itself with a same-host referrer.
+	if (origin === null) {
+		const referer = request.headers.get('referer')
+		if (referer === null) return false
+		try {
+			return new URL(referer).origin === siteUrl.origin
+		} catch {
+			return false
+		}
+	}
+	try {
+		return new URL(origin).origin === siteUrl.origin
+	} catch {
+		return false
+	}
 }
 
 export async function insertPageView(
 	context: APIContext,
 	payload: PageViewPayload,
 ): Promise<void> {
-	const origin = context.request.headers.get('origin')
-	if (origin && !SITE_HOSTS.includes(new URL(origin).host)) {
+	if (
+		!isSameOriginRequest(context.request, context.site ?? new URL(context.url))
+	) {
 		throw new Error('bad origin')
-	}
-	if (origin === undefined) {
-		// sendBeacon same-origin may omit Origin; fall back to referer check
-		const referer = context.request.headers.get('referer')
-		if (referer) {
-			try {
-				const host = new URL(referer).host
-				if (!SITE_HOSTS.includes(host) && !host.endsWith('.localhost')) {
-					throw new Error('bad referer')
-				}
-			} catch (e) {
-				if (e instanceof Error && e.message.startsWith('bad ')) throw e
-				throw new Error('bad referer')
-			}
-		}
 	}
 
 	const cf = context.request.cf ?? {}
 	const hdr = (k: string) => context.request.headers.get(k)
-	const country = cf.country ?? hdr('cf-ipcountry') ?? 'Unknown'
+	// Cloudflare/Tunnel headers are user controlled, so sanitize them before use.
+	const country = String(cf.country ?? hdr('cf-ipcountry') ?? 'Unknown')
+		.toUpperCase()
+		.replace(/[^A-Z]/g, '')
+		.slice(0, 2)
 	const city =
 		String(cf.city ?? hdr('cf-ipcity') ?? 'Unknown').replace(
 			/[^a-zA-Z ]/g,
@@ -48,20 +56,27 @@ export async function insertPageView(
 				.map((c) => String.fromCodePoint(127397 + c.charCodeAt(0)))
 				.join('')
 		: 'Unknown'
-	const latitude = Number(cf.latitude ?? hdr('cf-iplatitude')) || null
-	const longitude = Number(cf.longitude ?? hdr('cf-iplongitude')) || null
+	const lat = Number.parseFloat(
+		String(cf.latitude ?? hdr('cf-iplatitude') ?? ''),
+	)
+	const lng = Number.parseFloat(
+		String(cf.longitude ?? hdr('cf-iplongitude') ?? ''),
+	)
+	const latitude = Number.isFinite(lat) && Math.abs(lat) <= 90 ? lat : null
+	const longitude = Number.isFinite(lng) && Math.abs(lng) <= 180 ? lng : null
 
 	const db = await getDb()
+	await ensureSchema()
 	await db.execute({
 		sql: `INSERT INTO analytics (timestamp, title, slug, referrer, flag, country, city, latitude, longitude)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		args: [
 			Date.now(),
-			String(payload.title ?? '').slice(0, 512),
-			removeTrailingSlash(String(payload.slug ?? '')).slice(0, 256),
-			String(payload.referrer ?? '').slice(0, 1024),
+			payload.title.slice(0, 512),
+			removeTrailingSlash(payload.slug).slice(0, 256),
+			payload.referrer.slice(0, 1024),
 			flag,
-			country.slice(0, 64),
+			String(country).slice(0, 64),
 			city.slice(0, 128),
 			latitude,
 			longitude,
@@ -123,7 +138,7 @@ export async function getSlugViews(slug: string) {
 		path = slug
 	}
 	if (!path.startsWith('/')) {
-		path = `/blog/${path}`
+		path = `/${path}`
 	}
 	path = removeTrailingSlash(path)
 	const res = await db.execute({
@@ -146,14 +161,15 @@ export async function getCityViews(): Promise<CityViews[]> {
 	const res = await db.execute({
 		sql: `SELECT city, MAX(country) AS country, AVG(latitude) AS latitude,
 			AVG(longitude) AS longitude, COUNT(*) AS total
-			FROM analytics WHERE slug != '' AND slug != '/'
-			GROUP BY city HAVING latitude IS NOT NULL ORDER BY total DESC`,
+			FROM analytics
+			WHERE slug != '' AND slug != '/' AND latitude IS NOT NULL AND longitude IS NOT NULL
+			GROUP BY city ORDER BY total DESC`,
 	})
 	return res.rows.map((r) => ({
 		city: String(r.city),
 		country: String(r.country),
-		latitude: Number(r.latitude),
-		longitude: Number(r.longitude),
-		total: Number(r.total),
+		latitude: Number(r.latitude) || 0,
+		longitude: Number(r.longitude) || 0,
+		total: Number(r.total) || 0,
 	}))
 }

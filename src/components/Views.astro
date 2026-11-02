@@ -7,56 +7,62 @@ export interface Props {
 
 const { slug } = Astro.props
 const shouldTrack = Astro.props.TrackViews ?? Astro.props.trackViews ?? false
+
+// The database stores the path the browser reports in `window.location.pathname`.
+const path = slug.startsWith('/') ? slug : `/blog/${slug}`
 ---
 
 <span
 	class="shrink-0"
-	data-slug={slug}
+	data-views-path={path}
 	data-track={shouldTrack ? 'true' : 'false'}
->0</span>
+>—</span>
 
 <script>
-	const spans = document.querySelectorAll<HTMLSpanElement>('span[data-slug]')
+	const spans = document.querySelectorAll<HTMLSpanElement>('span[data-views-path]')
 
 	for (const span of spans) {
-		const slug = span.getAttribute('data-slug')
+		const path = span.getAttribute('data-views-path')
 		const shouldTrackViews = span.getAttribute('data-track') === 'true'
 
 		let fetched = false
 		let mounted = true
 
-		const fetchViews = async (): Promise<number> => {
+		const fetchViews = async (): Promise<number | null> => {
+			if (!path) return null
 			try {
+				// Passed as a query parameter so the path is not decoded by the router.
 				const res = await fetch(
-					`/api/analytics/slug/%2Fblog%2F${encodeURIComponent(slug ?? '')}?t=${Date.now()}`,
-					{
-						method: 'GET',
-						headers: { 'Content-Type': 'application/json' },
-						cache: 'no-store',
-					},
+					`/api/analytics/views?path=${encodeURIComponent(path)}&t=${Date.now()}`,
+					{ method: 'GET', cache: 'no-store', credentials: 'same-origin' },
 				)
+				if (!res.ok) return null
 				const data = await res.json()
-				return Number(data.count) || 0
+				const count = Number(data?.count)
+				return Number.isFinite(count) ? count : null
 			} catch {
-				return 0
+				return null
 			}
+		}
+
+		const render = (views: number) => {
+			span.textContent = String(views)
+			span.setAttribute('data-views', String(views))
 		}
 
 		const loadViews = async () => {
 			const firstViews = await fetchViews()
-			if (!mounted || !slug) return
-			span.textContent = String(firstViews)
-			span.setAttribute('data-views', String(firstViews))
+			if (!mounted || firstViews === null) return
+			render(firstViews)
 
 			if (!shouldTrackViews) return
 
+			// The page view is recorded on load; refresh once so the reader sees it counted.
 			window.setTimeout(async () => {
 				const nextViews = await fetchViews()
-				if (!mounted) return
+				if (!mounted || nextViews === null) return
 				const current = Number(span.getAttribute('data-views')) || 0
-				const views = Math.max(current, nextViews)
-				span.textContent = String(views)
-				span.setAttribute('data-views', String(views))
+				render(Math.max(current, nextViews))
 			}, 1600)
 		}
 

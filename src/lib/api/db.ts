@@ -1,7 +1,26 @@
-import { createClient, type Client } from '@libsql/client'
+import { type Client, createClient } from '@libsql/client'
 import { getTursoAuthToken, getTursoDatabaseUrl } from './env'
 
 let clientPromise: Promise<Client> | null = null
+let schemaPromise: Promise<void> | null = null
+
+const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS analytics (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	timestamp INTEGER NOT NULL,
+	title TEXT NOT NULL DEFAULT '',
+	slug TEXT NOT NULL DEFAULT '',
+	referrer TEXT NOT NULL DEFAULT '',
+	flag TEXT NOT NULL DEFAULT 'Unknown',
+	country TEXT NOT NULL DEFAULT 'Unknown',
+	city TEXT NOT NULL DEFAULT 'Unknown',
+	latitude REAL,
+	longitude REAL
+)`
+
+const CREATE_TIMESTAMP_INDEX =
+	'CREATE INDEX IF NOT EXISTS analytics_timestamp_idx ON analytics (timestamp)'
+const CREATE_SLUG_INDEX =
+	'CREATE INDEX IF NOT EXISTS analytics_slug_idx ON analytics (slug)'
 
 export const getDb = (): Promise<Client> => {
 	if (!clientPromise) {
@@ -17,4 +36,24 @@ export const getDb = (): Promise<Client> => {
 		})
 	}
 	return clientPromise
+}
+
+/**
+ * Makes sure the `analytics` table exists. Safe to call on every request: it only
+ * hits the database the first time it succeeds per process.
+ */
+export const ensureSchema = (): Promise<void> => {
+	if (!schemaPromise) {
+		schemaPromise = (async () => {
+			const db = await getDb()
+			await db.batch(
+				[CREATE_TABLE, CREATE_TIMESTAMP_INDEX, CREATE_SLUG_INDEX],
+				'write',
+			)
+		})()
+		schemaPromise.catch(() => {
+			schemaPromise = null
+		})
+	}
+	return schemaPromise
 }

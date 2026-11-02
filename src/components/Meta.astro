@@ -256,16 +256,48 @@ const sameAs = siteMetadata.socials.map((social) => social.url)
 
 {isProduction ? (
 	<script is:inline define:vars={{ title: Astro.props?.title ?? '' }}>
-		setTimeout(function () {
-			navigator.sendBeacon(
-				'/api/correct-horse-battery-staple',
-				JSON.stringify({
-					title,
+		// Register the view as soon as the page is interactive. Deferring it to a
+		// long timer means in-page navigation or a closed tab silently drops it.
+		(function () {
+			var sent = false
+
+			function send() {
+				if (sent) return
+				sent = true
+				var body = JSON.stringify({
+					title: title,
 					slug: window.location.pathname,
-					referrer: document.referrer === window.location.origin + '/' ? '' : document.referrer,
-				}),
-			)
-		}, 10000)
+					referrer:
+						document.referrer === window.location.origin + '/'
+							? ''
+							: document.referrer,
+				})
+
+				try {
+					var beaconSent = navigator.sendBeacon(
+						'/api/correct-horse-battery-staple',
+						new Blob([body], { type: 'application/json' }),
+					)
+					if (beaconSent) return
+				} catch {}
+
+				fetch('/api/correct-horse-battery-staple', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: body,
+					credentials: 'same-origin',
+					keepalive: true,
+				}).catch(function () {})
+			}
+
+			if (document.readyState === 'complete') {
+				send()
+			} else {
+				window.addEventListener('load', send, { once: true })
+				// Never let a slow subresource hold the beacon back.
+				window.setTimeout(send, 5000)
+			}
+		})()
 	</script>
 ) : null}
 

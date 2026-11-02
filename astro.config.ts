@@ -45,16 +45,6 @@ export default defineConfig({
 				access: 'secret',
 				optional: true,
 			}),
-			TRAKT_CLIENT_ID: envField.string({
-				context: 'server',
-				access: 'secret',
-				optional: true,
-			}),
-			TMDB_API_TOKEN: envField.string({
-				context: 'server',
-				access: 'secret',
-				optional: true,
-			}),
 			STEAM_API_KEY: envField.string({
 				context: 'server',
 				access: 'secret',
@@ -66,11 +56,6 @@ export default defineConfig({
 				optional: true,
 			}),
 			MONKEYTYPE_API_KEY: envField.string({
-				context: 'server',
-				access: 'secret',
-				optional: true,
-			}),
-			MONKEYTYPE_USERNAME: envField.string({
 				context: 'server',
 				access: 'secret',
 				optional: true,
@@ -95,12 +80,14 @@ export default defineConfig({
 				access: 'secret',
 				optional: true,
 			}),
-			GOODREADS_READ_FEED: envField.string({
-				context: 'server',
-				access: 'secret',
-				optional: true,
-			}),
 		},
+	},
+
+	security: {
+		// Only trust X-Forwarded-Proto/Host from the tunnel in front of the container,
+		// so Astro.url (and the same-origin check) sees the real public origin instead
+		// of the internal host localhost:4321. Never trust a made-up origin.
+		allowedDomains: [{ protocol: 'https', hostname: 'ahmetalmaz.com' }],
 	},
 
 	build: {
