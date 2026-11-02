@@ -17,12 +17,11 @@ const siteMetadata = {
 	],
 	NavLinks: [
 		{ title: 'Home', href: '/', activePath: /^\/$/ },
-		{ title: 'Blog', href: '/blog', activePath: /^\/blog*/ },
-		{ title: 'Stats', href: '/stats', activePath: /^\/stats*/ },
+		{ title: 'Blog', href: '/blog', activePath: /^\/blog/ },
+		{ title: 'Stats', href: '/stats', activePath: /^\/stats/ },
 		{
 			title: 'Resume',
 			href: 'https://ahmetalmaz.com/ahmetalmaz-resume.pdf',
-			activePath: /^\/resume*/,
 		},
 	],
 	social: [
