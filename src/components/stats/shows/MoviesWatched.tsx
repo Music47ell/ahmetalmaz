@@ -15,14 +15,12 @@ interface WatchedMoviesProps {
 const WatchedMovies: React.FC<WatchedMoviesProps> = ({ movies }) => {
 	if (!movies.length) {
 		return (
-			<div className="flex justify-center items-center py-10">
-				<div className="border-t-4 border-dracula-dracula border-solid w-16 h-16 rounded-full animate-spin" />
-			</div>
+			<p className="px-5 py-6 text-sm text-ink-mute">No movies recorded yet.</p>
 		)
 	}
 
 	return (
-		<div className="grid gap-2 py-2 md:grid-cols-2 border border-dracula-dracula">
+		<div className="grid gap-2 py-2 md:grid-cols-2 border border-line">
 			{movies.map((movie) => (
 				<a
 					key={`${movie.title}-${movie.poster}-${movie.url}`}
@@ -44,13 +42,11 @@ const WatchedMovies: React.FC<WatchedMoviesProps> = ({ movies }) => {
 						<div className="h-32 w-32 animate-pulse bg-white" />
 					)}
 					<div>
-						<p className="origin-left text-base font-semibold text-dracula-cullen md:text-xl">
+						<p className="origin-left text-base font-semibold text-ink md:text-xl">
 							{movie.title}
 						</p>
 						{movie.rating !== null && (
-							<p className="text-xs text-dracula-marcelin">
-								Rating: {movie.rating} ♥
-							</p>
+							<p className="text-xs text-accent">Rating: {movie.rating} ♥</p>
 						)}
 					</div>
 				</a>

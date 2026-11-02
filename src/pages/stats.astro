@@ -5,5 +5,20 @@ import siteMetadata from '../data/siteMetadata'
 ---
 
 <BaseLayout title="Stats" excerpt={siteMetadata.description} slug="/stats">
-	<StatsData />
+	<section class="shell pt-16 pb-10 md:pt-24">
+		<p class="eyebrow">Live numbers</p>
+		<h1
+			class="mt-4 max-w-3xl text-balance font-display text-5xl leading-[1.02] tracking-[-0.02em] text-ink md:text-7xl"
+		>
+			Stats from a server I own.
+		</h1>
+		<p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft">
+			Page views, records played, code typed and games finished. All of it comes
+			from APIs on my own host, not a third-party dashboard.
+		</p>
+	</section>
+
+	<div class="shell pb-24 md:pb-32">
+		<StatsData />
+	</div>
 </BaseLayout>

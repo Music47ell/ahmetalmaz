@@ -16,23 +16,21 @@ type TopLanguagesProps = {
 const TopLanguages: React.FC<TopLanguagesProps> = ({ topLanguages }) => {
 	if (!topLanguages.length) {
 		return (
-			<div className="flex justify-center items-center py-10">
-				<div className="border-t-4 border-dracula-dracula border-solid w-16 h-16 rounded-full animate-spin" />
-			</div>
+			<p className="px-5 py-6 text-sm text-ink-mute">
+				No language data recorded yet.
+			</p>
 		)
 	}
 
 	return (
-		<div className="flex flex-col border border-dracula-dracula shadow-lg">
+		<div className="flex flex-col">
 			{topLanguages.map((language) => (
 				<div
 					key={language.name}
-					className="flex flex-col p-4 border-b border-dracula-dracula"
+					className="flex flex-col p-4 border-b border-line"
 				>
 					<div className="flex flex-col w-full">
-						<p className="text-lg font-semibold text-dracula-cullen">
-							{language.name}
-						</p>
+						<p className="text-lg font-semibold text-ink">{language.name}</p>
 						<p className="text-xs text-neutral-400">Level {language.level}</p>
 						<p className="text-xs text-neutral-400">
 							XP {displayNumbers.format(language.xps)}

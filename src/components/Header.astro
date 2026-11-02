@@ -1,81 +1,118 @@
 ---
 import siteMetadata from '../data/siteMetadata'
-import { Image } from 'astro:assets'
-import quotes from '../data/quotes/index.json'
 
-const randomQuote = quotes[Math.floor(Math.random() * quotes.length)] ?? null
+const navLinks = siteMetadata.NavLinks
+const currentPath = Astro.url.pathname
+const isActive = (activePath?: RegExp) =>
+	activePath ? activePath.test(currentPath) : false
 ---
 
-<div
-	class="flex flex-col md:flex-row items-center p-6 print:border-b print:border-dracula-dracula space-y-4 md:space-y-0 md:space-x-4"
+<header
+	class="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md print:hidden"
+	data-site-header
 >
-	<div class="relative group w-[120px] h-[120px]">
-		<Image
-			src={siteMetadata.avatar}
-			alt={siteMetadata.name}
-			height="120"
-			width="120"
-			class="absolute top-0 left-0 transition-opacity duration-300 group-hover:opacity-0"
-		/>
-		<Image
-			src={siteMetadata.altAvatar}
-			alt="Doom Face"
-			height="120"
-			width="120"
-			data-snake-trigger="alt-avatar"
-			class="absolute top-0 left-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-		/>
+	<div class="shell flex h-16 items-center justify-between gap-6">
+		<a
+			href="/"
+			class="group flex items-center gap-3 text-ink no-underline"
+			aria-label={`${siteMetadata.name}, home`}
+		>
+			<span
+				class="grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg leading-none text-paper transition-transform duration-300 group-hover:-rotate-12"
+				aria-hidden="true"
+			>
+				A</span
+			>
+			<span class="flex flex-col leading-none">
+				<span class="font-display text-xl">{siteMetadata.name}</span>
+				<span
+					class="mt-1 hidden font-mono text-[0.625rem] tracking-[0.14em] text-ink-mute uppercase sm:block"
+				>
+					Full Stack Developer
+				</span>
+			</span>
+		</a>
+
+		<nav aria-label="Main" class="hidden md:block">
+			<ul class="flex items-center gap-1">
+				{
+					navLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class:list={[
+									'relative rounded-full px-3.5 py-2 text-sm text-ink-soft no-underline transition-colors hover:text-ink',
+									isActive(link.activePath) && 'text-ink',
+								]}
+								aria-current={isActive(link.activePath) ? 'page' : undefined}
+							>
+								{link.title}
+								{isActive(link.activePath) && (
+									<span class="absolute inset-x-3.5 -bottom-px h-px bg-accent" />
+								)}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<a
+				href={siteMetadata.socials.find((s) => s.title === 'RSS Feed')?.url ?? '/feed.xml'}
+				class="hidden items-center gap-2 rounded-full border border-line px-3.5 py-2 font-mono text-[0.6875rem] tracking-[0.08em] text-ink-soft uppercase no-underline transition-colors hover:border-ink hover:text-ink sm:inline-flex"
+			>
+				<span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"
+				></span>
+				RSS
+			</a>
+
+			<button
+				type="button"
+				class="flex h-9 w-9 flex-col items-center justify-center gap-[5px] rounded-full border border-line md:hidden"
+				aria-label="Open menu"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				data-menu-toggle
+			>
+				<span class="h-px w-4 bg-ink"></span>
+				<span class="h-px w-4 bg-ink"></span>
+			</button>
+		</div>
 	</div>
 
-	<div class="text-center md:text-left">
-		<h1 class="text-3xl font-bold text-dracula-cullen print:text-black">
-			{siteMetadata.name}
-		</h1>
-		<p class="text-lg text-gray-300 print:text-black">
-			{siteMetadata.description}
-		</p>
-		<div
-			class="mt-2 flex flex-wrap justify-center md:justify-start gap-2 text-sm"
-		>
+	<div id="mobile-menu" class="hidden border-t border-line bg-paper md:hidden">
+		<ul class="shell flex flex-col py-2">
 			{
-				siteMetadata.socials.map((social, index) => (
-					<>
-						{index > 0 && <span class="text-gray-500">|</span>}
+				navLinks.map((link) => (
+					<li>
 						<a
-							href={social.url}
-							class="text-dracula-marcelin hover:underline"
-							target="_blank"
-							rel="noopener noreferrer"
+							href={link.href}
+							class:list={[
+								'flex items-baseline justify-between border-b border-line/60 py-3 font-display text-2xl no-underline',
+								isActive(link.activePath) ? 'text-accent' : 'text-ink',
+							]}
 						>
-							{social.title}
+							{link.title}
+							<span class="font-mono text-[0.625rem] tracking-widest text-ink-mute uppercase">
+								{isActive(link.activePath) ? 'here' : ''}
+							</span>
 						</a>
-					</>
+					</li>
 				))
 			}
-		</div>
-		{
-			randomQuote && (
-				<p class="mt-2 text-sm text-dracula-cullen/80">
-					<span class="italic">{randomQuote.quote}</span>
-					{randomQuote.source && (
-						<>
-							<span class="mx-1">—</span>
-							{randomQuote.link ? (
-								<a
-									href={randomQuote.link}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="text-dracula-vanHelsing hover:underline"
-								>
-									{randomQuote.source}
-								</a>
-							) : (
-								<span>{randomQuote.source}</span>
-							)}
-						</>
-					)}
-				</p>
-			)
-		}
+		</ul>
 	</div>
-</div>
+</header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')
+	const menu = document.getElementById('mobile-menu')
+
+	toggle?.addEventListener('click', () => {
+		if (!menu) return
+		const open = menu.classList.toggle('hidden') === false
+		toggle.setAttribute('aria-expanded', String(open))
+		toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+	})
+</script>

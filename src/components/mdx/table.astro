@@ -2,8 +2,8 @@
 const { ...attrs } = Astro.props
 ---
 
-<div class="overflow-x-auto border border-dracula-dracula">
-	<table class="w-full text-sm border-collapse" {...attrs}>
+<div class="article-table">
+	<table {...attrs}>
 		<slot />
 	</table>
 </div>

@@ -88,6 +88,7 @@ const since30d = () => Date.now() - 30 * 24 * 60 * 60 * 1000
 
 export async function getPageViewStats() {
 	const db = await getDb()
+	await ensureSchema()
 	const since = since30d()
 
 	const totalAllTime = await db.execute({
@@ -131,6 +132,7 @@ export async function getPageViewStats() {
 
 export async function getSlugViews(slug: string) {
 	const db = await getDb()
+	await ensureSchema()
 	let path: string
 	try {
 		path = decodeURIComponent(slug)
@@ -158,6 +160,7 @@ export interface CityViews {
 
 export async function getCityViews(): Promise<CityViews[]> {
 	const db = await getDb()
+	await ensureSchema()
 	const res = await db.execute({
 		sql: `SELECT city, MAX(country) AS country, AVG(latitude) AS latitude,
 			AVG(longitude) AS longitude, COUNT(*) AS total

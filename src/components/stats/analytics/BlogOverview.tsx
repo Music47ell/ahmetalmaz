@@ -15,23 +15,16 @@ const BlogOverview: React.FC<BlogStatsProps> = ({
 	wordCount,
 }) => {
 	return (
-		<div className="grid gap-3 md:grid-cols-2">
+		<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 			<OverviewItem
-				label="Total Views"
-				value={loaded ? (totalViews ?? 0).toLocaleString('en') : undefined}
+				label="Total views"
+				value={loaded ? (totalViews ?? 0) : undefined}
 			/>
-			<OverviewItem label="Blog Posts" value={postCount} />
+			<OverviewItem label="Blog posts" value={postCount} />
+			<OverviewItem label="Words written" value={wordCount} />
 			<OverviewItem
-				label="Words Written"
-				value={wordCount.toLocaleString('en')}
-			/>
-			<OverviewItem
-				label="Avg Words per Post"
-				value={
-					postCount > 0
-						? Math.round(wordCount / postCount).toLocaleString('en')
-						: 0
-				}
+				label="Avg words / post"
+				value={postCount > 0 ? Math.round(wordCount / postCount) : 0}
 			/>
 		</div>
 	)

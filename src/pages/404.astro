@@ -1,9 +1,68 @@
 ---
-import ErrorLayout from '../layouts/ErrorLayout.astro'
+import { getCollection } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
 
-const title = 'Page not found'
-const excerpt = "Oops, this page doesn't exist."
-Astro.response.status = 404
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Link from '../components/Link.astro'
+import Views from '../components/Views.astro'
+import { displayDate } from '../utils/formatters'
+
+const posts = (await getCollection('posts')) as CollectionEntry<'posts'>[]
+
+const { title, excerpt } = Astro.props
+
+const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 ---
 
-<ErrorLayout title={title} excerpt={excerpt} />
+<BaseLayout title={title} excerpt={excerpt} type="website" slug="/404" noindex={true}>
+	<section class="shell pt-20 pb-24 md:pt-32 md:pb-32">
+		<p class="eyebrow">404</p>
+		<h1
+			class="mt-4 max-w-3xl font-display text-6xl leading-[1.0] tracking-[-0.02em] text-ink md:text-8xl"
+		>
+			{title}
+		</h1>
+		<p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft">
+			The page you're after was moved, deleted or never existed. Here are five
+			random posts that do.
+		</p>
+		<a
+			href="/"
+			class="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper no-underline transition-colors hover:bg-accent"
+		>
+			Back home
+			<span aria-hidden="true">→</span>
+		</a>
+
+		<div class="mt-16 max-w-3xl">
+			<h2 class="eyebrow">Try one of these</h2>
+			<ul class="mt-4 divide-y divide-line border-y border-line">
+				{
+					picks.map((post) => (
+						<li>
+							<Link
+								href={`/blog/${post.data.slug}`}
+								class="group grid grid-cols-[1fr_auto] items-baseline gap-4 py-5 no-underline"
+							>
+								<div>
+									<div class="text-lg text-ink transition-colors group-hover:text-accent">
+										{post.data.title}
+									</div>
+									<time
+										datetime={post.data.published.toISOString()}
+										class="mt-1 block font-mono text-[0.625rem] tracking-[0.08em] text-ink-mute uppercase"
+									>
+										{displayDate(post.data.published.toISOString())}
+									</time>
+								</div>
+								<span class="font-mono text-[0.6875rem] text-ink-mute">
+									<Views slug={post.data.slug} /> views
+								</span>
+							</Link>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+</BaseLayout>

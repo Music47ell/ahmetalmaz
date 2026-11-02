@@ -13,11 +13,11 @@ const isCurrent = url.href === Astro.url.href
 <a
 	class:list={[
 		className,
-		isExternal && "inline-flex items-center gap-1",
-		"text-dracula-marcelin",
+		isExternal && 'inline-flex items-center gap-1',
+		'text-ink transition-colors hover:text-accent',
 	]}
-	aria-current={isCurrent ? "page" : null}
-	rel={`${rel ?? ""}${isExternal ? " noopener noreferrer" : ""}`}
+	aria-current={isCurrent ? 'page' : null}
+	rel={`${rel ?? ''}${isExternal ? ' noopener noreferrer' : ''}`}
 	{...Astro.props}
 >
 	<slot />

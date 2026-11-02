@@ -1,0 +1,129 @@
+﻿/* latin-ext */
+@font-face {
+	font-family: 'Instrument Serif';
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/InstrumentSerif-italic-400-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face {
+	font-family: 'Instrument Serif';
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/InstrumentSerif-italic-400-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face {
+	font-family: 'Instrument Serif';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/InstrumentSerif-normal-400-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face {
+	font-family: 'Instrument Serif';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/InstrumentSerif-normal-400-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/Inter-normal-400-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/Inter-normal-400-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('/fonts/Inter-normal-500-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('/fonts/Inter-normal-500-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/Inter-normal-600-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('/fonts/Inter-normal-600-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/Inter-normal-700-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/Inter-normal-700-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-normal-400-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-normal-400-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-normal-500-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('/fonts/JetBrainsMono-normal-500-latin.woff2') format('woff2');
+}
+

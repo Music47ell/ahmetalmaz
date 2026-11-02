@@ -8,9 +8,7 @@ interface TopGamesProps {
 const TopGames: React.FC<TopGamesProps> = ({ games }) => {
 	if (!games.length) {
 		return (
-			<div className="flex justify-center items-center py-10">
-				<div className="border-t-4 border-dracula-dracula border-solid w-16 h-16 rounded-full animate-spin" />
-			</div>
+			<p className="px-5 py-6 text-sm text-ink-mute">No games recorded yet.</p>
 		)
 	}
 

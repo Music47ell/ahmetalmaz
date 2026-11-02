@@ -28,7 +28,7 @@ const formatDate = (timestamp: number): string => {
 
 const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 	return (
-		<div className="flex flex-col gap-y-4 border border-dracula-dracula px-4 py-3">
+		<div className="flex flex-col gap-y-4 rounded-lg bg-card border border-line px-4 py-3">
 			{/* Best Record Header */}
 			<div className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
 				Best Record
@@ -77,7 +77,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 			</div>
 
 			{/* Secondary Stats */}
-			<div className="border-t border-dracula-dracula pt-4">
+			<div className="border-t border-line pt-4">
 				<div className="grid grid-cols-2 gap-4 md:grid-cols-4">
 					{/* Total Tests */}
 					<div className="flex flex-col">

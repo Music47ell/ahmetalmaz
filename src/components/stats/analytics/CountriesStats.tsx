@@ -1,60 +1,56 @@
+import type React from 'react'
+
 interface Countries {
 	loaded: boolean
 	title: string
 	countries: { country: string; flag: string; total: number }[]
 }
 
-const Spinner = () => (
-	<div className="flex justify-center items-center py-10">
-		<div className="border-t-4 border-dracula-dracula border-solid w-16 h-16 rounded-full animate-spin" />
+const CardHeading = ({ children }: { children: React.ReactNode }) => (
+	<div className="flex items-baseline justify-between gap-3 border-b border-line px-5 py-3.5">
+		<h2 className="font-mono text-[0.6875rem] tracking-[0.14em] text-ink-mute uppercase">
+			{children}
+		</h2>
 	</div>
 )
 
-const EmptyState = () => (
-	<p className="text-sm text-dracula-comment px-4 py-3 border border-dracula-dracula">
-		0
-	</p>
-)
-
 const CountryList: React.FC<Countries> = ({ title, loaded, countries }) => {
-	if (!loaded) {
-		return (
-			<div className="flex flex-col gap-y-2">
-				<div className="border border-dracula-dracula px-4 py-2">
-					<h2 className="uppercase">{title}</h2>
-				</div>
-				<Spinner />
-			</div>
-		)
-	}
+	const max = Math.max(1, ...countries.map((c) => c.total))
 
 	return (
-		<div className="flex flex-col gap-y-2">
-			<div className="border border-dracula-dracula px-4 py-2">
-				<h2 className="uppercase">{title}</h2>
-			</div>
-
-			{countries.length > 0 ? (
-				<ul className="m-0 p-0 border border-dracula-dracula px-4 py-2">
+		<div className="overflow-hidden rounded-lg border border-line bg-card">
+			<CardHeading>{title}</CardHeading>
+			{!loaded ? (
+				<div className="flex items-center justify-center py-10">
+					<div className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent" />
+				</div>
+			) : countries.length > 0 ? (
+				<ul className="divide-y divide-line/70">
 					{countries.map(({ country, flag, total }, index) => (
 						<li
 							key={`${country}-${flag}-${total}`}
-							className="m-0 p-0 flex items-center gap-4 leading-[3rem]"
+							className="relative flex items-center gap-3 px-5 py-2.5"
 						>
-							<small className="flex shrink-0 items-center justify-center w-6 h-6 font-bold leading-4 border-2">
-								{index + 1}
-							</small>
-
-							<div className="flex grow items-center gap-2">
-								<span className="mt-1">{flag}</span>
-								<span>{country}</span>
-							</div>
-							<strong>{`x${total}`}</strong>
+							<span
+								className="absolute inset-y-0 left-0 bg-accent/6"
+								style={{ width: `${(total / max) * 100}%` }}
+								aria-hidden="true"
+							/>
+							<span className="relative w-5 shrink-0 font-mono text-[0.625rem] text-ink-mute">
+								{String(index + 1).padStart(2, '0')}
+							</span>
+							<span className="relative text-base leading-none">{flag}</span>
+							<span className="relative flex-1 truncate text-sm text-ink">
+								{country}
+							</span>
+							<span className="relative font-mono text-xs text-ink-soft">
+								{total.toLocaleString('en')}
+							</span>
 						</li>
 					))}
 				</ul>
 			) : (
-				<EmptyState />
+				<p className="px-5 py-6 text-sm text-ink-mute">Nothing recorded yet.</p>
 			)}
 		</div>
 	)

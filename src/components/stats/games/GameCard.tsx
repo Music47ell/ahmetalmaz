@@ -19,7 +19,7 @@ const GameCard: React.FC<GameCardProps> = ({ game, playtimeLabel }) => {
 			href={game.storeUrl}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="group relative flex flex-col overflow-hidden border border-dracula-dracula bg-dracula-aro-900/40"
+			className="group relative flex flex-col overflow-hidden border border-line bg-paper-deep/50"
 		>
 			{game.header ? (
 				<div className="relative aspect-2/1 w-full overflow-hidden">
@@ -31,7 +31,7 @@ const GameCard: React.FC<GameCardProps> = ({ game, playtimeLabel }) => {
 						className="h-full w-full object-cover"
 					/>
 					{playtimeLabel && (
-						<span className="absolute top-2 right-2 flex shrink-0 items-center gap-1.5 rounded-full border border-dracula-dracula bg-dracula-nosferatu/80 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-dracula-lincoln backdrop-blur-md">
+						<span className="absolute top-2 right-2 flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-paper/85 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-accent backdrop-blur-md">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
 								viewBox="0 0 24 24"
@@ -50,7 +50,7 @@ const GameCard: React.FC<GameCardProps> = ({ game, playtimeLabel }) => {
 			)}
 
 			<div className="p-4">
-				<p className="line-clamp-2 text-base font-semibold text-dracula-cullen md:text-lg">
+				<p className="line-clamp-2 text-base font-semibold text-ink md:text-lg">
 					{game.name}
 				</p>
 			</div>

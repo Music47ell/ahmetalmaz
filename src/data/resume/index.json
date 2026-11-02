@@ -1,0 +1,730 @@
+{
+  "picture": {
+    "hidden": false,
+    "fit": "cover",
+    "url": "",
+    "size": 64,
+    "rotation": 0,
+    "aspectRatio": 1,
+    "borderRadius": 0,
+    "borderColor": "rgba(0, 0, 0, 0)",
+    "borderWidth": 0,
+    "shadowColor": "rgba(0, 0, 0, 0.5)",
+    "shadowWidth": 0
+  },
+  "basics": {
+    "name": "Ahmet ALMAZ",
+    "headline": "Full Stack Developer",
+    "email": "",
+    "phone": "",
+    "location": "Türkiye",
+    "website": {
+      "url": "https://ahmetalmaz.com",
+      "label": ""
+    },
+    "customFields": [
+      {
+        "id": "019c7bff-4819-7188-9e19-6c69fccb5bf6",
+        "icon": "github-logo",
+        "text": "Music47ell",
+        "link": "https://github.com/music47ell"
+      },
+      {
+        "id": "019c7c00-1d2d-72d0-9405-0da9a16b54e6",
+        "icon": "linkedin-logo",
+        "text": "Music47ell",
+        "link": "https://www.linkedin.com/in/music47ell/"
+      }
+    ]
+  },
+  "summary": {
+    "title": "Summary",
+    "icon": "",
+    "columns": 1,
+    "hidden": false,
+    "showHeading": true,
+    "keepTogether": false,
+    "startOnNewPage": false,
+    "content": "<p>Backend-focused Full-Stack Developer skilled in building scalable, production-ready systems with Node.js/Bun, Redis, and SQL. Leveraging AI-assisted development to accelerate debugging, resolve issues efficiently, and improve overall engineering velocity.</p><p>Experienced in API design, real-time services, custom analytics platforms, and managing infrastructure with CI/CD pipelines on self-hosted servers. Fluent in English and Arabic with strong collaboration skills.</p>"
+  },
+  "sections": {
+    "profiles": {
+      "title": "Profiles",
+      "icon": "",
+      "columns": 3,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": []
+    },
+    "experience": {
+      "title": "Experience",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "yis29zbl2norwb3q5y912r7b",
+          "hidden": false,
+          "company": "ARER KONTROL ROBOTİK",
+          "position": "Student Intern",
+          "location": "Türkiye",
+          "period": "Aug 2024 – Aug 2024",
+          "dates": {
+            "start": "2024-08",
+            "end": "2024-08",
+            "present": false
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "",
+          "roles": []
+        },
+        {
+          "id": "hqpicp064k61ndwm36tmujn1",
+          "hidden": false,
+          "company": "Enkur Enerji",
+          "position": "Full Stack Developer",
+          "location": "Türkiye",
+          "period": "May 2024 – Jul 2024",
+          "dates": {
+            "start": "2024-05",
+            "end": "2024-07",
+            "present": false
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "",
+          "roles": []
+        },
+        {
+          "id": "y7q53xtappcr0oacsakmuqa6",
+          "hidden": false,
+          "company": "Enkur Enerji",
+          "position": "Student Intern",
+          "location": "Türkiye",
+          "period": "Feb 2024 – Apr 2024",
+          "dates": {
+            "start": "2024-02",
+            "end": "2024-04",
+            "present": false
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "",
+          "roles": []
+        }
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "ibfpy40hpcnrkgzzy3nh0hc3",
+          "hidden": false,
+          "school": "Kahramanmaraş Sütçü İmam University",
+          "degree": "",
+          "area": "Computer Engineering",
+          "grade": "",
+          "location": "",
+          "period": "",
+          "dates": {
+            "start": null,
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects",
+      "icon": "",
+      "columns": 2,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "019c7a20-6c40-76ca-b79d-38d7ee633ff6",
+          "hidden": false,
+          "name": "Self-Hosted Content & Deployment Platform",
+          "period": "",
+          "dates": {
+            "start": null,
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://github.com/Music47ell/ahmetalmaz",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Astro, Headless WordPress, Docker, GitHub Actions, Redis, Debian VPS</strong></p><ul><li><p>Architected a decoupled CMS with Redis caching, separating content management from frontend to improve performance and reduce server load.</p></li><li><p>Built containerized deployments with Docker and automated CI/CD via GitHub Actions, managing production infrastructure on Debian (reverse proxy, networking, container orchestration).</p></li><li><p>Configured self-hosted notifications using ntfy for real-time pipeline visibility.</p></li></ul><p></p>"
+        },
+        {
+          "id": "019c7a2b-955a-765a-9428-6886e0d2c202",
+          "hidden": false,
+          "name": "Unified Activity Dashboard API",
+          "period": "",
+          "dates": {
+            "start": null,
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://github.com/Music47ell/ahmetalmaz-api",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Bun, Hono, TypeScript, Cloudflare Workers, Turso</strong></p><ul><li><p>Architected a serverless personal data aggregation API on Cloudflare Workers, integrating 10+ external services (ListenBrainz, Simkl, Goodreads, CodeStats, MonkeyType, TMDB, Deezer, Last.fm).</p></li><li><p>Designed a TTL-based caching system using libSQL to minimize external API calls, with sub-millisecond response times for read-heavy dashboard queries.</p></li><li><p>Engineered modular service integrations with error handling and response types, for easy addition or replacement of data sources.</p></li></ul><p></p>"
+        },
+        {
+          "id": "019f812c-c3ae-76fc-be47-634da2e6cc4e",
+          "hidden": false,
+          "name": "Healthcare Appointment System",
+          "period": "",
+          "dates": {
+            "start": null,
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://github.com/Music47ell/KSU-GP-HAS",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Astro, Supabase, Cloudflare Workers, Tailwind CSS, Bun, PostgreSQL (RLS)</strong></p><ul><li><p>Designed a multi-role healthcare appointment system with Astro SSR and Supabase, separating patient/doctor/admin dashboards behind row-level security to enforce data isolation.</p></li><li><p>Built serverless deployment on Cloudflare Workers, automated auth session management via Supabase, handling appointment CRUD, role-based registration, and admin approval workflows.</p></li><li><p>Injected runtime environment variables across all API endpoints via Cloudflare Workers middleware layer, eliminating build-vs-runtime configuration conflicts.</p></li></ul><p></p>"
+        },
+        {
+          "id": "019f8188-c2ed-7770-892c-9e009bb41625",
+          "hidden": false,
+          "name": "Job Portal",
+          "period": "",
+          "dates": {
+            "start": null,
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://github.com/Music47ell/KSU-GP-JP",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Astro, Supabase, Cloudflare Workers, Tailwind CSS, Bun, PostgreSQL (RLS)</strong></p><ul><li><p>Designed a multi-role job marketplace with Astro SSR and Supabase, separating seeker/owner/admin dashboards behind row-level security to enforce data isolation.</p></li><li><p>Deployed serverless app on Cloudflare Workers with Supabase auth, role-based job CRUD, registration, and admin approval workflows.</p></li><li><p data-resume-whitespace=\"preserve\">Architected a serverless middleware layer with Cloudflare Workers for secure runtime environment binding injection across all API endpoints.</p></li></ul><p></p>"
+        },
+        {
+          "id": "019fe071-d69a-71a9-9005-81e0964f288a",
+          "hidden": false,
+          "name": "Arneca - Multilingual Headless CMS Platform ",
+          "period": "",
+          "dates": {
+            "start": null,
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://arneca.com.tr/ar",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Arabic Localization, RTL Support &amp; SEO Automation</strong></p><p>- Arabic i18n + RTL: Added complete Arabic locale, RTL styles, locale routing, and IBM Plex Sans Arabic fonts.</p><p data-resume-whitespace=\"preserve\">- AI translation pipeline: Built a Gemini-based translate API with one-click translation buttons in the Payload admin.</p><p>- Translation sync tooling: Extend sync/validate scripts to cover en/de/ar and fail builds on missing keys.</p><p>- SEO automation: Regenerated sitemaps for all locales, prerendering and SEO component updates.</p><p data-resume-whitespace=\"preserve\">- Pages: Updated all pages for new locales and RTL.</p>"
+        }
+      ]
+    },
+    "skills": {
+      "title": "Skills",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "czlw7psnk9pnj2uukaxr5doc",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Front End",
+          "proficiency": "",
+          "level": 0,
+          "keywords": [
+            "Javascript/ES6+",
+            "TypeScript",
+            "React.js",
+            "Vue.js",
+            "HTML5",
+            "CSS"
+          ]
+        },
+        {
+          "id": "t4b1kqswi8k9114wcapezw41",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Back End",
+          "proficiency": "",
+          "level": 0,
+          "keywords": [
+            "Node.js",
+            "Python",
+            "PHP",
+            "Hono"
+          ]
+        },
+        {
+          "id": "mszqzaxnup89x4lj431dv40k",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Databases",
+          "proficiency": "",
+          "level": 0,
+          "keywords": [
+            "Turso (libSQL / SQLite)",
+            "MySQL",
+            "PostgreSQL",
+            "Redis",
+            "Database schema design"
+          ]
+        },
+        {
+          "id": "hs4absyhk7mpg69gvrbgn8z5",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Framework",
+          "proficiency": "",
+          "level": 0,
+          "keywords": [
+            "Next.js",
+            "Nuxt.js",
+            "Tailwind CSS",
+            "Astro",
+            "Express.js"
+          ]
+        },
+        {
+          "id": "b9tkkp40qb40u7ko8qc7ykva",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "DevOps & Infrastructure",
+          "proficiency": "",
+          "level": 0,
+          "keywords": [
+            "Git (GitHub, GitLab, Bitbucket)",
+            "DNS Management",
+            "API",
+            "SEO",
+            "Docker",
+            "CI/CD (GitHub Actions)",
+            "Linux",
+            "VPS management",
+            "Reverse proxy (Caddy / NGINX / Apache / Traefik)"
+          ]
+        }
+      ],
+      "keywordLayout": "inline",
+      "layout": "default"
+    },
+    "languages": {
+      "title": "Languages",
+      "icon": "",
+      "columns": 3,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "rdwt1948pik4ne31nbtty747",
+          "hidden": false,
+          "language": "Arabic",
+          "fluency": "Native",
+          "level": 0
+        },
+        {
+          "id": "gcnuz8ygxzdna85yqfuq83ek",
+          "hidden": false,
+          "language": "English",
+          "fluency": "Bilingual",
+          "level": 0
+        },
+        {
+          "id": "rsc39zyl1dq2h381fv3f1c5t",
+          "hidden": false,
+          "language": "Turkish",
+          "fluency": "Limited",
+          "level": 0
+        }
+      ]
+    },
+    "interests": {
+      "title": "Interests",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": []
+    },
+    "awards": {
+      "title": "Awards",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": []
+    },
+    "certifications": {
+      "title": "Certifications",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "mxbnalf53k8by20lq9aw7tun",
+          "hidden": false,
+          "title": "Relational Database",
+          "issuer": "freeCodeCamp",
+          "date": "Oct 2024",
+          "dates": {
+            "start": "2024-10",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://www.freecodecamp.org/certification/music47ell/relational-database-v8",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        },
+        {
+          "id": "fp53r2qvdt17hlpmdg0m7aih",
+          "hidden": false,
+          "title": "Back End Development and APIs",
+          "issuer": "freeCodeCamp",
+          "date": "May 2022",
+          "dates": {
+            "start": "2022-05",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://www.freecodecamp.org/certification/music47ell/back-end-development-and-apis",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        },
+        {
+          "id": "g651st0dag7ij8kkkyyqp7io",
+          "hidden": false,
+          "title": "Data Visualization",
+          "issuer": "freeCodeCamp",
+          "date": "May 2022",
+          "dates": {
+            "start": "2022-05",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://www.freecodecamp.org/certification/music47ell/data-visualization",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        },
+        {
+          "id": "w2uwxztn8c9pcln1p63lulwi",
+          "hidden": false,
+          "title": "JavaScript Algorithms and Data Structures",
+          "issuer": "freeCodeCamp",
+          "date": "May 2022",
+          "dates": {
+            "start": "2022-05",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://www.freecodecamp.org/certification/music47ell/javascript-algorithms-and-data-structures-v8",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        },
+        {
+          "id": "uizbkku3m7l1t2ucj2a8rbi4",
+          "hidden": false,
+          "title": "Front End Development Libraries",
+          "issuer": "freeCodeCamp",
+          "date": "Nov 2021",
+          "dates": {
+            "start": "2021-11",
+            "end": null,
+            "present": false
+          },
+          "website": {
+            "url": "https://www.freecodecamp.org/certification/music47ell/front-end-development-libraries",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        }
+      ]
+    },
+    "publications": {
+      "title": "Publications",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "019c7c01-7bfc-7606-ac88-c1e1b010b1cb",
+          "hidden": false,
+          "title": "How to Add ntfy Notifications to GitHub Actions for Build Alerts",
+          "publisher": "",
+          "date": "December 14, 2025",
+          "dates": {
+            "start": "2025-12",
+            "end": null,
+            "present": false,
+            "raw": "December 14, 2025"
+          },
+          "website": {
+            "url": "https://ahmetalmaz.com/blog/github-actions-ntfy-astro-build-notifications",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        },
+        {
+          "id": "019c7bf9-79f8-7299-89dc-26e29fbd8a61",
+          "hidden": false,
+          "title": "Self-Hosting My Astro Site with Headless WordPress on Hetzner",
+          "publisher": "",
+          "date": "December 2, 2025",
+          "dates": {
+            "start": "2025-12",
+            "end": null,
+            "present": false,
+            "raw": "December 2, 2025"
+          },
+          "website": {
+            "url": "https://ahmetalmaz.com/blog/astro-headless-wordpress-hetzner",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        },
+        {
+          "id": "lgy36tifw2t105vr69wgw5la",
+          "hidden": false,
+          "title": "How to Convert Country Code to Flag Emoji in JavaScript",
+          "publisher": "",
+          "date": "January 29, 2024",
+          "dates": {
+            "start": "2024-01",
+            "end": null,
+            "present": false,
+            "raw": "January 29, 2024"
+          },
+          "website": {
+            "url": "https://ahmetalmaz.com/blog/country-code-flag-emoji",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        },
+        {
+          "id": "badmxm5tbbxg1v8ajfqrkb8d",
+          "hidden": false,
+          "title": "Real-time page views with Next.js, Turso and Drizzle ORM",
+          "publisher": "",
+          "date": "May 23, 2023",
+          "dates": {
+            "start": "2023-05",
+            "end": null,
+            "present": false,
+            "raw": "May 23, 2023"
+          },
+          "website": {
+            "url": "https://ahmetalmaz.com/blog/page-views-nextjs-turso-drizzle-orm",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": ""
+        }
+      ]
+    },
+    "volunteer": {
+      "title": "Volunteering",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "uasyl1sr0hajsrevda6z6uvb",
+          "hidden": false,
+          "organization": "Translation",
+          "location": "Remote",
+          "period": "2018 – Present",
+          "dates": {
+            "start": "2018",
+            "end": null,
+            "present": true
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p>I enjoy translating free and open source projects in my free time. For example:</p><ul><li><p><a target=\"_blank\" rel=\"noopener nofollow\" href=\"https://github.com/BrightDV/BoxBox\">Box Box</a></p></li><li><p><a target=\"_blank\" rel=\"noopener nofollow\" href=\"https://github.com/cryptomator/cryptomator\">Cryptomator</a></p></li><li><p data-resume-whitespace=\"preserve\"><a target=\"_blank\" rel=\"noopener nofollow\" href=\"https://github.com/quik-sms/quik\">Quik</a></p></li><li><p><a target=\"_blank\" rel=\"noopener nofollow\" href=\"https://github.com/kawaiiDango/pano-scrobbler\">Pano Scrobbler</a></p></li><li><p><a target=\"_blank\" rel=\"noopener nofollow\" href=\"https://github.com/Tunnelblick/Tunnelblick\">Tunnelblick</a></p></li></ul><p data-resume-whitespace=\"preserve\">And much more.</p>"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "icon": "",
+      "columns": 2,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "019f813b-9c8a-71a8-ab94-a708e9f19751",
+          "hidden": false,
+          "name": "Ahmet AKKÖK",
+          "position": "Product & Services Lead",
+          "website": {
+            "url": "https://arneca.com.tr/",
+            "label": "",
+            "inlineLink": false
+          },
+          "phone": "",
+          "description": ""
+        }
+      ]
+    }
+  },
+  "customSections": [],
+  "metadata": {
+    "template": "onyx",
+    "layout": {
+      "sidebarWidth": 23.41,
+      "pages": [
+        {
+          "fullWidth": true,
+          "main": [
+            "summary",
+            "profiles",
+            "experience",
+            "education",
+            "references",
+            "volunteer",
+            "interests",
+            "awards"
+          ],
+          "sidebar": []
+        },
+        {
+          "fullWidth": false,
+          "main": [
+            "projects",
+            "languages",
+            "skills",
+            "certifications",
+            "publications"
+          ],
+          "sidebar": []
+        }
+      ]
+    },
+    "page": {
+      "gapX": 4,
+      "gapY": 6,
+      "marginX": 18,
+      "marginY": 18,
+      "format": "a4",
+      "locale": "en-US",
+      "dateFormat": "short",
+      "hideLinkUnderline": false,
+      "hideIcons": false,
+      "hideSectionIcons": true
+    },
+    "design": {
+      "level": {
+        "icon": "star",
+        "type": "circle"
+      },
+      "colors": {
+        "primary": "#E30A17",
+        "text": "rgba(0, 0, 0, 1)",
+        "background": "rgba(255, 255, 255, 1)"
+      }
+    },
+    "typography": {
+      "body": {
+        "fontFamily": "IBM Plex Serif",
+        "fontWeights": [
+          "400",
+          "400",
+          "600"
+        ],
+        "fontSize": 10.5,
+        "lineHeight": 1.5
+      },
+      "heading": {
+        "fontFamily": "IBM Plex Serif",
+        "fontWeights": [
+          "600"
+        ],
+        "fontSize": 13.5,
+        "lineHeight": 1.5
+      }
+    },
+    "notes": "",
+    "styleRules": []
+  }
+}

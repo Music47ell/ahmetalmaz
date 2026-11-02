@@ -2,13 +2,34 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import siteMetadata from '../../data/siteMetadata'
-import Link from '../../components/Link.astro'
 import Views from '../../components/Views.astro'
+import { displayDate } from '../../utils/formatters'
 
 const content = await getCollection('posts')
 const posts = content.sort(
 	(a, b) => b.data.published.getTime() - a.data.published.getTime(),
 )
+
+const categories = [...new Set(posts.map((post) => post.data.category))].sort()
+
+const allTags = posts
+	.flatMap((post) => post.data.tags)
+	.filter((tag) => tag.includes(' '))
+	.reduce<Record<string, number>>((acc, tag) => {
+		acc[tag] = (acc[tag] ?? 0) + 1
+		return acc
+	}, {})
+const topTags = Object.entries(allTags)
+	.sort((a, b) => b[1] - a[1])
+	.slice(0, 8)
+
+const yearGroups = posts.reduce<Record<string, typeof posts>>((acc, post) => {
+	const year = String(post.data.published.getFullYear())
+	acc[year] = acc[year] ?? []
+	acc[year].push(post)
+	return acc
+}, {})
+const years = Object.keys(yearGroups).sort((a, b) => Number(b) - Number(a))
 ---
 
 <BaseLayout
@@ -17,30 +38,180 @@ const posts = content.sort(
 	type="website"
 	slug="/blog"
 >
-	<main class="overflow-hidden border border-dracula-dracula">
-		<table class="w-full border-collapse">
-			<thead>
-				<tr class="border-b border-dracula-dracula">
-					<th class="border-r border-dracula-dracula p-4 text-left">
-						Posts ({posts.length})
-					</th>
-					<th class="p-4 text-left">Views</th>
-				</tr>
-			</thead>
-			<tbody>
-				{
-					posts.map((post) => (
-						<tr class="border-b border-dracula-dracula">
-							<td class="border-r border-dracula-dracula p-4">
-								<Link href={`/blog/${post.data.slug}`}>{post.data.title}</Link>
-							</td>
-							<td class="p-4">
-								<Views slug={post.data.slug} />
-							</td>
-						</tr>
-					))
-				}
-			</tbody>
-		</table>
-	</main>
+	<section class="shell pt-16 pb-10 md:pt-24">
+		<p class="eyebrow">Writing</p>
+		<h1
+			class="mt-4 max-w-3xl text-balance font-display text-5xl leading-[1.02] tracking-[-0.02em] text-ink md:text-7xl"
+		>
+			Notes from the server room.
+		</h1>
+		<p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft">
+			{posts.length} posts on self-hosting, broken builds and the small fixes that
+			save an afternoon. Everything here comes from something that actually broke
+			on my own setup.
+		</p>
+
+		<div class="mt-10 flex flex-wrap items-center gap-2">
+			<button
+				type="button"
+				class="pill cursor-pointer border-ink bg-ink text-paper"
+				data-filter="all"
+				aria-pressed="true"
+			>
+				All
+				<span class="text-paper/60">{posts.length}</span>
+			</button>
+			{
+				categories.map((category) => {
+					const count = posts.filter((post) => post.data.category === category).length
+					return (
+						<button
+							type="button"
+							class="pill cursor-pointer transition-colors hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+							data-filter={category}
+							aria-pressed="false"
+						>
+							{category}
+							<span class="text-ink-mute">{count}</span>
+						</button>
+					)
+				})
+			}
+		</div>
+	</section>
+
+	<div class="shell grid gap-14 pb-24 md:pb-32 lg:grid-cols-[1fr_16rem]">
+		<div>
+			{
+				years.map((year) => (
+					<section class="mb-12 last:mb-0" data-year={year}>
+						<h2 class="sticky top-16 z-10 flex items-baseline gap-3 bg-paper/95 py-3 font-display text-2xl text-ink backdrop-blur">
+							{year}
+							<span class="font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase">
+								{yearGroups[year].length}{' '}
+								{yearGroups[year].length === 1 ? 'post' : 'posts'}
+							</span>
+						</h2>
+						<ul class="divide-y divide-line border-t border-line">
+							{yearGroups[year].map((post) => (
+								<li data-post data-category={post.data.category}>
+									<a
+										href={`/blog/${post.data.slug}`}
+										class="group block py-6 no-underline"
+									>
+										<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+											<time
+												datetime={post.data.published.toISOString()}
+												class="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute uppercase"
+											>
+												{displayDate(post.data.published.toISOString())}
+											</time>
+											<span class="text-line" aria-hidden="true">
+												/
+											</span>
+											<span class="font-mono text-[0.6875rem] tracking-[0.08em] text-accent uppercase">
+												{post.data.category}
+											</span>
+										</div>
+										<h3 class="mt-2 text-lg leading-snug text-ink transition-colors group-hover:text-accent md:text-xl">
+											{post.data.title}
+										</h3>
+										{post.data.excerpt && (
+											<p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-soft">
+												{post.data.excerpt}
+											</p>
+										)}
+										<div class="mt-3 flex flex-wrap items-center gap-2">
+											{post.data.tags.slice(0, 3).map((tag) => (
+												<span class="rounded-full bg-paper-deep px-2 py-0.5 font-mono text-[0.625rem] text-ink-mute">
+													{tag}
+												</span>
+											))}
+											<span class="font-mono text-[0.625rem] text-ink-mute">
+												<Views slug={post.data.slug} /> views
+											</span>
+										</div>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				))
+			}
+
+			<p
+				class="hidden rounded-lg border border-dashed border-line px-6 py-10 text-center text-sm text-ink-soft"
+				data-empty
+			>
+				No posts in this category yet.
+			</p>
+		</div>
+
+		<aside class="space-y-10 lg:sticky lg:top-24 lg:self-start">
+			<div>
+				<h2 class="eyebrow">Topics</h2>
+				<ul class="mt-4 flex flex-wrap gap-1.5">
+					{
+						topTags.map(([tag, count]) => (
+							<li class="pill">
+								{tag}
+								<span class="text-ink-mute">{count}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<div class="section-rule pt-6">
+				<h2 class="eyebrow">Subscribe</h2>
+				<p class="mt-3 text-sm leading-relaxed text-ink-soft">
+					New posts land in the RSS feed first. No email, no tracking.
+				</p>
+				<a
+					href="/feed.xml"
+					class="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink no-underline transition-colors hover:border-ink"
+				>
+					<span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"
+					></span>
+					RSS feed
+				</a>
+			</div>
+		</aside>
+	</div>
 </BaseLayout>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
+	const items = document.querySelectorAll<HTMLElement>('[data-post]')
+	const years = document.querySelectorAll<HTMLElement>('[data-year]')
+	const empty = document.querySelector<HTMLElement>('[data-empty]')
+
+	const apply = (filter: string) => {
+		let shown = 0
+		for (const button of buttons) {
+			button.setAttribute(
+				'aria-pressed',
+				String(button.dataset.filter === filter),
+			)
+		}
+
+		for (const item of items) {
+			const match =
+				filter === 'all' || item.dataset.category === filter
+			item.hidden = !match
+			if (match) shown++
+		}
+
+		for (const section of years) {
+			const hasVisible = section.querySelectorAll<HTMLElement>(
+				'[data-post]:not([hidden])',
+			).length
+			section.hidden = hasVisible === 0
+		}
+
+		if (empty) empty.hidden = shown > 0
+	}
+
+	for (const button of buttons) {
+		button.addEventListener('click', () => apply(button.dataset.filter ?? 'all'))
+	}
+</script>

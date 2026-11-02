@@ -17,14 +17,14 @@ interface CitiesGlobeProps {
 	classNames?: string
 }
 
-// Dracula palette (matches src/assets/css/tailwind.css tokens)
-const DRACULA = {
-	bg: '#282a36',
-	currentLine: '#6272a4',
-	selection: '#44475a',
-	comment: '#7c85b0',
-	purple: '#bd93f9',
-	green: '#50fa7b',
+// Warm paper palette (matches the redesign tokens in tailwind.css)
+const PALETTE = {
+	bg: '#f3efe8',
+	currentLine: '#ded6c9',
+	selection: '#efeae1',
+	comment: '#c4471f',
+	purple: '#c4471f',
+	green: '#c4471f',
 } as const
 
 const CitiesGlobe = ({
@@ -59,7 +59,7 @@ const CitiesGlobe = ({
 					lng: d.longitude,
 					altitude: Math.min(0.8, Math.max(0.01, d.total / 50)),
 					radius: 0.3,
-					color: DRACULA.green,
+					color: PALETTE.green,
 				}))
 				if (cancelled) return
 
@@ -72,19 +72,19 @@ const CitiesGlobe = ({
 					.backgroundColor('rgba(255, 255, 255, 0)')
 					.globeMaterial(
 						new THREE.MeshPhongMaterial({
-							color: DRACULA.bg,
+							color: PALETTE.bg,
 							opacity: 0.7,
 							transparent: true,
 						}),
 					)
-					.atmosphereColor(DRACULA.purple)
+					.atmosphereColor(PALETTE.purple)
 					.showGraticules(true)
 					.hexPolygonsData(
 						(geojson as { features: unknown[] }).features as never,
 					)
 					.hexPolygonResolution(3)
 					.hexPolygonMargin(0.4)
-					.hexPolygonColor(() => DRACULA.currentLine)
+					.hexPolygonColor(() => PALETTE.currentLine)
 					.onGlobeReady(() => {
 						if (!cancelled) setIsLoaded(true)
 					})
@@ -114,7 +114,7 @@ const CitiesGlobe = ({
 						return new THREE.Mesh(
 							new THREE.SphereGeometry(0.3),
 							new THREE.MeshBasicMaterial({
-								color: DRACULA.comment,
+								color: PALETTE.comment,
 								opacity: 0.9,
 								transparent: true,
 							}),
@@ -160,7 +160,7 @@ const CitiesGlobe = ({
 		<div className="relative flex items-center justify-center overflow-hidden w-fit">
 			{!isLoaded && (
 				<div className="absolute flex items-center justify-center h-full w-full">
-					<div className="border-t-4 border-dracula-dracula border-solid w-16 h-16 rounded-full animate-spin" />
+					<div className="h-8 w-8 rounded-full border-2 border-line border-t-accent animate-spin" />
 				</div>
 			)}
 			<div

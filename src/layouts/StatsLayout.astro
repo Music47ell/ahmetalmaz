@@ -23,16 +23,12 @@ for (const entry of posts) {
 }
 ---
 
-<Analytics client:idle postCount={postCount} wordCount={wordCount} titles={titles} />
-<hr class="squiggle-hr my-4"/>
-<Typing client:idle />
-<hr class="squiggle-hr my-4"/>
-<Code client:idle />
-<hr class="squiggle-hr my-4"/>
-<Books client:idle />
-<hr class="squiggle-hr my-4"/>
-<Music client:idle />
-<hr class="squiggle-hr my-4"/>
-<Shows client:idle />
-<hr class="squiggle-hr my-4"/>
-<Games client:idle />
+<div class="flex flex-col gap-14 md:gap-16">
+	<Analytics client:idle postCount={postCount} wordCount={wordCount} titles={titles} />
+	<Typing client:idle />
+	<Code client:idle />
+	<Books client:idle />
+	<Music client:idle />
+	<Shows client:idle />
+	<Games client:idle />
+</div>

@@ -106,18 +106,16 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 
 	if (!tracks || tracks.length === 0) {
 		return (
-			<div className="flex justify-center items-center py-10">
-				<div className="border-t-4 border-dracula-dracula border-solid w-16 h-16 rounded-full animate-spin" />
-			</div>
+			<p className="px-5 py-6 text-sm text-ink-mute">No tracks recorded yet.</p>
 		)
 	}
 
 	return (
-		<div className="flex flex-col border border-dracula-dracula shadow-lg">
+		<div className="flex flex-col border border-line shadow-lg">
 			{tracks.map((track, index) => (
 				<div
 					key={`${track.title}-${track.artist}`}
-					className="relative flex items-center gap-4 p-4 border-b border-dracula-dracula"
+					className="relative flex items-center gap-4 p-4 border-b border-line"
 				>
 					<div className="relative flex-shrink-0">
 						<img
@@ -131,7 +129,7 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 						/>
 
 						{track.lastfmPlaycount !== undefined && (
-							<div className="absolute bottom-0 left-0 flex items-center gap-1 px-2 py-1 rounded-tr-lg backdrop-blur-md bg-black/60 text-xs font-medium text-dracula-purple">
+							<div className="absolute bottom-0 left-0 flex items-center gap-1 px-2 py-1 rounded-tr-lg backdrop-blur-md bg-black/60 text-xs font-medium text-accent">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									viewBox="0 0 24 24"
@@ -166,12 +164,8 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 					)}
 
 					<div className="flex flex-col w-full pr-8">
-						<p className="text-lg font-semibold text-dracula-cullen">
-							{track.title}
-						</p>
-						<p className="text-base font-semibold text-dracula-cullen">
-							{track.artist}
-						</p>
+						<p className="text-lg font-semibold text-ink">{track.title}</p>
+						<p className="text-base font-semibold text-ink">{track.artist}</p>
 
 						{track.preview && (
 							<div className="mt-2 flex flex-col gap-2">
@@ -197,7 +191,7 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 									<track kind="captions" />
 								</audio>
 
-								<div className="flex items-center gap-2 text-dracula-cullen text-sm">
+								<div className="flex items-center gap-2 text-ink text-sm">
 									<span>{formatTime(currentTime[index] || 0)}</span>
 									<input
 										type="range"

@@ -1,7 +1,78 @@
 ---
-import NowPlaying from './NowPlaying.astro'
 import siteMetadata from '../data/siteMetadata'
+
+const year = new Date().getFullYear()
 ---
 
-<footer class="mt-auto">
-    </footer>
+<footer class="mt-24 border-t border-line print:hidden">
+	<div class="shell grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+		<div class="max-w-sm">
+			<p class="font-display text-3xl leading-tight text-ink">
+				Thanks for reading.
+			</p>
+			<p class="mt-3 text-sm leading-relaxed text-ink-soft">
+				Built with Astro, hosted on a VPS of my own and served through a
+				Cloudflare Tunnel. No trackers, no cookie wall.
+			</p>
+			<a
+				href={siteMetadata.socials[0]?.url ?? '/'}
+				class="mt-6 inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.14em] text-ink-soft uppercase no-underline transition-colors hover:text-accent"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Say hello on Mastodon
+				<span aria-hidden="true">↗</span>
+			</a>
+		</div>
+
+		<nav aria-label="Footer">
+			<h2 class="eyebrow">Pages</h2>
+			<ul class="mt-4 space-y-2.5 text-sm">
+				{
+					siteMetadata.NavLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class="link-draw text-ink-soft hover:text-ink"
+							>
+								{link.title}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div>
+			<h2 class="eyebrow">Elsewhere</h2>
+			<ul class="mt-4 space-y-2.5 text-sm">
+				{
+					siteMetadata.socials.map((social) => (
+						<li>
+							<a
+								href={social.url}
+								class="link-draw inline-flex items-center gap-1 text-ink-soft hover:text-ink"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{social.title}
+								<span class="text-[0.7em] text-ink-mute" aria-hidden="true">
+									↗
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+
+	<div class="border-t border-line">
+		<div
+			class="shell flex flex-col items-start justify-between gap-2 py-6 font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute uppercase sm:flex-row sm:items-center"
+		>
+			<p>© {year} {siteMetadata.name}</p>
+			<p>Made in {siteMetadata.hero.location}</p>
+		</div>
+	</div>
+</footer>

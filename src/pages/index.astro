@@ -1,184 +1,441 @@
 ---
+import { Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import siteMetadata from '../data/siteMetadata'
-import Link from '../components/Link.astro'
+import quotes from '../data/quotes/index.json'
 import lyrics from '../data/lyrics/index.json'
+import resume from '../data/resume/index.json'
+import type { ResumeData } from '../lib/content'
+import Views from '../components/Views.astro'
+import Markdown from '../components/Markdown.astro'
+import { displayDate } from '../utils/formatters'
 
-const randomLyric = lyrics[Math.floor(Math.random() * lyrics.length)] ?? null
+const posts = (await getCollection('posts'))
+	.filter((post) => !post.data.draft)
+	.sort((a, b) => b.data.published.getTime() - a.data.published.getTime())
 
-const getBadgeAriaLabel = (section: string, url: string) => {
-	try {
-		const parsed = new URL(url)
-		const host = parsed.hostname.replace(/^www\./, '')
-		return `${section}: ${host}`
-	} catch {
-		return section
-	}
-}
+const latestPosts = posts.slice(0, 4)
+const { hero, services, skills, socials } = siteMetadata
+const data = resume as unknown as ResumeData
+const sections = data.sections
+
+const experience = sections.experience.items.filter((item) => !item.hidden)
+const projects = sections.projects.items.filter(
+	(item) => !item.hidden && item.description.trim().length > 0,
+)
+const languages = sections.languages.items
+const certifications = sections.certifications.items
+const skillGroups = sections.skills.items
+
+// A single quote and lyric, picked at build time.
+const pickOne = <T,>(items: T[]): T | undefined =>
+	items[Math.floor(Math.random() * items.length)]
+const quote = pickOne(quotes)
+const lyric = pickOne(lyrics)
+
+const serviceIndex = (i: number) => String(i + 1).padStart(2, '0')
+const pad = (n: number) => String(n).padStart(2, '0')
+const totalWritings = posts.length
 ---
 
-<BaseLayout
-	title={siteMetadata.name}
-	excerpt={siteMetadata.description}
-	type="website"
-	slug="/"
->
-	<main>
-		<div class="p-6 border border-dracula-dracula">
-			<p class="leading-relaxed">
-				I began this journey back in 2013. Currently my focus is on
-				<strong class="text-dracula-marcelin"> back-end web development</strong>,
-				<strong class="text-dracula-marcelin"> open-source software</strong> and
-				<strong class="text-dracula-marcelin"> self-hosting</strong>
+<BaseLayout title={siteMetadata.name} excerpt={siteMetadata.description} type="website" slug="/">
+	{/* ---------- Hero ---------- */}
+	<section class="shell relative pt-14 pb-12 md:pt-16 md:pb-16">
+		<div class="grid items-start gap-12 lg:grid-cols-[1fr_19rem] lg:gap-16">
+			<div>
+				<p class="eyebrow">{hero.eyebrow}</p>
+				<h1
+					class="mt-5 text-balance font-display text-[2.6rem] leading-[1.0] tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl lg:text-[4.4rem]"
+				>
+					I build production back ends and the servers they run on.
+				</h1>
+				<p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
+					{hero.bio}
+				</p>
+				<div class="mt-8 flex flex-wrap items-center gap-3">
+					<a
+						href="/blog"
+						class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper no-underline transition-colors hover:bg-accent"
+					>
+						Read the blog
+						<span class="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+					</a>
+					<a
+						href="#work"
+						class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm text-ink no-underline transition-colors hover:border-ink"
+					>
+						Selected work
+					</a>
+				</div>
+			</div>
+
+			{/* Facts, straight from the resume + content collection */}
+			<aside class="w-full">
+				<div class="overflow-hidden rounded-lg border border-line bg-card">
+					<div class="flex items-center gap-4 border-b border-line p-5">
+						<div class="group relative h-16 w-16 shrink-0">
+							<Image
+								src={siteMetadata.avatar}
+								alt={siteMetadata.name}
+								width="64"
+								height="64"
+								class="absolute inset-0 h-full w-full rounded-full object-cover ring-1 ring-line transition-opacity duration-300 group-hover:opacity-0"
+							/>
+							<Image
+								src={siteMetadata.altAvatar}
+								alt="Doom Face"
+								width="64"
+								height="64"
+								data-snake-trigger="alt-avatar"
+								class="absolute inset-0 h-full w-full cursor-pointer rounded-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+							/>
+						</div>
+						<div class="min-w-0">
+							<p class="font-display text-xl leading-tight text-ink">{data.basics.name}</p>
+							<p class="mt-0.5 text-sm text-ink-soft">{data.basics.headline}</p>
+							<p class="mt-1 font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase">
+								{hero.location}
+							</p>
+						</div>
+					</div>
+					<dl class="grid grid-cols-3 divide-x divide-line text-center">
+						<div class="px-2 py-4">
+							<dt class="font-mono text-[0.5625rem] tracking-[0.1em] text-ink-mute uppercase">Roles</dt>
+							<dd class="mt-1 font-display text-2xl text-ink">{pad(experience.length)}</dd>
+						</div>
+						<div class="px-2 py-4">
+							<dt class="font-mono text-[0.5625rem] tracking-[0.1em] text-ink-mute uppercase">Projects</dt>
+							<dd class="mt-1 font-display text-2xl text-ink">{pad(projects.length)}</dd>
+						</div>
+						<div class="px-2 py-4">
+							<dt class="font-mono text-[0.5625rem] tracking-[0.1em] text-ink-mute uppercase">Certs</dt>
+							<dd class="mt-1 font-display text-2xl text-ink">{pad(certifications.length)}</dd>
+						</div>
+					</dl>
+					<div class="border-t border-line p-4">
+						<p class="font-mono text-[0.5625rem] tracking-[0.1em] text-ink-mute uppercase">Languages spoken</p>
+						<ul class="mt-2 space-y-1 text-sm text-ink-soft">
+							{languages.map((language) => (
+								<li class="flex items-baseline justify-between gap-3">
+									<span>{language.language}</span>
+									<span class="font-mono text-[0.625rem] tracking-[0.08em] text-ink-mute uppercase">
+										{language.fluency}
+									</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	{/* ---------- Stack marquee ---------- */}
+	<section class="overflow-hidden border-y border-line bg-paper-deep py-4" aria-label="Tools I work with">
+		<div class="flex w-max animate-marquee gap-10 will-change-transform">
+			{
+				[0, 1].map(() => (
+					<ul class="flex shrink-0 items-center gap-10">
+						{skills.map((skill) => (
+							<li class="flex items-center gap-10 font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
+								{skill}
+								<span class="text-accent" aria-hidden="true">bS&</span>
+							</li>
+						))}
+					</ul>
+				))
+			}
+		</div>
+	</section>
+
+	{/* ---------- Services ---------- */}
+	<section id="scope" class="shell scroll-mt-24 pt-20 pb-4 md:pt-24">
+		<div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+			<div>
+				<p class="eyebrow">What I do</p>
+				<h2 class="mt-4 max-w-2xl text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
+					The parts of a product I own.
+				</h2>
+			</div>
+			<p class="max-w-xs text-sm leading-relaxed text-ink-mute md:text-right">
+				Six areas, each backed by something on this site or in my portfolio.
 			</p>
 		</div>
 
-		<div class="p-6 border border-dracula-dracula">
-			<div id="wave-container" class="w-full h-[120px]"></div>
+		<ul class="mt-12 grid gap-px overflow-hidden rounded-lg bg-line sm:grid-cols-2 lg:grid-cols-3">
+			{
+				services.map((service, index) => (
+					<li class="group flex flex-col bg-card p-7 transition-colors duration-300 hover:bg-paper-deep/60">
+						<div class="flex items-baseline justify-between">
+							<h3 class="font-display text-2xl text-ink">{service.title}</h3>
+							<span class="font-mono text-[0.625rem] tracking-[0.12em] text-accent">
+								{serviceIndex(index)}
+							</span>
+						</div>
+						<p class="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">
+							{service.description}
+						</p>
+						<div class="mt-6 flex flex-wrap items-center gap-1.5 border-t border-line/70 pt-4">
+							{service.builtWith.map((tool) => (
+								<span class="rounded-full bg-paper-deep px-2 py-0.5 font-mono text-[0.625rem] text-ink-soft">
+									{tool}
+								</span>
+							))}
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	{/* ---------- Selected work ---------- */}
+	<section id="work" class="shell scroll-mt-24 pt-20 pb-8 md:pt-24">
+		<div class="flex items-end justify-between gap-4">
+			<div>
+				<p class="eyebrow">Selected work</p>
+				<h2 class="mt-4 text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
+					Things I have shipped.
+				</h2>
+			</div>
+			<a
+				href={siteMetadata.NavLinks.find((link) => link.title === 'Resume')?.href ?? '/ahmetalmaz-resume.pdf'}
+				class="link-draw hidden shrink-0 pb-1 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-soft uppercase no-underline hover:text-ink sm:inline-block"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Full resume ↗
+			</a>
 		</div>
-		{
-			randomLyric && (
-				<div class="p-6 border border-dracula-dracula">
-					<p class="text-dracula-cullen">
-						<span class="whitespace-pre-line">{randomLyric.lyric}</span>
-					</p>
-					<span class="mx-1">—</span>
-					<span>{randomLyric.band} · </span>
+
+		<ul class="mt-10 grid gap-px overflow-hidden rounded-lg bg-line md:grid-cols-2">
+			{
+				projects.map((project) => (
+					<li class="flex flex-col bg-card p-6 md:p-7">
 						<a
-							href={randomLyric.link}
-							class="text-dracula-vanHelsing hover:underline"
+							href={project.website.url || '#'}
+							class="link-draw self-start font-display text-xl text-ink no-underline hover:text-accent md:text-2xl"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							 {randomLyric.song}
+							{project.name.trim()}
 						</a>
-				</div>
+						<Markdown html={project.description} class="project-body mt-4 flex-1" />
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	{/* ---------- Experience ---------- */}
+	<section class="section-rule shell mt-12 pt-16 pb-8 md:pt-20">
+		<div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+			<div>
+				<p class="eyebrow">Experience</p>
+				<h2 class="mt-4 text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
+					Where I have worked.
+				</h2>
+			</div>
+			<p class="max-w-xs text-sm leading-relaxed text-ink-mute md:text-right">
+				{sections.education.items[0]?.area} · {sections.education.items[0]?.school}
+			</p>
+		</div>
+
+		<ol class="mt-10 divide-y divide-line border-y border-line">
+			{
+				experience.map((job) => (
+					<li class="grid gap-2 py-6 md:grid-cols-[11rem_1fr_auto] md:items-baseline md:gap-6">
+						<span class="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute uppercase">
+							{job.period.replace('—', '–')}
+						</span>
+						<div>
+							<h3 class="text-lg text-ink">{job.position}</h3>
+							<p class="mt-0.5 text-sm text-ink-soft">{job.company}</p>
+						</div>
+						<span class="font-mono text-[0.6875rem] text-ink-mute md:text-right">{job.location}</span>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	{/* ---------- Written by me / quote ---------- */}
+	<section class="shell grid gap-4 py-16 md:grid-cols-2 md:py-20">
+		{
+			quote && (
+				<figure class="flex flex-col rounded-lg border border-line bg-card p-8">
+					<figcaption class="eyebrow">From my quotes file</figcaption>
+					<blockquote class="mt-6 flex-1">
+						<p class="font-display text-2xl leading-snug text-ink md:text-3xl">“{quote.quote}”</p>
+					</blockquote>
+					{quote.source && (
+						<p class="mt-6 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-mute uppercase">
+							{quote.source}
+						</p>
+					)}
+				</figure>
 			)
 		}
+		{
+			lyric && (
+				<figure class="flex flex-col rounded-lg border border-line bg-paper-deep p-8">
+					<figcaption class="eyebrow">On repeat</figcaption>
+					<blockquote class="mt-6 flex-1">
+						<p class="whitespace-pre-line font-display text-2xl leading-snug text-ink md:text-3xl">
+							{lyric.lyric}
+						</p>
+					</blockquote>
+					<p class="mt-6 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-mute uppercase">
+						{lyric.band} · {lyric.song}
+					</p>
+				</figure>
+			)
+		}
+	</section>
 
-<!-- 		<div class="p-6 border border-dracula-dracula">
-			<h2 class="text-xl font-semibold mb-4">Donate</h2>
-			<ul class="grid grid-cols-3 md:grid-cols-5 gap-2 list-inside mb-4">
-				<li>
-					<a
-						href={siteMetadata.polarCheckoutUrl}
-						aria-label="Donate"
-						class="block w-[88px] h-[31px] hover:opacity-80 transition"
-					>
-						<img
-							src="/images/badges/donate.gif"
-							alt=""
-							class="w-full h-full object-contain"
-						/>
-					</a>
-				</li>
-			</ul>
-		</div> -->
-		<div class="p-6 border border-dracula-dracula space-y-6">
+	{/* ---------- Toolbox ---------- */}
+	<section class="section-rule shell pb-20 pt-16 md:pb-24 md:pt-20">
+		<div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
 			<div>
-				<h2 class="text-xl font-semibold mb-4">Social</h2>
-				<ul class="grid grid-cols-3 md:grid-cols-5 gap-2 list-inside">
-					{
-						siteMetadata.social.map((badge) => (
-							<li>
-								<a
-									href={badge.url}
-									aria-label={getBadgeAriaLabel('Social', badge.url)}
-									class="block w-[88px] h-[31px] hover:opacity-80 transition"
-								>
-									<img
-										src={badge.img}
-										alt=""
-										class="w-full h-full object-contain"
-									/>
-								</a>
-							</li>
-						))
-					}
-				</ul>
+				<p class="eyebrow">Toolbox</p>
+				<h2 class="mt-4 text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
+					What I actually use.
+				</h2>
 			</div>
-			<div>
-				<h2 class="text-xl font-semibold mb-4">Uses</h2>
-				<ul class="grid grid-cols-3 md:grid-cols-5 gap-2 list-inside">
-					{
-						siteMetadata.uses.map((badge) => (
-							<li>
-								<a
-									href={badge.url}
-									aria-label={getBadgeAriaLabel('Uses', badge.url)}
-									class="block w-[88px] h-[31px] hover:opacity-80 transition"
-								>
-									<img
-										src={badge.img}
-										alt=""
-										class="w-full h-full object-contain"
-									/>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</div>
-			<div>
-				<h2 class="text-xl font-semibold mb-4">Stack</h2>
-				<ul class="grid grid-cols-3 md:grid-cols-5 gap-2 list-inside">
-					{
-						siteMetadata.stack.map((badge) => (
-							<li>
-								<a
-									href={badge.url}
-									aria-label={getBadgeAriaLabel('Stack', badge.url)}
-									class="block w-[88px] h-[31px] hover:opacity-80 transition"
-								>
-									<img
-										src={badge.img}
-										alt=""
-										class="w-full h-full object-contain"
-									/>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</div>
+			<p class="max-w-xs text-sm leading-relaxed text-ink-mute md:text-right">
+				Grouped the way I think about them, not in order of preference.
+			</p>
 		</div>
-	</main>
+
+		<dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				skillGroups.map((group) => (
+					<div>
+						<dt class="font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase">
+							{group.name}
+						</dt>
+						<dd class="mt-3 flex flex-wrap gap-1.5">
+							{group.keywords.map((keyword) => (
+								<span class="pill transition-colors duration-200 hover:border-ink hover:text-ink">
+									{keyword}
+								</span>
+							))}
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+
+		<div class="mt-10 flex flex-wrap gap-2 border-t border-line pt-8">
+			{skills.map((skill) => (
+				<span class="pill">{skill}</span>
+			))}
+		</div>
+	</section>
+
+	{/* ---------- Latest writing ---------- */}
+	<section class="section-rule shell pt-16 pb-10 md:pt-20">
+		<div class="flex items-end justify-between gap-4">
+			<div>
+				<p class="eyebrow">Writing</p>
+				<h2 class="mt-4 text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
+					Latest posts.
+				</h2>
+			</div>
+			<a
+				href="/blog"
+				class="link-draw hidden shrink-0 pb-1 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-soft uppercase no-underline hover:text-ink sm:inline-block"
+			>
+				All {totalWritings} posts →
+			</a>
+		</div>
+
+		<ul class="mt-8 divide-y divide-line border-y border-line">
+			{
+				latestPosts.map((post) => (
+					<li>
+						<a
+							href={`/blog/${post.data.slug}`}
+							class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-2 py-5 no-underline md:grid-cols-[8.5rem_1fr_auto]"
+						>
+							<time
+								datetime={post.data.published.toISOString()}
+								class="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute uppercase"
+							>
+								{displayDate(post.data.published.toISOString())}
+							</time>
+							<h3 class="col-span-2 row-start-2 text-lg leading-snug text-ink transition-colors group-hover:text-accent md:col-span-1 md:col-start-2 md:row-start-1">
+								{post.data.title}
+							</h3>
+							<span class="justify-self-end font-mono text-[0.6875rem] text-ink-mute">
+								<Views slug={post.data.slug} />
+								<span class="px-1">views</span>
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	{/* ---------- Certifications ---------- */}
+	<section class="shell pt-10 pb-16">
+		<p class="eyebrow">Certifications</p>
+		<ul class="mt-5 flex flex-wrap gap-2">
+			{
+				certifications.map((cert) => (
+					<li>
+						<a
+							href={cert.website.url}
+							class="pill no-underline transition-colors hover:border-ink hover:text-ink"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{cert.title}
+							<span class="text-ink-mute">· {cert.issuer}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	{/* ---------- Contact ---------- */}
+	<section class="shell pb-24 md:pb-32">
+		<div class="flex flex-col items-start justify-between gap-8 rounded-lg bg-ink px-8 py-12 text-paper md:flex-row md:items-end md:px-14">
+			<div>
+				<p class="font-mono text-[0.6875rem] tracking-[0.16em] text-paper/60 uppercase">Get in touch</p>
+				<a
+					href={`mailto:${data.basics.email}`}
+					class="mt-4 block font-display text-3xl leading-tight text-paper no-underline hover:text-accent-soft md:text-5xl"
+				>
+					{data.basics.email}
+				</a>
+			</div>
+			<ul class="flex flex-wrap gap-2">
+				{
+					[
+						...socials.filter((social) => social.title !== 'RSS Feed'),
+						...data.basics.customFields.map((field) => ({
+							title: field.text === 'Music47ell' ? (field.link.includes('linkedin') ? 'LinkedIn' : 'GitHub') : field.text,
+							url: field.link,
+						})),
+					].map((link) => (
+						<li>
+							<a
+								href={link.url}
+								class="inline-flex items-center gap-2 rounded-full border border-paper/25 px-4 py-2.5 text-sm text-paper no-underline transition-colors hover:border-paper hover:bg-paper hover:text-ink"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{link.title}
+								<span class="text-[0.8em] opacity-60" aria-hidden="true">↗</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
 </BaseLayout>
 
-<script>
-	const container = document.getElementById('wave-container')
-	if (container) {
-		const runWhenIdle = (callback) => {
-			if ('requestIdleCallback' in window) {
-				window.requestIdleCallback(() => callback(), { timeout: 2000 })
-				return
-			}
-
-			window.setTimeout(callback, 1200)
-		}
-
-		let booted = false
-		const boot = () => {
-			if (booted) return
-			booted = true
-			import('../scripts/init-siri-wave.ts').then((module) =>
-				module.startSiriWave(container),
-			)
-		}
-
-		if ('IntersectionObserver' in window) {
-			const observer = new IntersectionObserver(
-				(entries) => {
-					if (!entries.some((entry) => entry.isIntersecting)) return
-					observer.disconnect()
-					runWhenIdle(boot)
-				},
-				{ rootMargin: '160px' },
-			)
-
-			observer.observe(container)
-		} else {
-			runWhenIdle(boot)
-		}
-	}
-</script>

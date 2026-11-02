@@ -27,28 +27,28 @@ const MonkeyTypeTestResults: React.FC<MonkeyTypeTestResultsProps> = ({
 }) => {
 	if (!results || results.length === 0) {
 		return (
-			<div className="flex justify-center items-center py-10">
-				<div className="border-t-4 border-dracula-dracula border-solid w-16 h-16 rounded-full animate-spin" />
-			</div>
+			<p className="px-5 py-6 text-sm text-ink-mute">
+				No results recorded yet.
+			</p>
 		)
 	}
 
 	return (
 		<div className="flex flex-col gap-y-2">
-			<div className="border border-dracula-dracula px-4 py-3 bg-dracula-background">
+			<div className="rounded-lg bg-card border border-line px-4 py-3 bg-paper-deep">
 				<h2 className="uppercase font-semibold tracking-wide text-sm">
 					{title}
 				</h2>
 			</div>
 
-			<div className="border border-dracula-dracula overflow-hidden">
+			<div className="border border-line overflow-hidden">
 				{results.map((result, index) => (
 					<div
 						key={result.timestamp}
-						className="flex items-center justify-between px-4 py-4 border-b border-dracula-dracula hover:bg-dracula-background/50 transition-colors last:border-b-0"
+						className="flex items-center justify-between px-4 py-4 border-b border-line hover:bg-paper-deep/40 transition-colors last:border-b-0"
 					>
 						{/* Rank */}
-						<div className="flex items-center justify-center w-8 h-8 rounded border border-dracula-dracula font-bold text-sm shrink-0">
+						<div className="flex items-center justify-center w-8 h-8 rounded border border-line font-bold text-sm shrink-0">
 							{index + 1}
 						</div>
 
