@@ -4,6 +4,7 @@ import { useState, useRef } from 'react'
 interface Track {
 	artist: string
 	image?: string
+	fallbackImage?: string
 	title: string
 	preview?: string
 	love: boolean
@@ -12,6 +13,40 @@ interface Track {
 
 interface RecentTracksProps {
 	tracks: Track[]
+}
+
+// Local fallback shown when no service has usable cover art.
+const PLACEHOLDER_IMAGE = '/images/others/black-square.png'
+
+// Cover Art Archive has no scan for some releases and answers 404, and Last.fm
+// occasionally serves a `.png` URL whose file only exists as `.jpg`. Walk the chain:
+// CAA -> CAA .jpg -> Last.fm -> Last.fm .jpg -> placeholder, each attempt made once.
+const candidatesFor = (track: Track): string[] => {
+	const list: string[] = []
+	const add = (url: string | undefined) => {
+		if (!url || list.includes(url)) return
+		list.push(url)
+		const jpg = url.replace(/\.png$/i, '.jpg')
+		if (jpg !== url && !list.includes(jpg)) list.push(jpg)
+	}
+	add(track.image)
+	add(track.fallbackImage)
+	add(PLACEHOLDER_IMAGE)
+	return list
+}
+
+const handleImageError = (
+	event: { currentTarget: HTMLImageElement },
+	track: Track,
+) => {
+	const img = event.currentTarget
+	const candidates = candidatesFor(track)
+	const index = Number(img.dataset.imageStep ?? '0')
+	const next = candidates[index + 1]
+
+	if (!next) return
+	img.dataset.imageStep = String(index + 1)
+	img.src = next
 }
 
 const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
@@ -86,12 +121,13 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 				>
 					<div className="relative flex-shrink-0">
 						<img
-							src={track.image}
+							src={track.image || PLACEHOLDER_IMAGE}
 							alt={track.title}
 							className="h-28 w-28 object-cover"
 							width="112"
 							height="112"
 							loading="lazy"
+							onError={(event) => handleImageError(event, track)}
 						/>
 
 						{track.lastfmPlaycount !== undefined && (

@@ -1,4 +1,6 @@
 ---
+const PLACEHOLDER_IMAGE = '/images/others/black-square.png'
+
 const { isPlaying, artist, title, image, url, preview, love } = await fetch(
 	'/api/listenbrainz/now-playing',
 )
@@ -32,7 +34,7 @@ const { isPlaying, artist, title, image, url, preview, love } = await fetch(
     <a href={url} class="flex items-center gap-5">
       <div class="relative flex-shrink-0">
         <img
-          src={image}
+          src={image || PLACEHOLDER_IMAGE}
           alt={title}
           title={title}
           width={100}

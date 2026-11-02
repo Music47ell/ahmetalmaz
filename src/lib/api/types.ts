@@ -4,6 +4,7 @@ export interface TrackInfo {
 	mbid: string | null
 	release_mbid: string | null
 	image: string
+	fallbackImage?: string
 	preview: string | null
 	love?: boolean
 	lastfmPlaycount?: number

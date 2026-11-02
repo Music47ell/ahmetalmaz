@@ -17,6 +17,8 @@ export const getNowPlaying = async () => {
 		const trackInfo = {
 			artist: track.artist_name,
 			title: track.track_name,
+			// ListenBrainz "playing now" carries no release id, so there is no curated
+			// cover to link to; the component renders the placeholder instead.
 			image: '',
 			preview: '',
 			isPlaying: true,
@@ -40,19 +42,22 @@ export const getNowPlaying = async () => {
 			}
 		}
 
+		// 30 second preview from Deezer. Only the preview URL is used: Deezer's cover
+		// image CDN returns 403, so artwork is not requested from it.
 		try {
+			const query = encodeURIComponent(`${trackInfo.title} ${trackInfo.artist}`)
 			const deezerRes = await fetch(
-				`https://api.deezer.com/search/track?q=${encodeURIComponent(trackInfo.title)} ${encodeURIComponent(trackInfo.artist)}&limit=1`,
+				`https://api.deezer.com/search/track?q=${query}&limit=1`,
 			)
-			const deezerData = await deezerRes.json()
-
-			const first = deezerData.data?.[0]
-			if (first) {
-				trackInfo.image = first.album?.cover_medium || ''
-				trackInfo.preview = first.preview || ''
+			if (deezerRes.ok) {
+				const deezerData = await deezerRes.json()
+				const preview = deezerData.data?.[0]?.preview
+				if (typeof preview === 'string' && preview.startsWith('https://')) {
+					trackInfo.preview = preview
+				}
 			}
 		} catch (err) {
-			logError('Error fetching Deezer data for now playing track:', err)
+			logError('Error fetching Deezer preview for now playing track:', err)
 		}
 
 		return trackInfo
