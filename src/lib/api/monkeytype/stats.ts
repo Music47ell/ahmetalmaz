@@ -58,7 +58,7 @@ export const getMonkeyTypeStats = async (): Promise<MonkeyTypeStats> =>
 		}
 
 		if (!username) {
-			throw new Error('MONKEYTYPE_USERNAME environment variable is not set')
+			throw new Error('USERNAME environment variable is not set')
 		}
 
 		try {
