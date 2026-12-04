@@ -15,8 +15,7 @@ const isActive = (activePath?: RegExp) =>
  * of being cut off. Anything longer is excluded so the header cannot get tall.
  */
 const shortQuotes = quotes.filter((entry) => [...entry.quote].length <= 56)
-const tagline =
-	shortQuotes[Math.floor(Math.random() * shortQuotes.length)] ??
+const tagline = shortQuotes[Math.floor(Math.random() * shortQuotes.length)] ??
 	quotes[0] ?? {
 		quote: 'Just do it.',
 		source: '',
@@ -33,12 +32,13 @@ const tagline =
 	<div
 		class="glass shell flex min-h-[52px] items-center justify-between gap-4 rounded-none pr-2 pl-3 transition-all duration-500 ease-[var(--ease-out-expo)] data-[scrolled=true]:min-h-12 sm:gap-6 sm:pl-4"
 	>
-		<!-- Brand: avatar and name link home; the quote links to its source -->
+		<!-- Brand: the avatar starts the console game; the name links home -->
 		<div class="flex h-full min-w-0 items-center gap-2.5">
-			<a
-				href="/"
-				class="group relative h-9 w-9 shrink-0 overflow-hidden rounded-none border border-white/10 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-6 group-hover:scale-105"
-				aria-label={`${siteMetadata.name}, home`}
+			<button
+				type="button"
+				data-snake-trigger="alt-avatar"
+				class="group relative block h-9 w-9 shrink-0 cursor-pointer overflow-hidden rounded-none border border-white/10 bg-transparent p-0 transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-rotate-6 hover:scale-105"
+				aria-label="Start the Doomguy console game"
 			>
 				<Image
 					src={siteMetadata.avatar}
@@ -54,7 +54,7 @@ const tagline =
 					height="36"
 					class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
 				/>
-			</a>
+			</button>
 			<div class="flex min-w-0 flex-col leading-none">
 				<a
 					href="/"
