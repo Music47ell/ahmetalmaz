@@ -45,7 +45,7 @@
     "showHeading": true,
     "keepTogether": false,
     "startOnNewPage": false,
-    "content": "<p>Backend-focused Full-Stack Developer skilled in building scalable, production-ready systems with Node.js/Bun, Redis, and SQL. Leveraging AI-assisted development to accelerate debugging, resolve issues efficiently, and improve overall engineering velocity.</p><p>Experienced in API design, real-time services, custom analytics platforms, and managing infrastructure with CI/CD pipelines on self-hosted servers. Fluent in English and Arabic with strong collaboration skills.</p>"
+    "content": "<p data-resume-whitespace=\"preserve\">Backend-focused Full-Stack Developer skilled in building scalable, production-ready systems with Node.js, Redis, and SQL. Leveraging AI-assisted development to accelerate debugging, resolve issues efficiently, and improve overall engineering velocity.</p><p>Experienced in API design, real-time services, custom analytics platforms, and managing infrastructure with CI/CD pipelines on self-hosted servers. Fluent in English and Arabic with strong collaboration skills.</p>"
   },
   "sections": {
     "profiles": {
@@ -253,7 +253,7 @@
             "label": "",
             "inlineLink": false
           },
-          "description": "<p><strong>Arabic Localization, RTL Support &amp; SEO Automation</strong></p><p>- Arabic i18n + RTL: Added complete Arabic locale, RTL styles, locale routing, and IBM Plex Sans Arabic fonts.</p><p data-resume-whitespace=\"preserve\">- AI translation pipeline: Built a Gemini-based translate API with one-click translation buttons in the Payload admin.</p><p>- Translation sync tooling: Extend sync/validate scripts to cover en/de/ar and fail builds on missing keys.</p><p>- SEO automation: Regenerated sitemaps for all locales, prerendering and SEO component updates.</p><p data-resume-whitespace=\"preserve\">- Pages: Updated all pages for new locales and RTL.</p>"
+          "description": "<p><strong>Arabic Localization, RTL Support &amp; SEO Automation</strong></p><ul><li><p data-resume-whitespace=\"preserve\">Arabic i18n + RTL: Added complete Arabic locale, RTL styles, and IBM Plex Sans Arabic fonts.</p></li><li><p data-resume-whitespace=\"preserve\">AI translation pipeline: Built a Gemini-based translate API with one-click translation buttons in the Payload admin.</p></li><li><p data-resume-whitespace=\"preserve\">Translation sync tooling: Extend sync/validate scripts to cover en/de/ar and fail builds on missing keys.</p></li><li><p data-resume-whitespace=\"preserve\">SEO automation: Regenerated sitemaps for all locales, prerendering and SEO component updates.</p></li><li><p data-resume-whitespace=\"preserve\">Pages: Updated all pages for new locales and RTL.</p></li></ul><p></p>"
         }
       ]
     },

@@ -1,17 +1,16 @@
-import type { CollectionEntry } from 'astro:content'
-
-export interface ResumeItem {
-	id: string
-	hidden?: boolean
-}
-
+/**
+ * Shapes for the JSON Resume at src/data/resume/index.json.
+ * Only the parts the site reads are typed here.
+ */
 export interface ResumeProject {
 	name: string
+	hidden?: boolean
 	description: string
 	website: { url: string }
 }
 
 export interface ResumeExperience {
+	hidden?: boolean
 	company: string
 	position: string
 	location: string
@@ -22,6 +21,32 @@ export interface ResumeExperience {
 export interface ResumeSkillGroup {
 	name: string
 	keywords: string[]
+}
+
+export interface ResumeCertification {
+	title: string
+	issuer: string
+	date: string
+	website: { url: string }
+}
+
+export interface ResumePublication {
+	title: string
+	date: string
+	website: { url: string }
+}
+
+export interface ResumeVolunteer {
+	organization: string
+	location: string
+	period: string
+	description: string
+}
+
+export interface ResumeReference {
+	name: string
+	position: string
+	website: { url: string }
 }
 
 export interface ResumeData {
@@ -39,24 +64,9 @@ export interface ResumeData {
 		projects: { items: ResumeProject[] }
 		skills: { items: ResumeSkillGroup[] }
 		languages: { items: { language: string; fluency: string }[] }
-		certifications: {
-			items: { title: string; issuer: string; date: string; website: { url: string } }[]
-		}
+		certifications: { items: ResumeCertification[] }
+		publications: { items: ResumePublication[] }
+		volunteer: { items: ResumeVolunteer[] }
+		references: { items: ResumeReference[] }
 	}
 }
-
-/** Markdown front matter is indented differently from the resume, so flatten. */
-const cleanFrontMatter = (excerpt?: string) => excerpt?.replace(/\s+/g, ' ').trim()
-
-/** A short, readable version of an excerpt for compact list items. */
-export const clampText = (text: string | undefined, max: number) => {
-	const value = cleanFrontMatter(text)
-	if (!value) return ''
-	if (value.length <= max) return value
-	const cut = value.slice(0, max)
-	const lastSpace = cut.lastIndexOf(' ')
-	return `${cut.slice(0, lastSpace > max * 0.6 ? lastSpace : max).trim()}…`
-}
-
-export const postPath = (post: CollectionEntry<'posts'>) =>
-	`/blog/${post.data.slug}`

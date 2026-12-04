@@ -1,0 +1,361 @@
+---
+import resume from '../data/resume/index.json'
+import type { ResumeData } from '../lib/content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const data = resume as unknown as ResumeData
+const { basics, summary, sections } = data
+
+const experience = sections.experience.items.filter((item) => !item.hidden)
+const projects = sections.projects.items.filter((item) => !item.hidden)
+const education = sections.education.items
+const skills = sections.skills.items
+const languages = sections.languages.items
+const certifications = sections.certifications.items
+const publications = sections.publications.items
+const volunteer = sections.volunteer.items
+const references = sections.references.items
+
+const contact = [
+	{ label: 'Email', text: basics.email, href: `mailto:${basics.email}` },
+	...basics.customFields.map((field) => {
+		const label = field.link.includes('linkedin') ? 'LinkedIn' : 'GitHub'
+		return { label, text: label, href: field.link }
+	}),
+]
+
+const resumePdf = '/ahmetalmaz-resume.pdf'
+---
+
+<BaseLayout
+	title={`Resume — ${basics.name}`}
+	excerpt={`${basics.headline} · ${basics.location}. Resume of ${basics.name}.`}
+	type="website"
+	slug="/resume"
+>
+	<section class="shell pt-16 pb-10 md:pt-24">
+		<p class="eyebrow">Resume</p>
+
+		<div class="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+			<div class="min-w-0">
+				<h1
+					class="text-balance font-display text-5xl leading-[1.02] tracking-[-0.02em] text-bone md:text-7xl"
+				>
+					{basics.name}
+				</h1>
+				<p class="mt-3 text-lg text-ash">
+					{basics.headline} <span class="text-steel">·</span>
+					{basics.location}
+				</p>
+
+				<ul class="mt-5 flex flex-wrap items-center gap-1.5">
+					{
+						contact.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									class="pill no-underline transition-colors hover:border-blood hover:text-bone"
+									aria-label={item.label}
+								>
+									{item.text}
+									<span class="text-steel" aria-hidden="true">
+										↗
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<a
+				href={resumePdf}
+				class="no-print inline-flex shrink-0 items-center gap-2 self-start rounded-none bg-blood px-6 py-3 text-sm font-medium text-bone no-underline transition-colors hover:bg-ember md:self-auto"
+				download
+			>
+				Download PDF
+				<span aria-hidden="true">↓</span>
+			</a>
+		</div>
+	</section>
+
+	<div class="shell pb-24 md:pb-32">
+		{
+			summary.content && (
+				<section>
+					<h2 class="eyebrow">Summary</h2>
+					<div
+						class="resume-body mt-4 max-w-4xl text-[0.9375rem] leading-relaxed [&_p+p]:mt-4"
+						set:html={summary.content}
+					/>
+				</section>
+			)
+		}
+
+		{
+			experience.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Experience</h2>
+					<ol class="mt-6 divide-y divide-steel">
+						{experience.map((job) => (
+							<li class="grid gap-1 py-5 md:grid-cols-[10rem_1fr] md:items-baseline md:gap-6">
+								<span class="font-mono text-[0.6875rem] tracking-[0.08em] text-ash uppercase">
+									{job.period}
+								</span>
+								<div>
+									<h3 class="text-lg leading-snug text-bone">{job.position}</h3>
+									<p class="mt-0.5 text-sm text-ash">
+										{job.company}
+										{job.location && (
+											<>
+												<span class="px-1.5 text-steel">·</span>
+												{job.location}
+											</>
+										)}
+									</p>
+								</div>
+							</li>
+						))}
+					</ol>
+				</section>
+			)
+		}
+
+		{
+			education.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Education</h2>
+					<ul class="mt-6 divide-y divide-steel">
+						{education.map((item) => (
+							<li class="py-5">
+								<h3 class="text-lg leading-snug text-bone">{item.area}</h3>
+								<p class="mt-0.5 text-sm text-ash">{item.school}</p>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{
+			references.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">References</h2>
+					<ul class="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+						{references.map((item) => (
+							<li>
+								<a
+									href={item.website.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="flex flex-col no-underline transition-colors hover:text-blood"
+								>
+									<span class="text-base text-bone">{item.name}</span>
+									<span class="mt-0.5 text-sm text-ash">{item.position}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{
+			volunteer.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Volunteering</h2>
+					{volunteer.map((item) => (
+						<div class="mt-6">
+							<h3 class="text-lg leading-snug text-bone">{item.organization}</h3>
+							<p class="mt-0.5 font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase">
+								{item.location} · {item.period}
+							</p>
+							<div class="resume-body mt-3" set:html={item.description} />
+						</div>
+					))}
+				</section>
+			)
+		}
+
+		{
+			projects.length > 0 && (
+				<section class="section-rule mt-12 pt-8 print:break-before-page">
+					<h2 class="eyebrow">Projects</h2>
+					<ul class="project-grid mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+						{projects.map((project) => (
+							<li class="flex flex-col">
+								<a
+									href={project.website.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="font-display text-xl leading-tight text-bone no-underline transition-colors hover:text-blood"
+								>
+									{project.name.trim()}
+								</a>
+								<div class="resume-body mt-3" set:html={project.description} />
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{
+			languages.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Languages</h2>
+					<ul class="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+						{languages.map((item) => (
+							<li class="flex items-baseline justify-between gap-3 border-b border-steel pb-2 text-sm">
+								<span class="text-bone">{item.language}</span>
+								<span class="font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase">
+									{item.fluency}
+								</span>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{
+			skills.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Skills</h2>
+					<dl class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+						{skills.map((group) => (
+							<div>
+								<dt class="font-mono text-[0.625rem] tracking-[0.12em] text-ash uppercase">
+									{group.name}
+								</dt>
+								<dd class="mt-3 flex flex-wrap gap-1.5">
+									{group.keywords.map((keyword) => (
+										<span class="pill">{keyword}</span>
+									))}
+								</dd>
+							</div>
+						))}
+					</dl>
+				</section>
+			)
+		}
+
+		{
+			certifications.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Certifications</h2>
+					<ul class="mt-6 grid gap-3 sm:grid-cols-2">
+						{certifications.map((item) => (
+							<li>
+								<a
+									href={item.website.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="group flex h-full flex-col no-underline transition-colors"
+								>
+									<span class="text-base leading-snug text-bone transition-colors group-hover:text-blood">
+										{item.title}
+									</span>
+									<span class="mt-1 font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase">
+										{item.issuer} · {item.date}
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{
+			publications.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Publications</h2>
+					<ul class="mt-6 divide-y divide-steel">
+						{publications.map((item) => (
+							<li>
+								<a
+									href={item.website.url}
+									class="group flex flex-col gap-1 py-4 no-underline sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+								>
+									<span class="text-base text-bone transition-colors group-hover:text-blood">
+										{item.title}
+									</span>
+									<span class="shrink-0 font-mono text-[0.6875rem] tracking-[0.08em] text-ash uppercase">
+										{item.date}
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+	</div>
+</BaseLayout>
+
+<style>
+	/* An odd number of projects would leave a bare cell showing the grid
+	   background, so let the last one span the row on wide screens. */
+	@media (min-width: 640px) {
+		.project-grid > li:last-child:nth-child(odd) {
+			grid-column: span 2;
+		}
+	}
+
+	/* Print: this page doubles as a PDF, so flatten it to black on white and
+	   drop the chrome. @page must stay top level — nesting it inside the media
+	   query invalidates the whole block. */
+	@page {
+		size: A4;
+		margin: 14mm;
+	}
+
+	@media print {
+		:global(body) {
+			background: #fff !important;
+			color: #111 !important;
+		}
+
+		:global(main) {
+			padding-top: 0 !important;
+		}
+
+		/* the shared top glow lives in the layout, so it needs a global selector */
+		:global(body > div.pointer-events-none) {
+			display: none !important;
+		}
+
+		.no-print {
+			display: none !important;
+		}
+
+		:global(.shell) {
+			max-width: none !important;
+			padding-inline: 0 !important;
+		}
+
+		:global(section),
+		:global(div),
+		:global(ul),
+		:global(ol),
+		:global(li),
+		:global(span),
+		:global(p),
+		:global(h1),
+		:global(h2),
+		:global(h3),
+		:global(a),
+		:global(dt),
+		:global(dd) {
+			color: #111 !important;
+			background: transparent !important;
+			border-color: #bbb !important;
+			box-shadow: none !important;
+		}
+
+		:global(.pill) {
+			border: 1px solid #ccc !important;
+		}
+	}
+</style>
