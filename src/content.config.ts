@@ -7,7 +7,7 @@ const posts = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		excerpt: z.string().optional(),
-		slug: z.string().optional(),
+		slug: z.string(),
 		draft: z.boolean().default(false),
 		category: z.string(),
 		tags: z.array(z.string()),

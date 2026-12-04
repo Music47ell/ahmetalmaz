@@ -12,12 +12,12 @@ const width = 1200
 const height = 630
 
 const colors = {
-	nosferatu: '#282a36',
-	aro: '#44475a',
-	cullen: '#f8f8f2',
-	dracula: '#bd93f9',
-	lincoln: '#f1fa8c',
-	marcelin: '#ff5555',
+	nosferatu: '#070708',
+	aro: '#0d0d0f',
+	cullen: '#f2f0ec',
+	dracula: '#e21b2d',
+	lincoln: '#f2f0ec',
+	marcelin: '#ff4a57',
 }
 
 const CUSTOM_PAGES = [
@@ -34,6 +34,18 @@ const CUSTOM_PAGES = [
 		pubdate: '',
 	},
 	{
+		slug: 'stats',
+		title: 'Stats',
+		excerpt: 'Live numbers from the services I run.',
+		pubdate: '',
+	},
+	{
+		slug: 'resume',
+		title: 'Resume',
+		excerpt: 'Full Stack Developer from Türkiye.',
+		pubdate: '',
+	},
+	{
 		slug: '404',
 		title: 'Page Not Found',
 		excerpt: 'This page doesn’t exist.',
@@ -43,6 +55,12 @@ const CUSTOM_PAGES = [
 		slug: '500',
 		title: 'Server Error',
 		excerpt: 'Something went wrong.',
+		pubdate: '',
+	},
+	{
+		slug: 'success',
+		title: 'Payment Successful',
+		excerpt: 'Thank you for supporting the site.',
 		pubdate: '',
 	},
 ]
@@ -208,13 +226,17 @@ async function generateContentPages() {
 			const title = data.title
 			const excerpt = data.excerpt
 			const pubdate = data.published
-				? new Date(data.published).toISOString().split('T')[0]
+				? (new Date(data.published).toISOString().split('T')[0] ?? '')
 				: ''
 
 			if (!title) throw new Error('Missing title')
 			if (!excerpt) throw new Error('Missing excerpt')
 
-			const outPath = path.join(OG_OUTPUT_DIR, `${folder}.png`)
+			// Routes use the frontmatter slug when present, so the OG image has
+			// to use the same name; the folder is only a fallback.
+			const pageSlug =
+				typeof data.slug === 'string' && data.slug ? data.slug : folder
+			const outPath = path.join(OG_OUTPUT_DIR, `${pageSlug}.png`)
 
 			await generateOg(title, excerpt, pubdate, outPath)
 
