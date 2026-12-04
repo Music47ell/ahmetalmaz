@@ -2,7 +2,7 @@ import type React from 'react'
 import OverviewItem from '../Overview'
 
 interface BlogStatsProps {
-	totalViews?: number
+	totalViews?: number | undefined
 	loaded: boolean
 	postCount: number
 	wordCount: number

@@ -12,7 +12,7 @@ interface RecentGamesProps {
 const RecentGames: React.FC<RecentGamesProps> = ({ games }) => {
 	if (!games.length) {
 		return (
-			<p className="px-5 py-6 text-sm text-ink-mute">
+			<p className="px-5 py-6 text-sm text-ash">
 				No recent games recorded yet.
 			</p>
 		)

@@ -17,14 +17,13 @@ interface CitiesGlobeProps {
 	classNames?: string
 }
 
-// Warm paper palette (matches the redesign tokens in tailwind.css)
+// Blood palette (matches the redesign tokens in tailwind.css)
 const PALETTE = {
-	bg: '#f3efe8',
-	currentLine: '#ded6c9',
-	selection: '#efeae1',
-	comment: '#c4471f',
-	purple: '#c4471f',
-	green: '#c4471f',
+	surface: '#000000',
+	borders: '#e21b2d',
+	atmosphere: '#e21b2d',
+	stars: '#6d1519',
+	cities: '#ff4a57',
 } as const
 
 const CitiesGlobe = ({
@@ -39,7 +38,7 @@ const CitiesGlobe = ({
 	useEffect(() => {
 		let cancelled = false
 
-		const boot = async () => {
+		const boot = async (): Promise<(() => void) | undefined> => {
 			if (!ref.current) return
 
 			try {
@@ -59,7 +58,7 @@ const CitiesGlobe = ({
 					lng: d.longitude,
 					altitude: Math.min(0.8, Math.max(0.01, d.total / 50)),
 					radius: 0.3,
-					color: PALETTE.green,
+					color: PALETTE.cities,
 				}))
 				if (cancelled) return
 
@@ -72,19 +71,19 @@ const CitiesGlobe = ({
 					.backgroundColor('rgba(255, 255, 255, 0)')
 					.globeMaterial(
 						new THREE.MeshPhongMaterial({
-							color: PALETTE.bg,
-							opacity: 0.7,
+							color: PALETTE.surface,
+							opacity: 1,
 							transparent: true,
 						}),
 					)
-					.atmosphereColor(PALETTE.purple)
-					.showGraticules(true)
+					.atmosphereColor(PALETTE.atmosphere)
+					.showGraticules(false)
 					.hexPolygonsData(
 						(geojson as { features: unknown[] }).features as never,
 					)
 					.hexPolygonResolution(3)
 					.hexPolygonMargin(0.4)
-					.hexPolygonColor(() => PALETTE.currentLine)
+					.hexPolygonColor(() => PALETTE.borders)
 					.onGlobeReady(() => {
 						if (!cancelled) setIsLoaded(true)
 					})
@@ -114,17 +113,19 @@ const CitiesGlobe = ({
 						return new THREE.Mesh(
 							new THREE.SphereGeometry(0.3),
 							new THREE.MeshBasicMaterial({
-								color: PALETTE.comment,
+								color: PALETTE.stars,
 								opacity: 0.9,
 								transparent: true,
 							}),
 						)
 					})
-					.customThreeObjectUpdate(
-						(obj, d: { lat: number; lng: number; alt: number }) => {
-							Object.assign(obj.position, world.getCoords(d.lat, d.lng, d.alt))
-						},
-					)
+					.customThreeObjectUpdate((obj, d) => {
+						const point = d as { lat: number; lng: number; alt: number }
+						Object.assign(
+							obj.position,
+							world.getCoords(point.lat, point.lng, point.alt),
+						)
+					})
 
 				world.pointOfView({ lat: 19.05, lng: -50.42, altitude })
 
@@ -146,6 +147,8 @@ const CitiesGlobe = ({
 			} catch {
 				// globe is decorative — fail silently
 			}
+
+			return undefined
 		}
 
 		const cleanup = boot()
@@ -160,7 +163,7 @@ const CitiesGlobe = ({
 		<div className="relative flex items-center justify-center overflow-hidden w-fit">
 			{!isLoaded && (
 				<div className="absolute flex items-center justify-center h-full w-full">
-					<div className="h-8 w-8 rounded-full border-2 border-line border-t-accent animate-spin" />
+					<div className="h-8 w-8 rounded-none border-2 border-steel border-t-accent animate-spin" />
 				</div>
 			)}
 			<div

@@ -2,7 +2,7 @@ import type React from 'react'
 
 interface OverviewItemProps {
 	label: string
-	value?: number
+	value?: number | undefined
 }
 
 const formatNumberWithCommas = (num?: number | null): string => {
@@ -14,11 +14,11 @@ const formatNumberWithCommas = (num?: number | null): string => {
 
 const OverviewItem: React.FC<OverviewItemProps> = ({ label, value }) => {
 	return (
-		<div className="flex flex-col justify-between gap-6 rounded-lg border border-line bg-card p-5">
-			<span className="font-mono text-[0.625rem] tracking-[0.14em] text-ink-mute uppercase">
+		<div className="flex flex-col justify-between gap-6 rounded-none border border-steel bg-panel p-5">
+			<span className="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase">
 				{label}
 			</span>
-			<span className="font-display text-4xl leading-none text-ink">
+			<span className="font-display text-4xl leading-none text-bone">
 				{value === undefined ? '—' : formatNumberWithCommas(value)}
 			</span>
 		</div>

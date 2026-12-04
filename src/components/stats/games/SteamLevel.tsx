@@ -43,12 +43,12 @@ const BadgeDescription: React.FC<{ description: string }> = ({
 				onMouseEnter={() => setOpen(true)}
 				onMouseLeave={() => setOpen(false)}
 				onClick={() => setOpen((prev) => !prev)}
-				className="ml-2 inline-flex h-5 w-5 cursor-help items-center justify-center rounded-full border border-line text-xs font-bold text-ink-soft hover:bg-paper-deep"
+				className="ml-2 inline-flex h-5 w-5 cursor-help items-center justify-center rounded-none border border-steel text-xs font-bold text-ash hover:bg-panel"
 			>
 				?
 			</button>
 			{open && (
-				<span className="absolute top-full left-0 z-10 mt-2 max-w-xs rounded-md border border-line bg-card px-3 py-2 text-sm text-ink shadow-lg">
+				<span className="absolute top-full left-0 z-10 mt-2 max-w-xs rounded-none border border-steel bg-panel px-3 py-2 text-sm text-bone ">
 					{description}
 				</span>
 			)}
@@ -60,17 +60,17 @@ const SteamLevel: React.FC<SteamLevelProps> = ({ level }) => {
 	if (!level.badges.length) {
 		return (
 			<div className="flex justify-center items-center py-10">
-				<div className="h-8 w-8 rounded-full border-2 border-line border-t-accent animate-spin" />
+				<div className="h-8 w-8 rounded-none border-2 border-steel border-t-accent animate-spin" />
 			</div>
 		)
 	}
 
 	return (
-		<div className="flex flex-col border border-line shadow-lg">
+		<div className="flex flex-col border border-steel ">
 			{level.badges.map((badge) => (
 				<div
 					key={`${badge.badgeId}-${badge.level}`}
-					className="relative flex items-center gap-4 p-4 border-b border-line last:border-b-0"
+					className="relative flex items-center gap-4 p-4 border-b border-steel last:border-b-0"
 				>
 					{badge.icon ? (
 						<img
@@ -83,17 +83,17 @@ const SteamLevel: React.FC<SteamLevelProps> = ({ level }) => {
 							className="block shrink-0"
 						/>
 					) : (
-						<div className="h-16 w-16 animate-pulse bg-white shrink-0" />
+						<div className="h-16 w-16 animate-pulse bg-panel shrink-0" />
 					)}
 
 					<div className="flex flex-col gap-1 w-full">
-						<p className="text-base font-semibold text-ink md:text-lg">
+						<p className="text-base font-semibold text-bone md:text-lg">
 							{badge.name ?? `Badge #${badge.badgeId}`}
 							{badge.description && (
 								<BadgeDescription description={badge.description} />
 							)}
 						</p>
-						<p className="text-xs text-accent">
+						<p className="text-xs text-blood">
 							Level {badge.level} · {badge.xp} XP · Earned{' '}
 							{formatDate(badge.completionTime)}
 						</p>

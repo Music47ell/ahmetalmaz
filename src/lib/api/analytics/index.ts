@@ -1,3 +1,4 @@
+import type { APIContext } from 'astro'
 import { ensureSchema, getDb } from '../db'
 import type { PageViewPayload } from './payload'
 
@@ -29,6 +30,19 @@ const isSameOriginRequest = (request: Request, siteUrl: URL): boolean => {
 	}
 }
 
+/**
+ * Cloudflare adds a `cf` object to the request. The Node adapter's Request type
+ * does not include it, so narrow it here.
+ */
+type CloudflareRequest = Request & {
+	cf?: {
+		country?: string
+		city?: string
+		latitude?: string | number
+		longitude?: string | number
+	}
+}
+
 export async function insertPageView(
 	context: APIContext,
 	payload: PageViewPayload,
@@ -39,7 +53,7 @@ export async function insertPageView(
 		throw new Error('bad origin')
 	}
 
-	const cf = context.request.cf ?? {}
+	const cf = (context.request as CloudflareRequest).cf ?? {}
 	const hdr = (k: string) => context.request.headers.get(k)
 	// Cloudflare/Tunnel headers are user controlled, so sanitize them before use.
 	const country = String(cf.country ?? hdr('cf-ipcountry') ?? 'Unknown')
@@ -68,13 +82,14 @@ export async function insertPageView(
 	const db = await getDb()
 	await ensureSchema()
 	await db.execute({
-		sql: `INSERT INTO analytics (timestamp, title, slug, referrer, flag, country, city, latitude, longitude)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		sql: `INSERT INTO analytics (timestamp, title, slug, referrer, status, flag, country, city, latitude, longitude)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		args: [
 			Date.now(),
 			payload.title.slice(0, 512),
 			removeTrailingSlash(payload.slug).slice(0, 256),
 			payload.referrer.slice(0, 1024),
+			payload.status,
 			flag,
 			String(country).slice(0, 64),
 			city.slice(0, 128),
@@ -92,24 +107,24 @@ export async function getPageViewStats() {
 	const since = since30d()
 
 	const totalAllTime = await db.execute({
-		sql: `SELECT COUNT(*) AS c FROM analytics WHERE slug != '' AND slug != '/'`,
+		sql: `SELECT COUNT(*) AS c FROM analytics WHERE status = 200 AND slug != '' AND slug != '/'`,
 	})
 
 	const total = await db.execute({
-		sql: `SELECT COUNT(*) AS c FROM analytics WHERE timestamp >= ? AND slug != '' AND slug != '/'`,
+		sql: `SELECT COUNT(*) AS c FROM analytics WHERE timestamp >= ? AND status = 200 AND slug != '' AND slug != '/'`,
 		args: [since],
 	})
 
 	const slugs = await db.execute({
 		sql: `SELECT slug, MAX(title) AS title, COUNT(*) AS total FROM analytics
-			WHERE timestamp >= ? AND slug != '' AND slug != '/'
+			WHERE timestamp >= ? AND status = 200 AND slug != '' AND slug != '/'
 			GROUP BY slug ORDER BY total DESC LIMIT 10`,
 		args: [since],
 	})
 
 	const countries = await db.execute({
 		sql: `SELECT country AS name, MIN(flag) AS flag, COUNT(*) AS total FROM analytics
-			WHERE timestamp >= ? AND slug != '' AND slug != '/'
+			WHERE timestamp >= ? AND status = 200 AND slug != '' AND slug != '/'
 			GROUP BY country ORDER BY total DESC LIMIT 10`,
 		args: [since],
 	})
@@ -144,7 +159,7 @@ export async function getSlugViews(slug: string) {
 	}
 	path = removeTrailingSlash(path)
 	const res = await db.execute({
-		sql: `SELECT COUNT(*) AS c FROM analytics WHERE slug = ?`,
+		sql: `SELECT COUNT(*) AS c FROM analytics WHERE slug = ? AND status = 200`,
 		args: [path],
 	})
 	return { path, count: Number(res.rows[0]?.c ?? 0) }
@@ -165,7 +180,7 @@ export async function getCityViews(): Promise<CityViews[]> {
 		sql: `SELECT city, MAX(country) AS country, AVG(latitude) AS latitude,
 			AVG(longitude) AS longitude, COUNT(*) AS total
 			FROM analytics
-			WHERE slug != '' AND slug != '/' AND latitude IS NOT NULL AND longitude IS NOT NULL
+			WHERE status = 200 AND slug != '' AND slug != '/' AND latitude IS NOT NULL AND longitude IS NOT NULL
 			GROUP BY city ORDER BY total DESC`,
 	})
 	return res.rows.map((r) => ({

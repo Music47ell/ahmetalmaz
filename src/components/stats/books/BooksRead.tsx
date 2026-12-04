@@ -16,13 +16,11 @@ const PLACEHOLDER_IMAGE = '/images/others/black-square.png'
 
 const BooksRead: React.FC<BooksReadProps> = ({ books }) => {
 	if (!books.length) {
-		return (
-			<p className="px-5 py-6 text-sm text-ink-mute">No books recorded yet.</p>
-		)
+		return <p className="px-5 py-6 text-sm text-ash">No books recorded yet.</p>
 	}
 
 	return (
-		<div className="grid gap-2 py-2 md:grid-cols-2 border border-line">
+		<div className="grid gap-2 py-2 md:grid-cols-2 border border-steel">
 			{books.map((book) => (
 				<a
 					key={`${book.title}-${book.author}`}
@@ -44,12 +42,10 @@ const BooksRead: React.FC<BooksReadProps> = ({ books }) => {
 						}}
 					/>
 					<div className="flex flex-col">
-						<p className="text-base font-semibold text-ink md:text-xl">
+						<p className="text-base font-semibold text-bone md:text-xl">
 							{book.title}
 						</p>
-						{book.author && (
-							<p className="text-sm text-ink-mute">{book.author}</p>
-						)}
+						{book.author && <p className="text-sm text-ash">{book.author}</p>}
 					</div>
 				</a>
 			))}

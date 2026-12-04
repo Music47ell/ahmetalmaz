@@ -28,18 +28,16 @@ const formatDate = (timestamp: number): string => {
 
 const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 	return (
-		<div className="flex flex-col gap-y-4 rounded-lg bg-card border border-line px-4 py-3">
+		<div className="flex flex-col gap-y-4 rounded-none bg-panel border border-steel px-4 py-3">
 			{/* Best Record Header */}
-			<div className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
+			<div className="text-xs text-ash uppercase tracking-wider font-semibold">
 				Best Record
 			</div>
 
 			<div className="grid grid-cols-2 gap-4 md:grid-cols-4">
 				{/* WPM */}
 				<div className="flex flex-col">
-					<span className="text-xs text-gray-400 uppercase tracking-wider">
-						WPM
-					</span>
+					<span className="text-xs text-ash uppercase tracking-wider">WPM</span>
 					<span className="text-2xl font-semibold text-white">
 						{stats.bestRecord.wpm}
 					</span>
@@ -47,7 +45,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 
 				{/* Accuracy */}
 				<div className="flex flex-col">
-					<span className="text-xs text-gray-400 uppercase tracking-wider">
+					<span className="text-xs text-ash uppercase tracking-wider">
 						Accuracy
 					</span>
 					<span className="text-2xl font-semibold text-white">
@@ -57,7 +55,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 
 				{/* Raw WPM */}
 				<div className="flex flex-col">
-					<span className="text-xs text-gray-400 uppercase tracking-wider">
+					<span className="text-xs text-ash uppercase tracking-wider">
 						Raw WPM
 					</span>
 					<span className="text-2xl font-semibold text-white">
@@ -67,7 +65,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 
 				{/* Consistency */}
 				<div className="flex flex-col">
-					<span className="text-xs text-gray-400 uppercase tracking-wider">
+					<span className="text-xs text-ash uppercase tracking-wider">
 						Consistency
 					</span>
 					<span className="text-2xl font-semibold text-white">
@@ -77,11 +75,11 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 			</div>
 
 			{/* Secondary Stats */}
-			<div className="border-t border-line pt-4">
+			<div className="border-t border-steel pt-4">
 				<div className="grid grid-cols-2 gap-4 md:grid-cols-4">
 					{/* Total Tests */}
 					<div className="flex flex-col">
-						<span className="text-xs text-gray-400 uppercase tracking-wider">
+						<span className="text-xs text-ash uppercase tracking-wider">
 							Total Tests
 						</span>
 						<span className="text-lg font-semibold text-white">
@@ -91,7 +89,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 
 					{/* Total Words */}
 					<div className="flex flex-col">
-						<span className="text-xs text-gray-400 uppercase tracking-wider">
+						<span className="text-xs text-ash uppercase tracking-wider">
 							Total Words
 						</span>
 						<span className="text-lg font-semibold text-white">
@@ -101,7 +99,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 
 					{/* Time Typing */}
 					<div className="flex flex-col">
-						<span className="text-xs text-gray-400 uppercase tracking-wider">
+						<span className="text-xs text-ash uppercase tracking-wider">
 							Time Typing
 						</span>
 						<span className="text-lg font-semibold text-white">
@@ -111,7 +109,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 
 					{/* Date */}
 					<div className="flex flex-col">
-						<span className="text-xs text-gray-400 uppercase tracking-wider">
+						<span className="text-xs text-ash uppercase tracking-wider">
 							Date
 						</span>
 						<span className="text-lg font-semibold text-white">

@@ -5,9 +5,9 @@ type SimklStatsProps = {
 	stats: {
 		totalDays: number
 		episodes: { watched: number }
-		movies: { watched: number; minutes: number; days: number }
-		shows: { watched: number; minutes: number; days: number }
-		anime: { watched: number; minutes: number; days: number }
+		movies: { watched: number; days: number }
+		shows: { watched: number; days: number }
+		anime: { watched: number; days: number }
 	}
 }
 

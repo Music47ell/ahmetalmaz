@@ -2,6 +2,7 @@ export interface PageViewPayload {
 	title: string
 	slug: string
 	referrer: string
+	status: number
 }
 
 const MAX_TITLE = 512
@@ -37,7 +38,7 @@ export const parsePageViewPayload = (input: unknown): PageViewPayload => {
 		throw new Error('invalid payload')
 	}
 
-	const { title, slug, referrer } = input as Record<string, unknown>
+	const { title, slug, referrer, status } = input as Record<string, unknown>
 
 	if (typeof slug !== 'string' || slug.length === 0 || slug.length > MAX_SLUG) {
 		throw new Error('invalid slug')
@@ -54,9 +55,20 @@ export const parsePageViewPayload = (input: unknown): PageViewPayload => {
 		throw new Error('invalid referrer')
 	}
 
+	// The browser reports the status of the page it recorded, which lets the
+	// stats query keep 404/500 hits out of the normal page totals.
+	const httpStatus =
+		typeof status === 'number' &&
+		Number.isInteger(status) &&
+		status >= 100 &&
+		status <= 599
+			? status
+			: 200
+
 	return {
 		title: (title ?? '').slice(0, MAX_TITLE),
 		slug,
 		referrer: normalizeReferrer((referrer ?? '').slice(0, MAX_REFERRER)),
+		status: httpStatus,
 	}
 }

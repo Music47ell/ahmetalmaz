@@ -10,12 +10,7 @@ const PLACEHOLDER_IMAGE = '/images/others/black-square.png'
 const LASTFM_PLACEHOLDER_HASH = '2a96cbd8b46e442fc41c2b86b821562f'
 
 const isRealArtwork = (url: string | undefined): url is string =>
-	Boolean(url) && !url.includes(LASTFM_PLACEHOLDER_HASH)
-
-// Last.fm sometimes returns a `.png` URL for artwork that only exists as `.jpg`
-// (the hash is identical), which 404s. The component retries with this variant before
-// giving up on the image.
-const toJpgVariant = (url: string) => url.replace(/\.png$/i, '.jpg')
+	typeof url === 'string' && url.length > 0 && !url.includes(LASTFM_PLACEHOLDER_HASH)
 
 // Cover Art Archive is content addressed by MusicBrainz release id, so the browser and
 // any CDN in between can cache it forever.

@@ -27,28 +27,26 @@ const MonkeyTypeTestResults: React.FC<MonkeyTypeTestResultsProps> = ({
 }) => {
 	if (!results || results.length === 0) {
 		return (
-			<p className="px-5 py-6 text-sm text-ink-mute">
-				No results recorded yet.
-			</p>
+			<p className="px-5 py-6 text-sm text-ash">No results recorded yet.</p>
 		)
 	}
 
 	return (
-		<div className="flex flex-col gap-y-2">
-			<div className="rounded-lg bg-card border border-line px-4 py-3 bg-paper-deep">
-				<h2 className="uppercase font-semibold tracking-wide text-sm">
+		<div className="overflow-hidden rounded-none border border-steel bg-panel">
+			<div className="border-b border-steel px-5 py-3.5">
+				<h2 className="font-mono text-[0.6875rem] tracking-[0.14em] text-ash uppercase">
 					{title}
 				</h2>
 			</div>
 
-			<div className="border border-line overflow-hidden">
+			<div className="overflow-hidden">
 				{results.map((result, index) => (
 					<div
 						key={result.timestamp}
-						className="flex items-center justify-between px-4 py-4 border-b border-line hover:bg-paper-deep/40 transition-colors last:border-b-0"
+						className="flex items-center justify-between px-4 py-4 border-b border-steel hover:bg-panel/40 transition-colors last:border-b-0"
 					>
 						{/* Rank */}
-						<div className="flex items-center justify-center w-8 h-8 rounded border border-line font-bold text-sm shrink-0">
+						<div className="flex items-center justify-center w-8 h-8 rounded-none border border-steel font-bold text-sm shrink-0">
 							{index + 1}
 						</div>
 
@@ -58,10 +56,10 @@ const MonkeyTypeTestResults: React.FC<MonkeyTypeTestResultsProps> = ({
 								<span className="text-lg font-bold text-white">
 									{result.wpm}
 								</span>
-								<span className="text-xs text-gray-500">WPM</span>
+								<span className="text-xs text-ash">WPM</span>
 							</div>
-							<span className="text-gray-600">|</span>
-							<span className="text-xs text-gray-400">
+							<span className="text-ash">|</span>
+							<span className="text-xs text-ash">
 								{formatDate(result.timestamp)}
 							</span>
 						</div>
@@ -72,13 +70,13 @@ const MonkeyTypeTestResults: React.FC<MonkeyTypeTestResultsProps> = ({
 								<span className="text-sm font-semibold text-white">
 									{result.accuracy}%
 								</span>
-								<span className="text-xs text-gray-500">Accuracy</span>
+								<span className="text-xs text-ash">Accuracy</span>
 							</div>
 							<div className="flex flex-col items-end">
 								<span className="text-sm font-semibold text-white">
 									{result.consistency}%
 								</span>
-								<span className="text-xs text-gray-500">Consistency</span>
+								<span className="text-xs text-ash">Consistency</span>
 							</div>
 						</div>
 					</div>

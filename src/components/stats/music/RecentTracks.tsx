@@ -105,17 +105,15 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 	}
 
 	if (!tracks || tracks.length === 0) {
-		return (
-			<p className="px-5 py-6 text-sm text-ink-mute">No tracks recorded yet.</p>
-		)
+		return <p className="px-5 py-6 text-sm text-ash">No tracks recorded yet.</p>
 	}
 
 	return (
-		<div className="flex flex-col border border-line shadow-lg">
+		<div className="flex flex-col border border-steel ">
 			{tracks.map((track, index) => (
 				<div
 					key={`${track.title}-${track.artist}`}
-					className="relative flex items-center gap-4 p-4 border-b border-line"
+					className="relative flex items-center gap-4 p-4 border-b border-steel"
 				>
 					<div className="relative flex-shrink-0">
 						<img
@@ -129,7 +127,7 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 						/>
 
 						{track.lastfmPlaycount !== undefined && (
-							<div className="absolute bottom-0 left-0 flex items-center gap-1 px-2 py-1 rounded-tr-lg backdrop-blur-md bg-black/60 text-xs font-medium text-accent">
+							<div className="absolute bottom-0 left-0 flex items-center gap-1 px-2 py-1 rounded-none backdrop-blur-md bg-black/60 text-xs font-medium text-blood">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									viewBox="0 0 24 24"
@@ -164,15 +162,15 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 					)}
 
 					<div className="flex flex-col w-full pr-8">
-						<p className="text-lg font-semibold text-ink">{track.title}</p>
-						<p className="text-base font-semibold text-ink">{track.artist}</p>
+						<p className="text-lg font-semibold text-bone">{track.title}</p>
+						<p className="text-base font-semibold text-bone">{track.artist}</p>
 
 						{track.preview && (
 							<div className="mt-2 flex flex-col gap-2">
 								<button
 									type="button"
 									onClick={() => togglePlay(index)}
-									className="bg-yellow-500 text-black px-3 py-1 rounded shadow-md hover:bg-yellow-400 transition"
+									className="rounded-none bg-blood px-3 py-1 text-bone shadow-md transition-colors hover:bg-ember"
 								>
 									{playingIndex === index &&
 									audioRefs.current[index]?.paused === false
@@ -191,7 +189,7 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 									<track kind="captions" />
 								</audio>
 
-								<div className="flex items-center gap-2 text-ink text-sm">
+								<div className="flex items-center gap-2 text-bone text-sm">
 									<span>{formatTime(currentTime[index] || 0)}</span>
 									<input
 										type="range"

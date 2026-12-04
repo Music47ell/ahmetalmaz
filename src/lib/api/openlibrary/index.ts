@@ -133,7 +133,7 @@ const toBook = (entry: OpenLibraryEntry): ReadBook => {
 
 	return {
 		// Titles are trimmed at the subtitle to keep the grid readable.
-		title: (work.title ?? '').split(':')[0].trim(),
+		title: (work.title ?? '').split(':')[0]?.trim() ?? '',
 		author: work.author_names?.[0] ?? '',
 		link: workKey ? `https://openlibrary.org${workKey}` : '',
 		poster: coverUrl(work.cover_id),

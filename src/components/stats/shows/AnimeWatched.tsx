@@ -1,18 +1,17 @@
 import type React from 'react'
+import type { SimklAnime } from '../../../lib/api/simkl/watchedAnime'
 
 interface WatchedAnimeProps {
-	anime: Anime[]
+	anime: SimklAnime[]
 }
 
 const WatchedAnime: React.FC<WatchedAnimeProps> = ({ anime }) => {
 	if (!anime.length) {
-		return (
-			<p className="px-5 py-6 text-sm text-ink-mute">No anime recorded yet.</p>
-		)
+		return <p className="px-5 py-6 text-sm text-ash">No anime recorded yet.</p>
 	}
 
 	return (
-		<div className="grid gap-2 py-2 md:grid-cols-2 border border-line">
+		<div className="grid gap-2 py-2 md:grid-cols-2 border border-steel">
 			{anime.map((show) => (
 				<a
 					key={`${show.title}-${show.url}`}
@@ -29,15 +28,15 @@ const WatchedAnime: React.FC<WatchedAnimeProps> = ({ anime }) => {
 							loading="lazy"
 						/>
 					) : (
-						<div className="h-32 w-32 animate-pulse bg-white" />
+						<div className="h-32 w-32 animate-pulse bg-panel" />
 					)}
 
 					<div className="flex flex-col gap-1">
-						<p className="text-base font-semibold text-ink md:text-xl">
+						<p className="text-base font-semibold text-bone md:text-xl">
 							{show.title}
 						</p>
 						{show.rating !== null && (
-							<p className="text-xs text-accent">Rating: {show.rating} ♥</p>
+							<p className="text-xs text-blood">Rating: {show.rating} ♥</p>
 						)}
 					</div>
 				</a>

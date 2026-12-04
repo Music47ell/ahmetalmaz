@@ -5,7 +5,7 @@ export interface SimklMovie {
 	poster: string
 	url: string
 	rating: number | null
-	year?: number
+	year: number | null
 }
 
 type SimklItem = {
