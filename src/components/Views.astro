@@ -2,11 +2,10 @@
 export interface Props {
 	slug: string
 	TrackViews?: boolean
-	trackViews?: boolean
 }
 
 const { slug } = Astro.props
-const shouldTrack = Astro.props.TrackViews ?? Astro.props.trackViews ?? false
+const shouldTrack = Astro.props.TrackViews ?? false
 
 // The database stores the path the browser reports in `window.location.pathname`.
 const path = slug.startsWith('/') ? slug : `/blog/${slug}`

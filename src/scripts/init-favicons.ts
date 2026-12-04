@@ -78,7 +78,7 @@ export const initFavicons = () => {
 			get() {
 				const randomCount = Math.floor(Math.random() * 12)
 				let count = randomCount
-				let display = randomCount
+				let display: string | number = randomCount
 
 				if (randomCount === 11) {
 					count = 50
