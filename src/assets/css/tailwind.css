@@ -3,153 +3,16 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-	--color-turkyie: #e30a17;
-
-	--color-dracula-nosferatu-50: #cdd0e4;
-	--color-dracula-nosferatu-100: #b5bad6;
-	--color-dracula-nosferatu-200: #9ea4c8;
-	--color-dracula-nosferatu-300: #888fb8;
-	--color-dracula-nosferatu-400: #727aa8;
-	--color-dracula-nosferatu-500: #5f6795;
-	--color-dracula-nosferatu-600: #53597c;
-	--color-dracula-nosferatu-700: #454a64;
-	--color-dracula-nosferatu-800: #373a4d;
-	--color-dracula-nosferatu-900: #282a36;
-	--color-dracula-nosferatu: #282a36;
-
-	--color-dracula-aro-50: #f7f7fb;
-	--color-dracula-aro-100: #dfe1ed;
-	--color-dracula-aro-200: #c7cadf;
-	--color-dracula-aro-300: #b1b5d0;
-	--color-dracula-aro-400: #9ba0c0;
-	--color-dracula-aro-500: #858bb0;
-	--color-dracula-aro-600: #71779f;
-	--color-dracula-aro-700: #606689;
-	--color-dracula-aro-800: #525771;
-	--color-dracula-aro-900: #44475a;
-	--color-dracula-aro: #44475a;
-
-	--color-dracula-cullen-50: #f8f8f2;
-	--color-dracula-cullen-100: #eaeada;
-	--color-dracula-cullen-200: #dcdcc3;
-	--color-dracula-cullen-300: #cdcdac;
-	--color-dracula-cullen-400: #bdbd96;
-	--color-dracula-cullen-500: #adad81;
-	--color-dracula-cullen-600: #9c9c6c;
-	--color-dracula-cullen-700: #85855d;
-	--color-dracula-cullen-800: #6d6d4f;
-	--color-dracula-cullen-900: #565641;
-	--color-dracula-cullen: #f8f8f2;
-
-	--color-dracula-vonCount-50: #f0f2f8;
-	--color-dracula-vonCount-100: #d7dcec;
-	--color-dracula-vonCount-200: #bec6df;
-	--color-dracula-vonCount-300: #a6b0d1;
-	--color-dracula-vonCount-400: #8f9bc3;
-	--color-dracula-vonCount-500: #7886b4;
-	--color-dracula-vonCount-600: #6272a4;
-	--color-dracula-vonCount-700: #54628c;
-	--color-dracula-vonCount-800: #485273;
-	--color-dracula-vonCount-900: #3b425a;
-	--color-dracula-vonCount: #6272a4;
-
-	--color-dracula-vanHelsing-50: #fafeff;
-	--color-dracula-vanHelsing-100: #d4f8ff;
-	--color-dracula-vanHelsing-200: #aff0fe;
-	--color-dracula-vanHelsing-300: #8be9fd;
-	--color-dracula-vanHelsing-400: #67e1fb;
-	--color-dracula-vanHelsing-500: #44d9f8;
-	--color-dracula-vanHelsing-600: #22d0f5;
-	--color-dracula-vanHelsing-700: #0dbfe5;
-	--color-dracula-vanHelsing-800: #0ca0bf;
-	--color-dracula-vanHelsing-900: #0c819a;
-	--color-dracula-vanHelsing: #8be9fd;
-
-	--color-dracula-blade-50: #e2ffe9;
-	--color-dracula-blade-100: #bcffcd;
-	--color-dracula-blade-200: #97feb1;
-	--color-dracula-blade-300: #73fc96;
-	--color-dracula-blade-400: #50fa7b;
-	--color-dracula-blade-500: #2df760;
-	--color-dracula-blade-600: #0cf346;
-	--color-dracula-blade-700: #0ccd3d;
-	--color-dracula-blade-800: #0ba833;
-	--color-dracula-blade-900: #0a8329;
-	--color-dracula-blade: #50fa7b;
-
-	--color-dracula-morbius-50: #ffefdd;
-	--color-dracula-morbius-100: #ffdcb7;
-	--color-dracula-morbius-200: #ffca92;
-	--color-dracula-morbius-300: #ffb86c;
-	--color-dracula-morbius-400: #fda648;
-	--color-dracula-morbius-500: #fb9325;
-	--color-dracula-morbius-600: #f38107;
-	--color-dracula-morbius-700: #cd6d08;
-	--color-dracula-morbius-800: #a75a08;
-	--color-dracula-morbius-900: #824707;
-	--color-dracula-morbius: #ffb86c;
-
-	--color-dracula-buffy-50: #ffeaf6;
-	--color-dracula-buffy-100: #ffc4e6;
-	--color-dracula-buffy-200: #ff9fd6;
-	--color-dracula-buffy-300: #ff79c6;
-	--color-dracula-buffy-400: #fd55b6;
-	--color-dracula-buffy-500: #fb31a5;
-	--color-dracula-buffy-600: #f80e95;
-	--color-dracula-buffy-700: #d90880;
-	--color-dracula-buffy-800: #b3086b;
-	--color-dracula-buffy-900: #8e0855;
-	--color-dracula-buffy: #ff79c6;
-
-	--color-dracula-dracula-50: #fefeff;
-	--color-dracula-dracula-100: #e9dafe;
-	--color-dracula-dracula-200: #d3b6fc;
-	--color-dracula-dracula-300: #bd93f9;
-	--color-dracula-dracula-400: #a771f6;
-	--color-dracula-dracula-500: #924ff2;
-	--color-dracula-dracula-600: #7d2eed;
-	--color-dracula-dracula-700: #6916e0;
-	--color-dracula-dracula-800: #5914bb;
-	--color-dracula-dracula-900: #491298;
-	--color-dracula-dracula: #bd93f9;
-
-	--color-dracula-marcelin-50: #ffecec;
-	--color-dracula-marcelin-100: #ffc6c6;
-	--color-dracula-marcelin-200: #ffa0a0;
-	--color-dracula-marcelin-300: #ff7b7b;
-	--color-dracula-marcelin-400: #ff5555;
-	--color-dracula-marcelin-500: #fd3131;
-	--color-dracula-marcelin-600: #fb0e0e;
-	--color-dracula-marcelin-700: #dd0606;
-	--color-dracula-marcelin-800: #b70707;
-	--color-dracula-marcelin-900: #910707;
-	--color-dracula-marcelin: #ff5555;
-
-	--color-dracula-lincoln-50: #fefff8;
-	--color-dracula-lincoln-100: #fafed3;
-	--color-dracula-lincoln-200: #f6fcaf;
-	--color-dracula-lincoln-300: #f1fa8c;
-	--color-dracula-lincoln-400: #ebf769;
-	--color-dracula-lincoln-500: #e5f347;
-	--color-dracula-lincoln-600: #dfef26;
-	--color-dracula-lincoln-700: #ccdd12;
-	--color-dracula-lincoln-800: #abb811;
-	--color-dracula-lincoln-900: #899410;
-	--color-dracula-lincoln: #f1fa8c;
-}
-
-@theme {
-	/* Redesign palette: warm paper + ink, one copper accent.
-	   Kept deliberately small so the whole site reads as one system. */
-	--color-paper: #f6f3ee;
-	--color-paper-deep: #efeae1;
-	--color-card: #fbf9f5;
-	--color-ink: #191713;
-	--color-ink-soft: #4a453d;
-	--color-ink-mute: #7a7268;
-	--color-line: #ded6c9;
-	--color-accent: #c4471f;
-	--color-accent-soft: #e8d3c8;
+	/* Metal palette: near-black, one saturated red, bone white.
+	   Kept tiny on purpose, every colour on the site comes from these. */
+	--color-void: #070708;
+	--color-coal: #0d0d0f;
+	--color-panel: #131316;
+	--color-steel: #26262b;
+	--color-ash: #8a8a92;
+	--color-bone: #f2f0ec;
+	--color-blood: #e21b2d;
+	--color-ember: #ff4a57;
 
 	--font-display:
 		'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
@@ -159,27 +22,19 @@
 	--font-mono:
 		'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-	--animate-marquee: marquee 42s linear infinite;
-	--animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+	--animate-halo: halo 9s ease-in-out infinite;
 }
 
-@keyframes marquee {
-	from {
-		transform: translateX(0);
+/* Slow drift of the red glow behind the hero. */
+@keyframes halo {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+		opacity: 0.5;
 	}
-	to {
-		transform: translateX(-50%);
-	}
-}
-
-@keyframes rise {
-	from {
-		opacity: 0;
-		transform: translateY(18px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
+	50% {
+		transform: translate3d(4%, -3%, 0) scale(1.12);
+		opacity: 0.75;
 	}
 }
 
@@ -191,37 +46,49 @@
 @layer base {
 	html {
 		scroll-behavior: smooth;
+		background-color: var(--color-void);
 	}
 
 	body {
 		font-family: var(--font-sans);
-		background-color: var(--color-paper);
-		color: var(--color-ink);
+		background-color: var(--color-void);
+		color: var(--color-bone);
 		-webkit-font-smoothing: antialiased;
 	}
 
 	::selection {
-		background-color: var(--color-accent);
-		color: var(--color-paper);
+		background-color: var(--color-blood);
+		color: var(--color-bone);
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-accent);
+		outline: 2px solid var(--color-ember);
 		outline-offset: 3px;
+	}
+
+	/* Thin, dark scrollbar so browser chrome does not break the theme. */
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-steel) transparent;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
 	}
 }
 
 @layer components {
-	/* Small caps label used above every section heading. */
 	.eyebrow {
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
-		color: var(--color-ink-mute);
+		color: var(--color-ash);
 	}
 
-	/* Shared page gutter, so every section lines up on the same grid. */
 	.shell {
 		width: 100%;
 		max-width: 76rem;
@@ -236,10 +103,18 @@
 	}
 
 	.section-rule {
-		border-top: 1px solid var(--color-line);
+		position: relative;
+		border-top: 1px solid transparent;
+		border-image: linear-gradient(
+				90deg,
+				transparent,
+				var(--color-steel) 15%,
+				var(--color-steel) 85%,
+				transparent
+			)
+			1;
 	}
 
-	/* Underline that draws itself in on hover. */
 	.link-draw {
 		position: relative;
 		text-decoration: none;
@@ -259,22 +134,54 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-		border: 1px solid var(--color-line);
-		border-radius: 999px;
+		border: 1px solid var(--color-steel);
+		border-radius: 0;
 		padding: 0.3rem 0.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
 		letter-spacing: 0.06em;
 		line-height: 1.4;
-		color: var(--color-ink-soft);
-		background-color: var(--color-card);
+		color: var(--color-bone);
+		background-color: rgb(19 19 22 / 0.7);
 	}
 
-	/* Long-form post styles. Scoped to .article so it never leaks into chrome. */
+	/*
+	 * Frosted glass. Three layers, per current practice: the blur + tint, a
+	 * bright hairline that reads as light catching the edge, and a fallback for
+	 * browsers without backdrop-filter and users who ask for less transparency.
+	 * Never animate backdrop-filter itself (it re-samples every frame).
+	 */
+	.glass {
+		background-color: rgb(19 19 22 / 0.62);
+		-webkit-backdrop-filter: blur(18px) saturate(150%);
+		backdrop-filter: blur(18px) saturate(150%);
+		border: 1px solid rgb(255 255 255 / 0.08);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.06),
+			0 10px 40px -12px rgb(0 0 0 / 0.8);
+	}
+
+	@supports not (backdrop-filter: blur(1px)) {
+		.glass {
+			background-color: rgb(19 19 22 / 0.96);
+		}
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+		.glass {
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+			background-color: var(--color-panel);
+		}
+	}
+
+	/* Hairline gradient rule used between metal sections. */
+
+	/* Long-form article styles, scoped so they never leak into chrome. */
 	.article {
 		font-size: 1.0625rem;
 		line-height: 1.75;
-		color: var(--color-ink-soft);
+		color: #c9c7c2;
 	}
 
 	.article > * + * {
@@ -286,7 +193,7 @@
 	.article h4 {
 		font-family: var(--font-display);
 		font-weight: 400;
-		color: var(--color-ink);
+		color: var(--color-bone);
 		letter-spacing: -0.01em;
 		line-height: 1.2;
 		scroll-margin-top: 6rem;
@@ -313,25 +220,25 @@
 		font-family: var(--font-display);
 		font-size: 2.5rem;
 		font-weight: 400;
-		color: var(--color-ink);
+		color: var(--color-bone);
 	}
 
 	.article strong {
-		color: var(--color-ink);
+		color: var(--color-bone);
 		font-weight: 600;
 	}
 
 	.article a {
-		color: var(--color-accent);
+		color: var(--color-ember);
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 3px;
-		text-decoration-color: var(--color-accent-soft);
+		text-decoration-color: rgb(255 74 87 / 0.35);
 		transition: text-decoration-color 0.2s ease;
 	}
 
 	.article a:hover {
-		text-decoration-color: var(--color-accent);
+		text-decoration-color: var(--color-ember);
 	}
 
 	.article a[target='_blank']::after {
@@ -339,7 +246,7 @@
 		display: inline-block;
 		margin-left: 0.15em;
 		font-size: 0.8em;
-		color: var(--color-ink-mute);
+		color: var(--color-ash);
 	}
 
 	.article ul,
@@ -352,12 +259,7 @@
 	}
 
 	.article ul li::marker {
-		color: var(--color-accent);
-	}
-
-	/* Bullets rendered as a standalone SVG get the native one instead. */
-	.article ul li:has(> svg)::marker {
-		content: '';
+		color: var(--color-blood);
 	}
 
 	.article ol {
@@ -369,35 +271,79 @@
 	}
 
 	.article blockquote {
-		border-left: 2px solid var(--color-accent);
+		border-left: 2px solid var(--color-blood);
 		padding: 0.25em 0 0.25em 1.25em;
 		font-family: var(--font-display);
 		font-size: 1.35rem;
 		line-height: 1.5;
-		color: var(--color-ink);
+		color: var(--color-bone);
 	}
 
 	.article code:not(pre code) {
 		font-family: var(--font-mono);
 		font-size: 0.85em;
-		background-color: var(--color-paper-deep);
-		border: 1px solid var(--color-line);
-		border-radius: 4px;
+		background-color: var(--color-panel);
+		border: 1px solid var(--color-steel);
+		border-radius: 0;
 		padding: 0.1em 0.35em;
-		color: var(--color-ink);
+		color: var(--color-ember);
 	}
 
 	.article hr {
 		border: 0;
-		border-top: 1px solid var(--color-line);
+		border-top: 1px solid var(--color-steel);
 		margin-block: 2.5em;
 	}
 
-	/* Resume project descriptions are author-supplied HTML (see Markdown.astro). */
+	.article table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.9375rem;
+	}
+
+	.article th {
+		text-align: left;
+		font-weight: 600;
+		color: var(--color-bone);
+		border-bottom: 1px solid var(--color-bone);
+		padding: 0.5em 0.75em;
+	}
+
+	.article td {
+		border-bottom: 1px solid var(--color-steel);
+		padding: 0.5em 0.75em;
+	}
+
+	.article img {
+		max-width: 100%;
+		height: auto;
+		border-radius: 0;
+	}
+
+	/* rehype-external-urls-favicon prepends a 16px favicon to every external
+	   link; keep it small and inline so links still read as text. */
+	.article a img,
+	.article li > img {
+		display: inline-block;
+		width: 0.9em;
+		height: 0.9em;
+		margin: 0 0.25em 0 0;
+		vertical-align: -0.1em;
+		border-radius: 0;
+		filter: saturate(0.85);
+	}
+
+	.article figcaption {
+		font-size: 0.85rem;
+		color: var(--color-ash);
+	}
+
+	/* Author-supplied resume HTML (summary, project bullets, volunteering).
+	   Tailwind's preflight strips list styling, so markers are rebuilt here. */
 	.resume-body {
 		font-size: 0.875rem;
 		line-height: 1.65;
-		color: var(--color-ink-soft);
+		color: #b8b6b1;
 	}
 
 	.resume-body > * + * {
@@ -406,8 +352,8 @@
 
 	.resume-body strong {
 		display: inline-block;
-		margin-bottom: 0.4em;
-		color: var(--color-ink);
+		margin-bottom: 0.2em;
+		color: var(--color-bone);
 		font-weight: 500;
 	}
 
@@ -421,194 +367,144 @@
 
 	.resume-body li {
 		position: relative;
-		padding-left: 1em;
+		padding-left: 0.95em;
 	}
 
-	/* Scoped under ul so it outranks the `.article ul li` rules elsewhere. */
 	.resume-body ul li::before {
 		content: '';
 		position: absolute;
-		left: 0;
 		top: 0.6em;
+		left: 0;
 		width: 0.35em;
 		height: 0.35em;
-		border-radius: 999px;
-		background: var(--color-accent);
+		border-radius: 0;
+		background: var(--color-blood);
+	}
+
+	.resume-body li p {
+		margin: 0;
 	}
 
 	.resume-body a {
-		color: var(--color-ink);
+		color: var(--color-bone);
 		text-decoration: underline;
 		text-underline-offset: 2px;
-		text-decoration-color: var(--color-line);
+		text-decoration-color: var(--color-steel);
 	}
 
 	.resume-body a:hover {
-		color: var(--color-accent);
+		color: var(--color-ember);
 	}
 
-	/* Sentence-ish fragments in project descriptions, shown as chips. */
-	.project-body p:first-child strong,
-	.project-body p:first-child {
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		letter-spacing: 0.02em;
-		color: var(--color-ink-mute);
-	}
-
-	.article table {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 0.9375rem;
-	}
-
-	.article th {
-		text-align: left;
-		font-weight: 600;
-		color: var(--color-ink);
-		border-bottom: 1px solid var(--color-ink);
-		padding: 0.5em 0.75em;
-	}
-
-	.article td {
-		border-bottom: 1px solid var(--color-line);
-		padding: 0.5em 0.75em;
-	}
-
-	.article img {
-		max-width: 100%;
-		height: auto;
-		border-radius: 4px;
-	}
-
-	/* rehype-external-urls-favicon prepends a 16px favicon to every external
-	   link; keep it small and inline so links still read as text. These
-	   selectors outrank `.article img` above on purpose. */
-	.article a img,
-	.article li > img {
-		display: inline-block;
-		width: 0.9em;
-		height: 0.9em;
-		margin: 0 0.25em 0 0;
-		vertical-align: -0.1em;
-		border-radius: 2px;
-		filter: saturate(0.85);
-	}
-
-	.article figcaption {
-		font-size: 0.85rem;
-		color: var(--color-ink-mute);
-	}
-}
-
-@layer components {
-	.squiggle-link {
-		padding-bottom: 3px;
-		text-decoration: none;
-	}
-
-	.squiggle-link:hover {
-		border-bottom-color: transparent;
-		background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 4'%3E%3Cstyle%3E.st0{animation:shift .3s linear infinite;}@keyframes shift{from{transform:translateX(0);}to{transform:translateX(-20px);}}%3C/style%3E%3Cpath fill='none' stroke='%23f00' stroke-width='1' class='st0' d='M0,3.5 c 5,0,5,-3,10,-3 s 5,3,10,3 c 5,0,5,-3,10,-3 s 5,3,10,3'/%3E%3C/svg%3E");
-		background-position: 0 1.2em;
-		background-size: auto 5px;
-		background-repeat: repeat-x;
-	}
-}
-
-@layer components {
-	.squiggle-hr {
-		border: none;
-		height: 5px;
-		background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 4'%3E%3Cstyle%3E.st0{animation:shift .3s linear infinite;}@keyframes shift{from{transform:translateX(0);}to{transform:translateX(-20px);}}%3C/style%3E%3Cpath fill='none' stroke='%23f00' stroke-width='1' class='st0' d='M0,3.5 c 5,0,5,-3,10,-3 s 5,3,10,3 c 5,0,5,-3,10,-3 s 5,3,10,3'/%3E%3C/svg%3E");
-		background-repeat: repeat-x;
-		background-size: auto 5px;
-	}
-}
-
-@layer components {
 	.expressive-code {
 		margin-top: 1.25em;
 		margin-bottom: 1.25em;
 		--ec-frm-frameBoxShdCssVal: none;
-	}
-
-	/* Tint the light code theme to sit on warm paper instead of cold white. */
-	.expressive-code {
-		--ec-codeBg: #f3efe8;
-		--ec-frm-edBg: #f3efe8;
-		--ec-frm-edTabBarBg: #ece7dd;
-		--ec-frm-edActTabBg: #f3efe8;
-		--ec-frm-edActTabIndTopCol: var(--color-accent);
-		--ec-frm-edTabBarBrdBtmCol: var(--color-line);
-		--ec-frm-edTabBrdCol: var(--color-line);
-		--ec-frm-trmBg: #f3efe8;
-		--ec-frm-trmTtbBg: #ece7dd;
-		--ec-frm-trmTtbBgActive: #ece7dd;
-		--ec-frm-trmTtbBrdBtmCol: var(--color-line);
-		--ec-frm-inlBtnBg: var(--color-ink);
-		--ec-frm-inlBtnFg: var(--color-paper);
+		--ec-codeBg: #0b0b0d;
+		--ec-frm-edBg: #0b0b0d;
+		--ec-frm-edTabBarBg: #131316;
+		--ec-frm-edActTabBg: #0b0b0d;
+		--ec-frm-edActTabIndTopCol: var(--color-blood);
+		--ec-frm-edTabBarBrdBtmCol: var(--color-steel);
+		--ec-frm-edTabBrdCol: var(--color-steel);
+		--ec-frm-trmBg: #0b0b0d;
+		--ec-frm-trmTtbBg: #131316;
+		--ec-frm-trmTtbBgActive: #131316;
+		--ec-frm-trmTtbBrdBtmCol: var(--color-steel);
+		--ec-frm-inlBtnBg: var(--color-blood);
+		--ec-frm-inlBtnFg: var(--color-bone);
 		--ec-frm-inlBtnBrd: transparent;
-		--ec-uiSelBg: var(--color-accent-soft);
-		--ec-uiSelFg: var(--color-ink);
-		--ec-focusBrd: var(--color-accent);
-		--ec-tm-markBg: #c4471f1f;
-		--ec-tm-markBrdCol: var(--color-accent);
+		--ec-uiSelBg: rgb(226 27 45 / 0.3);
+		--ec-uiSelFg: var(--color-bone);
+		--ec-focusBrd: var(--color-ember);
+		--ec-tm-markBg: rgb(226 27 45 / 0.16);
+		--ec-tm-markBrdCol: var(--color-blood);
 	}
 
-	/* The copy button inherits CodeMirror's dark chip otherwise. */
+	.expressive-code a,
+	.article a code {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* Let the Dracula syntax theme paint its own near-black background; only
+	   the frame chrome and the copy button need to match the site palette.
+	   Scoped under .article so it outranks the plugin's own rules without
+	   needing !important. */
+	.article .expressive-code .frame,
+	.article .expressive-code .frame .header,
+	.article .expressive-code .frame.is-terminal .header {
+		background-color: #131316;
+		border-color: #26262b;
+		color: #c9c7c2;
+	}
+
+	.expressive-code .frame.is-terminal .header::before {
+		opacity: 0.5;
+	}
+
 	.expressive-code .copy button {
-		background: var(--color-paper-deep);
-		border-color: var(--color-line);
+		background: var(--color-panel);
+		border-color: var(--color-steel);
 	}
 
 	.expressive-code .copy button:hover {
-		background: var(--color-line);
+		background: var(--color-steel);
 	}
 }
 
-.task-list-item::before {
-	@apply hidden;
+/* ---------- Scroll reveal ----------
+   Elements marked data-reveal start slightly offset and fade in when they
+   enter the viewport. The observer lives in scripts/motion.ts; if JS never
+   runs, the `.reveal-ready` class is absent and everything stays visible. */
+.reveal-ready [data-reveal] {
+	opacity: 0;
+	transform: translateY(16px);
+	transition:
+		opacity 0.8s var(--ease-out-expo),
+		transform 0.8s var(--ease-out-expo);
+	transition-delay: var(--reveal-delay, 0ms);
+	will-change: opacity, transform;
 }
 
-.task-list-item {
-	@apply list-none;
+.reveal-ready [data-reveal].is-visible {
+	opacity: 1;
+	transform: none;
 }
 
-/* Remove all animations, transitions and smooth scroll for people that prefer not to see them */
-/* biome-ignore-start lint/complexity/noImportantStyles: !important is required to override animations for reduced-motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-	html:focus-within {
-		scroll-behavior: auto;
-	}
-
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-		scroll-behavior: auto !important;
+	.reveal-ready [data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
 	}
 }
-/* biome-ignore-end lint/complexity/noImportantStyles: !important is required to override animations for reduced-motion accessibility */
 
 kbd {
-	font-family: monospace;
-	background: var(--a2);
-	padding: calc(var(--unit) * 0.5);
-	border-radius: calc(var(--unit) * 0.5);
+	font-family: var(--font-mono);
+	background: var(--color-panel);
+	border: 1px solid var(--color-steel);
+	padding: 0.15em 0.4em;
+	border-radius: 0;
 }
 
-@keyframes spin {
-	from {
-		transform: rotate(0deg);
-	}
-	to {
-		transform: rotate(360deg);
-	}
-}
-
-.animate-spin-slow {
-	animation: spin 10s linear infinite;
+/* ---------- Square corners ----------
+   Expressive Code derives the frame radius from its border width and hardcodes
+   0.2rem on the copy button and inline markers. These rules sit outside the
+   components layer so they can outrank the plugin's unlayered stylesheet. */
+.article .expressive-code,
+.article .expressive-code .frame,
+.article .expressive-code .frame .header,
+.article .expressive-code .frame .header::before,
+.article .expressive-code pre,
+.article .expressive-code .copy button,
+.article .expressive-code .copy button *,
+.article .expressive-code .tooltip,
+.article .expressive-code .ec-line mark,
+.article .expressive-code .ec-line ins,
+.article .expressive-code .ec-line del,
+.article .expressive-code .ec-line mark::before,
+.article .expressive-code .ec-line ins::before,
+.article .expressive-code .ec-line del::before {
+	border-radius: 0;
 }

@@ -1,14 +1,11 @@
 ---
-import { Image } from 'astro:assets'
 import { getCollection } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import siteMetadata from '../data/siteMetadata'
-import quotes from '../data/quotes/index.json'
 import lyrics from '../data/lyrics/index.json'
 import resume from '../data/resume/index.json'
 import type { ResumeData } from '../lib/content'
 import Views from '../components/Views.astro'
-import Markdown from '../components/Markdown.astro'
 import { displayDate } from '../utils/formatters'
 
 const posts = (await getCollection('posts'))
@@ -16,169 +13,91 @@ const posts = (await getCollection('posts'))
 	.sort((a, b) => b.data.published.getTime() - a.data.published.getTime())
 
 const latestPosts = posts.slice(0, 4)
-const { hero, services, skills, socials } = siteMetadata
+const { hero, services } = siteMetadata
 const data = resume as unknown as ResumeData
 const sections = data.sections
 
-const experience = sections.experience.items.filter((item) => !item.hidden)
-const projects = sections.projects.items.filter(
-	(item) => !item.hidden && item.description.trim().length > 0,
-)
-const languages = sections.languages.items
-const certifications = sections.certifications.items
 const skillGroups = sections.skills.items
 
-// A single quote and lyric, picked at build time.
-const pickOne = <T,>(items: T[]): T | undefined =>
-	items[Math.floor(Math.random() * items.length)]
-const quote = pickOne(quotes)
-const lyric = pickOne(lyrics)
+// One lyric, picked at build time.
+const pickOne = (items: unknown[]) =>
+	items.length ? items[Math.floor(Math.random() * items.length)] : undefined
+const lyric = pickOne(lyrics) as (typeof lyrics)[number] | undefined
 
 const serviceIndex = (i: number) => String(i + 1).padStart(2, '0')
-const pad = (n: number) => String(n).padStart(2, '0')
 const totalWritings = posts.length
 ---
 
 <BaseLayout title={siteMetadata.name} excerpt={siteMetadata.description} type="website" slug="/">
 	{/* ---------- Hero ---------- */}
-	<section class="shell relative pt-14 pb-12 md:pt-16 md:pb-16">
-		<div class="grid items-start gap-12 lg:grid-cols-[1fr_19rem] lg:gap-16">
-			<div>
-				<p class="eyebrow">{hero.eyebrow}</p>
-				<h1
-					class="mt-5 text-balance font-display text-[2.6rem] leading-[1.0] tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl lg:text-[4.4rem]"
-				>
-					I build production back ends and the servers they run on.
-				</h1>
-				<p class="mt-6 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
+	<section class="relative isolate overflow-x-clip pb-16 pt-10 md:pb-24 md:pt-16">
+		<div class="shell">
+			<p class="eyebrow flex items-center gap-3" data-reveal>
+				<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
+				{hero.eyebrow}
+			</p>
+			<h1
+				class="mt-6 font-display text-[2.9rem] leading-[0.95] tracking-[-0.02em] text-bone sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+				data-reveal
+				data-reveal-delay="60"
+			>
+				I build production back ends and the servers they run on.
+			</h1>
+			<div
+				class="mt-9 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+				data-reveal
+				data-reveal-delay="120"
+			>
+				<p class="max-w-2xl text-base leading-relaxed text-ash md:text-lg">
 					{hero.bio}
 				</p>
-				<div class="mt-8 flex flex-wrap items-center gap-3">
+				<div class="flex shrink-0 flex-wrap items-center gap-3">
 					<a
 						href="/blog"
-						class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper no-underline transition-colors hover:bg-accent"
+						class="group relative inline-flex items-center gap-2 overflow-hidden rounded-none bg-blood px-6 py-3 text-sm font-medium text-bone no-underline shadow-[0_0_32px_-8px_rgb(226_27_45/0.9)] transition-transform duration-300 hover:scale-[1.03]"
 					>
-						Read the blog
-						<span class="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+						<span class="relative z-10">Read the blog</span>
+						<span
+							class="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
+							aria-hidden="true">→</span
+						>
+						<span
+							class="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+							aria-hidden="true"></span>
 					</a>
 					<a
-						href="#work"
-						class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm text-ink no-underline transition-colors hover:border-ink"
+						href="/stats"
+						class="inline-flex items-center gap-2 rounded-none border border-white/12 px-6 py-3 text-sm text-bone no-underline transition-colors duration-300 hover:border-blood/60 hover:bg-white/4"
 					>
-						Selected work
+						Live stats
 					</a>
 				</div>
 			</div>
-
-			{/* Facts, straight from the resume + content collection */}
-			<aside class="w-full">
-				<div class="overflow-hidden rounded-lg border border-line bg-card">
-					<div class="flex items-center gap-4 border-b border-line p-5">
-						<div class="group relative h-16 w-16 shrink-0">
-							<Image
-								src={siteMetadata.avatar}
-								alt={siteMetadata.name}
-								width="64"
-								height="64"
-								class="absolute inset-0 h-full w-full rounded-full object-cover ring-1 ring-line transition-opacity duration-300 group-hover:opacity-0"
-							/>
-							<Image
-								src={siteMetadata.altAvatar}
-								alt="Doom Face"
-								width="64"
-								height="64"
-								data-snake-trigger="alt-avatar"
-								class="absolute inset-0 h-full w-full cursor-pointer rounded-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-							/>
-						</div>
-						<div class="min-w-0">
-							<p class="font-display text-xl leading-tight text-ink">{data.basics.name}</p>
-							<p class="mt-0.5 text-sm text-ink-soft">{data.basics.headline}</p>
-							<p class="mt-1 font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase">
-								{hero.location}
-							</p>
-						</div>
-					</div>
-					<dl class="grid grid-cols-3 divide-x divide-line text-center">
-						<div class="px-2 py-4">
-							<dt class="font-mono text-[0.5625rem] tracking-[0.1em] text-ink-mute uppercase">Roles</dt>
-							<dd class="mt-1 font-display text-2xl text-ink">{pad(experience.length)}</dd>
-						</div>
-						<div class="px-2 py-4">
-							<dt class="font-mono text-[0.5625rem] tracking-[0.1em] text-ink-mute uppercase">Projects</dt>
-							<dd class="mt-1 font-display text-2xl text-ink">{pad(projects.length)}</dd>
-						</div>
-						<div class="px-2 py-4">
-							<dt class="font-mono text-[0.5625rem] tracking-[0.1em] text-ink-mute uppercase">Certs</dt>
-							<dd class="mt-1 font-display text-2xl text-ink">{pad(certifications.length)}</dd>
-						</div>
-					</dl>
-					<div class="border-t border-line p-4">
-						<p class="font-mono text-[0.5625rem] tracking-[0.1em] text-ink-mute uppercase">Languages spoken</p>
-						<ul class="mt-2 space-y-1 text-sm text-ink-soft">
-							{languages.map((language) => (
-								<li class="flex items-baseline justify-between gap-3">
-									<span>{language.language}</span>
-									<span class="font-mono text-[0.625rem] tracking-[0.08em] text-ink-mute uppercase">
-										{language.fluency}
-									</span>
-								</li>
-							))}
-						</ul>
-					</div>
-				</div>
-			</aside>
-		</div>
-	</section>
-
-	{/* ---------- Stack marquee ---------- */}
-	<section class="overflow-hidden border-y border-line bg-paper-deep py-4" aria-label="Tools I work with">
-		<div class="flex w-max animate-marquee gap-10 will-change-transform">
-			{
-				[0, 1].map(() => (
-					<ul class="flex shrink-0 items-center gap-10">
-						{skills.map((skill) => (
-							<li class="flex items-center gap-10 font-mono text-xs tracking-[0.14em] text-ink-soft uppercase">
-								{skill}
-								<span class="text-accent" aria-hidden="true">bS&</span>
-							</li>
-						))}
-					</ul>
-				))
-			}
 		</div>
 	</section>
 
 	{/* ---------- Services ---------- */}
-	<section id="scope" class="shell scroll-mt-24 pt-20 pb-4 md:pt-24">
-		<div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-			<div>
-				<p class="eyebrow">What I do</p>
-				<h2 class="mt-4 max-w-2xl text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
-					The parts of a product I own.
-				</h2>
-			</div>
-			<p class="max-w-xs text-sm leading-relaxed text-ink-mute md:text-right">
-				Six areas, each backed by something on this site or in my portfolio.
-			</p>
+	<section id="scope" class="shell scroll-mt-24 pt-20 pb-24 md:pt-24 md:pb-28">
+		<div>
+			<p class="eyebrow">What I do</p>
 		</div>
 
-		<ul class="mt-12 grid gap-px overflow-hidden rounded-lg bg-line sm:grid-cols-2 lg:grid-cols-3">
+		<ul class="mt-12 grid gap-px overflow-hidden rounded-none bg-steel sm:grid-cols-2 lg:grid-cols-3">
 			{
 				services.map((service, index) => (
-					<li class="group flex flex-col bg-card p-7 transition-colors duration-300 hover:bg-paper-deep/60">
+					<li class="group flex flex-col bg-panel p-7 transition-colors duration-300 hover:bg-white/[0.03]">
 						<div class="flex items-baseline justify-between">
-							<h3 class="font-display text-2xl text-ink">{service.title}</h3>
-							<span class="font-mono text-[0.625rem] tracking-[0.12em] text-accent">
+							<h3 class="font-display text-2xl text-bone">{service.title}</h3>
+							<span class="font-mono text-[0.625rem] tracking-[0.12em] text-blood">
 								{serviceIndex(index)}
 							</span>
 						</div>
-						<p class="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">
+						<p class="mt-3 flex-1 text-sm leading-relaxed text-ash">
 							{service.description}
 						</p>
-						<div class="mt-6 flex flex-wrap items-center gap-1.5 border-t border-line/70 pt-4">
+						<div class="mt-6 flex flex-wrap items-center gap-1.5 border-t border-steel/70 pt-4">
 							{service.builtWith.map((tool) => (
-								<span class="rounded-full bg-paper-deep px-2 py-0.5 font-mono text-[0.625rem] text-ink-soft">
+								<span class="rounded-none bg-panel px-2 py-0.5 font-mono text-[0.625rem] text-ash">
 									{tool}
 								</span>
 							))}
@@ -189,134 +108,22 @@ const totalWritings = posts.length
 		</ul>
 	</section>
 
-	{/* ---------- Selected work ---------- */}
-	<section id="work" class="shell scroll-mt-24 pt-20 pb-8 md:pt-24">
-		<div class="flex items-end justify-between gap-4">
-			<div>
-				<p class="eyebrow">Selected work</p>
-				<h2 class="mt-4 text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
-					Things I have shipped.
-				</h2>
-			</div>
-			<a
-				href={siteMetadata.NavLinks.find((link) => link.title === 'Resume')?.href ?? '/ahmetalmaz-resume.pdf'}
-				class="link-draw hidden shrink-0 pb-1 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-soft uppercase no-underline hover:text-ink sm:inline-block"
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				Full resume ↗
-			</a>
-		</div>
-
-		<ul class="mt-10 grid gap-px overflow-hidden rounded-lg bg-line md:grid-cols-2">
-			{
-				projects.map((project) => (
-					<li class="flex flex-col bg-card p-6 md:p-7">
-						<a
-							href={project.website.url || '#'}
-							class="link-draw self-start font-display text-xl text-ink no-underline hover:text-accent md:text-2xl"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{project.name.trim()}
-						</a>
-						<Markdown html={project.description} class="project-body mt-4 flex-1" />
-					</li>
-				))
-			}
-		</ul>
-	</section>
-
-	{/* ---------- Experience ---------- */}
-	<section class="section-rule shell mt-12 pt-16 pb-8 md:pt-20">
-		<div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-			<div>
-				<p class="eyebrow">Experience</p>
-				<h2 class="mt-4 text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
-					Where I have worked.
-				</h2>
-			</div>
-			<p class="max-w-xs text-sm leading-relaxed text-ink-mute md:text-right">
-				{sections.education.items[0]?.area} · {sections.education.items[0]?.school}
-			</p>
-		</div>
-
-		<ol class="mt-10 divide-y divide-line border-y border-line">
-			{
-				experience.map((job) => (
-					<li class="grid gap-2 py-6 md:grid-cols-[11rem_1fr_auto] md:items-baseline md:gap-6">
-						<span class="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute uppercase">
-							{job.period.replace('—', '–')}
-						</span>
-						<div>
-							<h3 class="text-lg text-ink">{job.position}</h3>
-							<p class="mt-0.5 text-sm text-ink-soft">{job.company}</p>
-						</div>
-						<span class="font-mono text-[0.6875rem] text-ink-mute md:text-right">{job.location}</span>
-					</li>
-				))
-			}
-		</ol>
-	</section>
-
-	{/* ---------- Written by me / quote ---------- */}
-	<section class="shell grid gap-4 py-16 md:grid-cols-2 md:py-20">
-		{
-			quote && (
-				<figure class="flex flex-col rounded-lg border border-line bg-card p-8">
-					<figcaption class="eyebrow">From my quotes file</figcaption>
-					<blockquote class="mt-6 flex-1">
-						<p class="font-display text-2xl leading-snug text-ink md:text-3xl">“{quote.quote}”</p>
-					</blockquote>
-					{quote.source && (
-						<p class="mt-6 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-mute uppercase">
-							{quote.source}
-						</p>
-					)}
-				</figure>
-			)
-		}
-		{
-			lyric && (
-				<figure class="flex flex-col rounded-lg border border-line bg-paper-deep p-8">
-					<figcaption class="eyebrow">On repeat</figcaption>
-					<blockquote class="mt-6 flex-1">
-						<p class="whitespace-pre-line font-display text-2xl leading-snug text-ink md:text-3xl">
-							{lyric.lyric}
-						</p>
-					</blockquote>
-					<p class="mt-6 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-mute uppercase">
-						{lyric.band} · {lyric.song}
-					</p>
-				</figure>
-			)
-		}
-	</section>
-
 	{/* ---------- Toolbox ---------- */}
-	<section class="section-rule shell pb-20 pt-16 md:pb-24 md:pt-20">
-		<div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-			<div>
-				<p class="eyebrow">Toolbox</p>
-				<h2 class="mt-4 text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
-					What I actually use.
-				</h2>
-			</div>
-			<p class="max-w-xs text-sm leading-relaxed text-ink-mute md:text-right">
-				Grouped the way I think about them, not in order of preference.
-			</p>
+	<section class="section-rule shell pt-20 pb-24 md:pt-24 md:pb-28" data-reveal>
+		<div>
+			<p class="eyebrow">Toolbox</p>
 		</div>
 
 		<dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
 			{
 				skillGroups.map((group) => (
 					<div>
-						<dt class="font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase">
+						<dt class="font-mono text-[0.625rem] tracking-[0.12em] text-ash uppercase">
 							{group.name}
 						</dt>
 						<dd class="mt-3 flex flex-wrap gap-1.5">
 							{group.keywords.map((keyword) => (
-								<span class="pill transition-colors duration-200 hover:border-ink hover:text-ink">
+								<span class="pill transition-colors duration-200 hover:border-bone hover:text-bone">
 									{keyword}
 								</span>
 							))}
@@ -325,32 +132,21 @@ const totalWritings = posts.length
 				))
 			}
 		</dl>
-
-		<div class="mt-10 flex flex-wrap gap-2 border-t border-line pt-8">
-			{skills.map((skill) => (
-				<span class="pill">{skill}</span>
-			))}
-		</div>
 	</section>
 
 	{/* ---------- Latest writing ---------- */}
-	<section class="section-rule shell pt-16 pb-10 md:pt-20">
-		<div class="flex items-end justify-between gap-4">
-			<div>
-				<p class="eyebrow">Writing</p>
-				<h2 class="mt-4 text-balance font-display text-4xl leading-[1.05] tracking-[-0.01em] text-ink md:text-5xl">
-					Latest posts.
-				</h2>
-			</div>
+	<section class="section-rule shell pt-20 pb-24 md:pt-24 md:pb-28" data-reveal>
+		<div class="flex items-center justify-between gap-4">
+			<p class="eyebrow">Writing</p>
 			<a
 				href="/blog"
-				class="link-draw hidden shrink-0 pb-1 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-soft uppercase no-underline hover:text-ink sm:inline-block"
+				class="link-draw hidden shrink-0 pb-1 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase no-underline hover:text-bone sm:inline-block"
 			>
 				All {totalWritings} posts →
 			</a>
 		</div>
 
-		<ul class="mt-8 divide-y divide-line border-y border-line">
+		<ul class="mt-8 divide-y divide-steel border-y border-steel">
 			{
 				latestPosts.map((post) => (
 					<li>
@@ -360,14 +156,14 @@ const totalWritings = posts.length
 						>
 							<time
 								datetime={post.data.published.toISOString()}
-								class="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute uppercase"
+								class="font-mono text-[0.6875rem] tracking-[0.08em] text-ash uppercase"
 							>
 								{displayDate(post.data.published.toISOString())}
 							</time>
-							<h3 class="col-span-2 row-start-2 text-lg leading-snug text-ink transition-colors group-hover:text-accent md:col-span-1 md:col-start-2 md:row-start-1">
+							<h3 class="col-span-2 row-start-2 text-lg leading-snug text-bone transition-colors group-hover:text-blood md:col-span-1 md:col-start-2 md:row-start-1">
 								{post.data.title}
 							</h3>
-							<span class="justify-self-end font-mono text-[0.6875rem] text-ink-mute">
+							<span class="justify-self-end font-mono text-[0.6875rem] text-ash">
 								<Views slug={post.data.slug} />
 								<span class="px-1">views</span>
 							</span>
@@ -378,64 +174,64 @@ const totalWritings = posts.length
 		</ul>
 	</section>
 
-	{/* ---------- Certifications ---------- */}
-	<section class="shell pt-10 pb-16">
-		<p class="eyebrow">Certifications</p>
-		<ul class="mt-5 flex flex-wrap gap-2">
-			{
-				certifications.map((cert) => (
-					<li>
-						<a
-							href={cert.website.url}
-							class="pill no-underline transition-colors hover:border-ink hover:text-ink"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{cert.title}
-							<span class="text-ink-mute">· {cert.issuer}</span>
-						</a>
-					</li>
-				))
-			}
-		</ul>
-	</section>
-
-	{/* ---------- Contact ---------- */}
-	<section class="shell pb-24 md:pb-32">
-		<div class="flex flex-col items-start justify-between gap-8 rounded-lg bg-ink px-8 py-12 text-paper md:flex-row md:items-end md:px-14">
-			<div>
-				<p class="font-mono text-[0.6875rem] tracking-[0.16em] text-paper/60 uppercase">Get in touch</p>
-				<a
-					href={`mailto:${data.basics.email}`}
-					class="mt-4 block font-display text-3xl leading-tight text-paper no-underline hover:text-accent-soft md:text-5xl"
+	{/* ---------- Lyric: closing beat, just before the footer ---------- */}
+	{
+		lyric && (
+			<section class="section-rule shell scroll-mt-24 pt-20 pb-24 md:pt-24 md:pb-28">
+				<figure
+					class="relative isolate flex flex-col overflow-hidden rounded-none border border-steel bg-coal px-8 py-14 md:px-14 md:py-16"
+					data-reveal
 				>
-					{data.basics.email}
-				</a>
-			</div>
-			<ul class="flex flex-wrap gap-2">
-				{
-					[
-						...socials.filter((social) => social.title !== 'RSS Feed'),
-						...data.basics.customFields.map((field) => ({
-							title: field.text === 'Music47ell' ? (field.link.includes('linkedin') ? 'LinkedIn' : 'GitHub') : field.text,
-							url: field.link,
-						})),
-					].map((link) => (
-						<li>
+					<div
+						class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_120%_at_50%_120%,rgb(226_27_45/0.22),transparent_70%)]"
+						aria-hidden="true"
+					>
+					</div>
+					<span
+						class="pointer-events-none absolute -top-10 left-4 select-none font-display text-[12rem] leading-none text-blood/12"
+						aria-hidden="true"
+					>
+						”
+					</span>
+					<blockquote class="relative">
+						{lyric.link ? (
 							<a
-								href={link.url}
-								class="inline-flex items-center gap-2 rounded-full border border-paper/25 px-4 py-2.5 text-sm text-paper no-underline transition-colors hover:border-paper hover:bg-paper hover:text-ink"
+								href={lyric.link}
 								target="_blank"
 								rel="noopener noreferrer"
+								class="group block no-underline"
 							>
-								{link.title}
-								<span class="text-[0.8em] opacity-60" aria-hidden="true">↗</span>
+								<p class="whitespace-pre-line font-display text-2xl leading-[1.35] text-bone transition-colors duration-300 group-hover:text-ember md:text-4xl">
+									{lyric.lyric}
+								</p>
 							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</section>
+						) : (
+							<p class="whitespace-pre-line font-display text-2xl leading-[1.35] text-bone md:text-4xl">
+								{lyric.lyric}
+							</p>
+						)}
+					</blockquote>
+					<figcaption class="relative mt-10 flex items-center gap-3 font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase">
+						<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
+						<span>
+							{lyric.band} <span class="text-steel">·</span>{' '}
+							{lyric.song}
+						</span>
+						{lyric.link && (
+							<a
+								href={lyric.link}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="ml-1 inline-flex items-center gap-1 text-ash no-underline transition-colors hover:text-blood"
+								aria-label={`Listen to ${lyric.song} by ${lyric.band}`}
+							>
+								<span aria-hidden="true">↗</span>
+							</a>
+						)}
+					</figcaption>
+				</figure>
+			</section>
+		)
+	}
 </BaseLayout>
 

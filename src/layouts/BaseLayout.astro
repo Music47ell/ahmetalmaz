@@ -11,7 +11,6 @@ export interface Props {
 	published?: Date
 	updated?: Date
 	wordCount?: number
-	image?: string | undefined
 	type?: 'website' | 'article'
 	noindex?: boolean
 }
@@ -41,22 +40,28 @@ const {
 			noindex={noindex}
 		/>
 	</head>
-	<body class="flex min-h-screen flex-col antialiased">
+	<body class="relative isolate flex min-h-screen flex-col antialiased">
+		<!-- Shared top glow: the red haze behind the header on every page.
+		     Clipped by a wrapper so the halo's scale animation cannot widen the page. -->
+		<div
+			class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] overflow-hidden"
+			aria-hidden="true"
+		>
+			<div
+				class="absolute inset-0 animate-halo bg-[radial-gradient(60%_60%_at_70%_8%,rgb(226_27_45/0.28),transparent_70%)] motion-reduce:animate-none"
+			>
+			</div>
+		</div>
 		<a
 			href="#content"
-			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-none focus:bg-blood focus:px-4 focus:py-2 focus:text-sm focus:text-bone"
 		>
 			Skip to content
 		</a>
 		<Header />
-		<main id="content" class="flex-1">
+		<main id="content" class="flex-1 pt-24 md:pt-28">
 			<slot />
 		</main>
 		<Footer />
-		<script
-			defer
-			data-auto-init
-			src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js"
-		></script>
 	</body>
 </html>

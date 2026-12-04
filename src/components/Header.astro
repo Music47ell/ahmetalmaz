@@ -1,55 +1,112 @@
 ---
+import { Image } from 'astro:assets'
 import siteMetadata from '../data/siteMetadata'
+import quotes from '../data/quotes/index.json'
 
 const navLinks = siteMetadata.NavLinks
 const currentPath = Astro.url.pathname
 const isActive = (activePath?: RegExp) =>
 	activePath ? activePath.test(currentPath) : false
+
+/**
+ * The tagline under the name is a single random quote, picked per render.
+ * Quotes up to 56 characters are eligible: the header bar is min-height and the
+ * line may wrap, so long quotes grow the bar a little on narrow screens instead
+ * of being cut off. Anything longer is excluded so the header cannot get tall.
+ */
+const shortQuotes = quotes.filter((entry) => [...entry.quote].length <= 56)
+const tagline =
+	shortQuotes[Math.floor(Math.random() * shortQuotes.length)] ??
+	quotes[0] ?? {
+		quote: 'Just do it.',
+		source: '',
+		link: '',
+		date: '',
+	}
 ---
 
 <header
-	class="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md print:hidden"
+	class="fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[padding] duration-500 ease-[var(--ease-out-expo)] data-[scrolled=true]:pt-2 sm:px-5 sm:pt-4 print:hidden"
 	data-site-header
+	data-scrolled="false"
 >
-	<div class="shell flex h-16 items-center justify-between gap-6">
-		<a
-			href="/"
-			class="group flex items-center gap-3 text-ink no-underline"
-			aria-label={`${siteMetadata.name}, home`}
-		>
-			<span
-				class="grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-lg leading-none text-paper transition-transform duration-300 group-hover:-rotate-12"
-				aria-hidden="true"
+	<div
+		class="glass shell flex min-h-[52px] items-center justify-between gap-4 rounded-none pr-2 pl-3 transition-all duration-500 ease-[var(--ease-out-expo)] data-[scrolled=true]:min-h-12 sm:gap-6 sm:pl-4"
+	>
+		<!-- Brand: avatar and name link home; the quote links to its source -->
+		<div class="flex h-full min-w-0 items-center gap-2.5">
+			<a
+				href="/"
+				class="group relative h-9 w-9 shrink-0 overflow-hidden rounded-none border border-white/10 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-6 group-hover:scale-105"
+				aria-label={`${siteMetadata.name}, home`}
 			>
-				A</span
-			>
-			<span class="flex flex-col leading-none">
-				<span class="font-display text-xl">{siteMetadata.name}</span>
-				<span
-					class="mt-1 hidden font-mono text-[0.625rem] tracking-[0.14em] text-ink-mute uppercase sm:block"
+				<Image
+					src={siteMetadata.avatar}
+					alt=""
+					width="36"
+					height="36"
+					class="absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-0"
+				/>
+				<Image
+					src={siteMetadata.altAvatar}
+					alt=""
+					width="36"
+					height="36"
+					class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+				/>
+			</a>
+			<div class="flex min-w-0 flex-col leading-none">
+				<a
+					href="/"
+					class="font-display text-lg text-bone no-underline transition-colors duration-300 hover:text-blood sm:text-xl"
 				>
-					Full Stack Developer
-				</span>
-			</span>
-		</a>
+					{siteMetadata.name}
+				</a>
+				{tagline.link ? (
+					<a
+						href={tagline.link}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mt-1 font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase no-underline transition-colors duration-300 hover:text-bone"
+						title={tagline.source ? `— ${tagline.source}` : undefined}
+						aria-label={`${tagline.quote}${tagline.source ? `, ${tagline.source}` : ''}`}
+					>
+						{tagline.quote}
+					</a>
+				) : (
+					<span
+						class="mt-1 font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
+						title={tagline.source ? `— ${tagline.source}` : undefined}
+					>
+						{tagline.quote}
+					</span>
+				)}
+			</div>
+		</div>
 
-		<nav aria-label="Main" class="hidden md:block">
-			<ul class="flex items-center gap-1">
+		<!-- Links: sit directly on the header glass; only the sliding pill is a bubble -->
+		<nav aria-label="Main" class="ml-auto hidden md:block">
+			<ul class="relative flex items-center gap-1" data-nav-list>
+				<li
+					class="pointer-events-none absolute top-1/2 left-0 h-9 rounded-none bg-blood shadow-[0_0_24px_-6px_rgb(226_27_45/0.8)] opacity-0 transition-[transform,width,opacity] duration-500 ease-[var(--ease-out-expo)] data-[visible=true]:opacity-100"
+					data-nav-pill
+					data-visible="false"
+					aria-hidden="true"
+				></li>
 				{
 					navLinks.map((link) => (
-						<li>
+						<li class="relative z-10">
 							<a
 								href={link.href}
 								class:list={[
-									'relative rounded-full px-3.5 py-2 text-sm text-ink-soft no-underline transition-colors hover:text-ink',
-									isActive(link.activePath) && 'text-ink',
+									'flex h-9 items-center rounded-none px-3.5 text-sm no-underline transition-colors duration-300',
+									isActive(link.activePath)
+										? 'text-bone'
+										: 'text-ash hover:text-bone',
 								]}
 								aria-current={isActive(link.activePath) ? 'page' : undefined}
 							>
 								{link.title}
-								{isActive(link.activePath) && (
-									<span class="absolute inset-x-3.5 -bottom-px h-px bg-accent" />
-								)}
 							</a>
 						</li>
 					))
@@ -58,45 +115,38 @@ const isActive = (activePath?: RegExp) =>
 		</nav>
 
 		<div class="flex items-center gap-2">
-			<a
-				href={siteMetadata.socials.find((s) => s.title === 'RSS Feed')?.url ?? '/feed.xml'}
-				class="hidden items-center gap-2 rounded-full border border-line px-3.5 py-2 font-mono text-[0.6875rem] tracking-[0.08em] text-ink-soft uppercase no-underline transition-colors hover:border-ink hover:text-ink sm:inline-flex"
-			>
-				<span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"
-				></span>
-				RSS
-			</a>
-
 			<button
 				type="button"
-				class="flex h-9 w-9 flex-col items-center justify-center gap-[5px] rounded-full border border-line md:hidden"
+				class="flex h-9 w-9 flex-col items-center justify-center gap-[5px] rounded-none border border-white/10 transition-colors duration-300 hover:border-blood/60 md:hidden"
 				aria-label="Open menu"
 				aria-expanded="false"
 				aria-controls="mobile-menu"
 				data-menu-toggle
 			>
-				<span class="h-px w-4 bg-ink"></span>
-				<span class="h-px w-4 bg-ink"></span>
+				<span class="h-px w-4 bg-bone transition-transform duration-300"></span>
+				<span class="h-px w-4 bg-bone transition-transform duration-300"></span>
 			</button>
 		</div>
 	</div>
 
-	<div id="mobile-menu" class="hidden border-t border-line bg-paper md:hidden">
-		<ul class="shell flex flex-col py-2">
+	<div
+		id="mobile-menu"
+		class="glass mt-2 hidden overflow-hidden rounded-none px-3 py-2 md:hidden"
+	>
+		<ul class="flex flex-col">
 			{
 				navLinks.map((link) => (
 					<li>
 						<a
 							href={link.href}
-							class:list={[
-								'flex items-baseline justify-between border-b border-line/60 py-3 font-display text-2xl no-underline',
-								isActive(link.activePath) ? 'text-accent' : 'text-ink',
+			class:list={[
+								'flex items-baseline rounded-none px-4 py-3 font-display text-2xl no-underline transition-colors',
+								isActive(link.activePath)
+									? 'bg-blood/15 text-blood'
+									: 'text-bone hover:bg-white/5',
 							]}
 						>
 							{link.title}
-							<span class="font-mono text-[0.625rem] tracking-widest text-ink-mute uppercase">
-								{isActive(link.activePath) ? 'here' : ''}
-							</span>
 						</a>
 					</li>
 				))
@@ -104,6 +154,10 @@ const isActive = (activePath?: RegExp) =>
 		</ul>
 	</div>
 </header>
+
+<script>
+	import '../scripts/motion.ts'
+</script>
 
 <script>
 	const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')

@@ -25,7 +25,7 @@ interface Props {
 
 const { post } = Astro.props
 const { Content, remarkPluginFrontmatter } = await render(post)
-const { title, excerpt, slug, published, updated, category, tags } = post.data
+const { title, excerpt, slug, published, updated } = post.data
 const { readingTime, wordCount, toot } = remarkPluginFrontmatter
 
 if (!slug) return Astro.redirect('/404')
@@ -40,8 +40,6 @@ if (!slug) return Astro.redirect('/404')
 	wordCount={wordCount}
 	slug={slug}
 	toot={toot}
-	category={category}
-	tags={tags}
 >
 	<Content components={components} />
 </ContentLayout>

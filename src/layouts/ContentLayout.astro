@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Link from '../components/Link.astro'
 import TootCard from '../components/MastodonPost'
@@ -14,13 +13,8 @@ const {
 	updated,
 	wordCount,
 	readingTime,
-	cover,
-	source,
 	slug,
 	toot,
-	category,
-	tags = [],
-	relatedPosts = [],
 } = Astro.props
 ---
 
@@ -31,198 +25,124 @@ const {
 	published={published}
 	updated={updated}
 	wordCount={wordCount}
-	image={cover?.src.src}
 	type="article"
 >
 	<article class="shell pt-14 pb-24 md:pt-20 md:pb-32">
-		<a
-			href="/blog"
-			class="link-draw inline-flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.12em] text-ink-mute uppercase no-underline hover:text-ink"
-		>
-			<span aria-hidden="true">←</span> All posts
-		</a>
-
-		<header class="mt-8 max-w-3xl">
-			<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-				{category && <span class="pill">{category}</span>}
-				<time
-					datetime={published.toISOString()}
-					class="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-mute uppercase"
-				>
-					{displayDate(published.toISOString())}
-				</time>
-			</div>
-
+	<div class="mx-auto max-w-4xl">
+		<header>
 			<h1
-				class="p-name mt-5 font-display text-[2.5rem] leading-[1.03] tracking-[-0.02em] text-ink md:text-6xl"
+				class="p-name font-display text-[2.5rem] leading-[1.03] tracking-[-0.02em] text-bone md:text-5xl"
 			>
-				{
-					source ? (
-						<Link href={source} class="hover:text-accent">
-							{title} <span aria-hidden="true">↗</span>
-						</Link>
-					) : (
-						title
-					)
-				}
+				{title}
 			</h1>
 
 			{
 				excerpt && (
-					<p class="mt-5 text-lg leading-relaxed text-ink-soft">{excerpt}</p>
+					<p class="mt-5 text-lg leading-relaxed text-ash">{excerpt}</p>
 				)
 			}
 
-			<ul class="mt-6 flex flex-wrap gap-1.5">
-				{tags.map((tag: string) => <li class="pill">{tag}</li>)}
-			</ul>
+			<!-- Metadata list, shaped like the original design: label column + value. -->
+			<div
+				class="relative mt-6 space-y-1.5 overflow-hidden rounded-none border border-steel bg-[linear-gradient(135deg,rgb(226_27_45/0.16),rgb(226_27_45/0.04)_45%,transparent_75%)] px-5 py-4 text-sm"
+			>
+				<!-- Soft red bloom in the top-left corner. -->
+				<div
+					class="pointer-events-none absolute -top-16 -left-16 h-40 w-40 rounded-none bg-blood/25 blur-3xl"
+					aria-hidden="true"
+				>
+				</div>
+				<div class="flex items-baseline gap-2">
+					<span class="w-24 shrink-0 pr-2 text-right font-medium text-ash"
+						>permalink:</span
+					>
+					<span class="min-w-0">
+						<Link
+							href={`${siteMetadata.siteUrl}/blog/${slug}`}
+							class="break-all text-bone no-underline hover:text-blood"
+						>
+							{siteMetadata.siteUrl}/blog/{slug}
+						</Link>
+					</span>
+				</div>
+
+				<div class="flex items-baseline gap-2">
+					<span class="w-24 shrink-0 pr-2 text-right font-medium text-ash"
+						>updated:</span
+					>
+					<time
+						datetime={new Date(updated).toISOString()}
+						class="dt-published text-ash"
+						itemprop="dateModified"
+					>
+						{displayDate(updated.toISOString())}
+					</time>
+				</div>
+
+				<div class="flex items-baseline gap-2">
+					<span class="w-24 shrink-0 pr-2 text-right font-medium text-ash"
+						>created:</span
+					>
+					<time
+						datetime={new Date(published).toISOString()}
+						class="dt-published text-ash"
+						itemprop="datePublished"
+					>
+						{displayDate(published.toISOString())}
+					</time>
+				</div>
+
+				<div class="flex items-baseline gap-2">
+					<span class="w-24 shrink-0 pr-2 text-right font-medium text-ash"
+						>words:</span
+					>
+					<span class="text-bone">{wordCount} words</span>
+				</div>
+
+				<div class="flex items-baseline gap-2">
+					<span class="w-24 shrink-0 pr-2 text-right font-medium text-ash"
+						>time:</span
+					>
+					<span class="text-bone">{readingTime} min</span>
+				</div>
+
+				<div class="flex items-baseline gap-2">
+					<span class="w-24 shrink-0 pr-2 text-right">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="ml-auto text-ash"
+							aria-hidden="true"
+						>
+							<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+							<circle cx="12" cy="12" r="3"></circle>
+						</svg>
+					</span>
+					<span class="text-bone">
+						<Views slug={slug} TrackViews={true} />
+					</span>
+				</div>
+			</div>
 		</header>
 
-		<div class="mt-12 grid gap-12 lg:grid-cols-[1fr_15rem] lg:gap-16">
-			<div class="min-w-0 max-w-[42rem]">
-				{
-					cover && (
-						<Image
-							src={cover.src}
-							alt={cover.alt}
-							class="mb-10 w-full rounded-lg border border-line"
-							width="900"
-							height="500"
-						/>
-					)
-				}
-
-				<div class="article e-content entry-content">
-					<slot />
-				</div>
-
-				{
-					toot && (
-						<div class="mt-16 section-rule pt-10">
-							<TootCard toot={toot} client:visible />
-						</div>
-					)
-				}
-
-				{
-					relatedPosts.length > 0 && (
-						<section class="mt-16 section-rule pt-10">
-							<h2 class="eyebrow">Keep reading</h2>
-							<ul class="mt-6 divide-y divide-line border-t border-line">
-								{relatedPosts.map(
-									(post: { slug: string; title: string; excerpt?: string }) => (
-										<li>
-											<a
-												href={`/blog/${post.slug}`}
-												class="group block py-5 no-underline"
-											>
-												<div class="font-display text-xl text-ink transition-colors group-hover:text-accent">
-													{post.title}
-												</div>
-												{post.excerpt && (
-													<div class="mt-1 text-sm text-ink-soft">
-														{post.excerpt}
-													</div>
-												)}
-											</a>
-										</li>
-									),
-								)}
-							</ul>
-						</section>
-					)
-				}
-			</div>
-
-			<aside
-				class="order-first space-y-6 lg:sticky lg:top-24 lg:order-last lg:self-start"
-			>
-				<dl
-					class="grid grid-cols-2 gap-x-4 gap-y-4 rounded-lg border border-line bg-card p-5 text-sm lg:grid-cols-1"
-				>
-					<div>
-						<dt
-							class="font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase"
-						>
-							Published
-						</dt>
-						<dd class="mt-1 text-ink">
-							<time datetime={published.toISOString()}>
-								{displayDate(published.toISOString())}
-							</time>
-						</dd>
-					</div>
-					<div>
-						<dt
-							class="font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase"
-						>
-							Updated
-						</dt>
-						<dd class="mt-1 text-ink">
-							<time datetime={updated.toISOString()}>
-								{displayDate(updated.toISOString())}
-							</time>
-						</dd>
-					</div>
-					<div>
-						<dt
-							class="font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase"
-						>
-							Length
-						</dt>
-						<dd class="mt-1 text-ink">
-							{wordCount} words · {readingTime} min
-						</dd>
-					</div>
-					<div>
-						<dt
-							class="font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase"
-						>
-							Views
-						</dt>
-						<dd class="mt-1 text-ink">
-							<Views slug={slug} TrackViews={true} />
-						</dd>
-					</div>
-					<div class="col-span-2 lg:col-span-1">
-						<dt
-							class="font-mono text-[0.625rem] tracking-[0.12em] text-ink-mute uppercase"
-						>
-							Permalink
-						</dt>
-						<dd class="mt-1 break-all font-mono text-[0.6875rem] text-ink-soft">
-							<Link
-								href={`${siteMetadata.siteUrl}/blog/${slug}`}
-								class="text-ink-soft no-underline hover:text-accent"
-							>
-								{siteMetadata.siteUrl}/blog/{slug}
-							</Link>
-						</dd>
-					</div>
-				</dl>
-
-				<div class="section-rule pt-6">
-					<p class="eyebrow">Share</p>
-					<div class="mt-3 flex flex-wrap gap-2">
-						<a
-							href={`https://mastodon.social/share?text=${encodeURIComponent(title)}`}
-							class="pill no-underline transition-colors hover:border-ink hover:text-ink"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Mastodon
-						</a>
-						<a
-							href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${title} ${siteMetadata.siteUrl}/blog/${slug}`)}`}
-							class="pill no-underline transition-colors hover:border-ink hover:text-ink"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Bluesky
-						</a>
-					</div>
-				</div>
-			</aside>
+		<div class="article e-content entry-content mt-10">
+			<slot />
 		</div>
-	</article>
+
+		{
+			toot && (
+				<div class="mt-16 section-rule pt-10">
+					<TootCard toot={toot} client:visible />
+				</div>
+			)
+		}
+	</div>
+</article>
 </BaseLayout>

@@ -2,13 +2,13 @@ import type { AstroExpressiveCodeOptions } from 'astro-expressive-code'
 
 export default function astroExpressiveCodeOptions(): AstroExpressiveCodeOptions {
 	return {
-		// A light, low-saturation theme so code blocks sit on the paper
-		// background instead of punching a dark hole in it.
-		themes: ['github-light'],
+		// Dracula: near-black frame with red and bone-white tokens, which is
+		// exactly the metal palette. Everything else is themed in tailwind.css.
+		themes: ['dracula'],
 		useThemedScrollbars: false,
 		styleOverrides: {
-			borderRadius: '8px',
-			borderColor: '#ded6c9',
+			borderRadius: '0',
+			borderColor: '#26262b',
 			codeFontFamily:
 				"'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
 			codeFontSize: '0.85rem',

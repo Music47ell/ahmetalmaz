@@ -7,40 +7,49 @@ import Link from '../components/Link.astro'
 import Views from '../components/Views.astro'
 
 const posts = (await getCollection('posts')) as CollectionEntry<'posts'>[]
+const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 
 const { title, excerpt } = Astro.props
 ---
 
-<BaseLayout title={title} excerpt={excerpt} type="website" slug="/404" noindex={true}>
-	<h1 class="text-4xl font-bold p-4 text-center">{title}</h1>
-	<main class="overflow-hidden border border-dracula-dracula">
-		<table class="w-full border-collapse">
-			<thead>
-				<tr class="border-b border-dracula-dracula">
-					<th class="border-r border-dracula-dracula p-4 text-left"
-						>Here's 5 random posts from my blog</th
-					>
-					<th class="p-4 text-left">Views</th>
-				</tr>
-			</thead>
-			<tbody>
-				{
-					posts
-						.sort(() => Math.random() - 0.5)
-						.slice(0, 5)
-						.map((post) => (
-							<tr class="border-b border-dracula-dracula">
-								<td class="border-r border-dracula-dracula p-4">
-									<Link href={`/blog/${post.data.slug}`}>{post.data.title}</Link>
-								</td>
+<BaseLayout title={title} excerpt={excerpt} type="website" slug="/500" noindex={true}>
+	<section class="shell pt-20 pb-24 md:pt-32 md:pb-32">
+		<p class="eyebrow">500</p>
+		<h1
+			class="mt-4 max-w-3xl font-display text-5xl leading-[1.0] tracking-[-0.02em] text-bone md:text-7xl"
+		>
+			{title}
+		</h1>
+		<p class="mt-6 max-w-md text-base leading-relaxed text-ash">{excerpt}</p>
+		<a
+			href="/"
+			class="mt-8 inline-flex items-center gap-2 rounded-none bg-blood px-5 py-3 text-sm font-medium text-bone no-underline transition-colors hover:bg-ember"
+		>
+			Back home
+			<span aria-hidden="true">→</span>
+		</a>
 
-								<td class="p-4">
-									<Views slug={post.data.slug} />
-								</td>
-							</tr>
-						))
+		<div class="mt-16 max-w-3xl">
+			<h2 class="eyebrow">Meanwhile, try one of these</h2>
+			<ul class="mt-4 divide-y divide-steel border-y border-steel">
+				{
+					picks.map((post) => (
+						<li>
+							<div class="flex items-baseline justify-between gap-4 py-5">
+								<Link
+									href={`/blog/${post.data.slug}`}
+									class="text-lg text-bone no-underline hover:text-blood"
+								>
+									{post.data.title}
+								</Link>
+								<span class="shrink-0 font-mono text-[0.6875rem] text-ash">
+									<Views slug={post.data.slug} /> views
+								</span>
+							</div>
+						</li>
+					))
 				}
-			</tbody>
-		</table>
-	</main>
+			</ul>
+		</div>
+	</section>
 </BaseLayout>

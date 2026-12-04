@@ -255,7 +255,10 @@ const sameAs = siteMetadata.socials.map((social) => social.url)
 />
 
 {isProduction ? (
-	<script is:inline define:vars={{ title: Astro.props?.title ?? '' }}>
+	<script
+		is:inline
+		define:vars={{ title: Astro.props?.title ?? '', status: Number(status) || 200 }}
+	>
 		// Register the view as soon as the page is interactive. Deferring it to a
 		// long timer means in-page navigation or a closed tab silently drops it.
 		(function () {
@@ -267,6 +270,7 @@ const sameAs = siteMetadata.socials.map((social) => social.url)
 				var body = JSON.stringify({
 					title: title,
 					slug: window.location.pathname,
+					status: status,
 					referrer:
 						document.referrer === window.location.origin + '/'
 							? ''
@@ -302,13 +306,13 @@ const sameAs = siteMetadata.socials.map((social) => social.url)
 ) : null}
 
 <script>
-		const runWhenIdle = (callback) => {
+		const runWhenIdle = (callback: () => void) => {
 			if ('requestIdleCallback' in window) {
 				window.requestIdleCallback(() => callback(), { timeout: 2000 })
 				return
 			}
 
-			window.setTimeout(callback, 1200)
+			globalThis.setTimeout(callback, 1200)
 		}
 
 		runWhenIdle(() => {

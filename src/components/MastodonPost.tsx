@@ -69,10 +69,13 @@ export default function TootCard({ toot }: TootCardProps) {
 				const tree: CommentNode[] = []
 
 				descendants.forEach((c) => {
+					const node = map[c.id]
+					if (!node) return
+
 					if (c.in_reply_to_id === toot.id) {
-						tree.push(map[c.id])
-					} else if (c.in_reply_to_id && map[c.in_reply_to_id]) {
-						map[c.in_reply_to_id].children?.push(map[c.id])
+						tree.push(node)
+					} else if (c.in_reply_to_id) {
+						map[c.in_reply_to_id]?.children?.push(node)
 					}
 				})
 
@@ -94,7 +97,7 @@ export default function TootCard({ toot }: TootCardProps) {
 			{comments.map((comment) => (
 				<div
 					key={comment.id}
-					className="rounded-md border border-dracula-dracula p-3"
+					className="rounded-none border border-steel p-3"
 					style={{ marginLeft: `${level * 8}px`, marginTop: `${level * 8}px` }}
 				>
 					<div className="flex items-center gap-2 mb-2">
@@ -106,10 +109,10 @@ export default function TootCard({ toot }: TootCardProps) {
 							<img
 								src={comment.account.avatar}
 								alt={comment.account.username}
-								className="h-6 w-6 rounded-full"
+								className="h-6 w-6 rounded-none"
 							/>
 						</a>
-						<span className="text-sm text-dracula-cullen">
+						<span className="text-sm text-bone">
 							<a
 								href={comment.account.url}
 								target="_blank"
@@ -137,9 +140,9 @@ export default function TootCard({ toot }: TootCardProps) {
 	)
 
 	return (
-		<div className="my-8 rounded border border-dracula-dracula print:hidden">
+		<div className="my-8 rounded-none border border-steel print:hidden">
 			{/* Header */}
-			<div className="flex items-center gap-2 px-4 py-3 text-sm text-dracula-cullen">
+			<div className="flex items-center gap-2 px-4 py-3 text-sm text-bone">
 				<svg
 					className="h-4 w-4"
 					role="img"
@@ -156,18 +159,18 @@ export default function TootCard({ toot }: TootCardProps) {
 					href={toot.url}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="inline-flex items-center gap-2 text-dracula-cullen text-sm font-medium px-2 py-0.5 rounded-md bg-gradient-to-r from-[#6364FF] to-[#8c61ff] hover:opacity-90 transition-all"
+					className="inline-flex items-center gap-2 text-bone text-sm font-medium px-2 py-0.5 rounded-none bg-gradient-to-r from-[#6364FF] to-[#8c61ff] hover:opacity-90 transition-all"
 				>
 					Discuss on the ’don
 				</a>
 
-				<span className="text-dracula-cullen">{date}</span>
+				<span className="text-bone">{date}</span>
 			</div>
 
 			{/* Content */}
 			{/* biome-ignore-start lint/security/noDangerouslySetInnerHtml: Mastodon HTML content, sanitized via sanitize-html */}
 			<div
-				className="p-3 prose prose-invert prose-p:my-3 max-w-none prose-a:text-dracula-marcelin"
+				className="p-3 prose prose-invert prose-p:my-3 max-w-none prose-a:text-blood"
 				dangerouslySetInnerHTML={{
 					__html: sanitizeHtml(toot.content, SANITIZE_OPTIONS),
 				}}
@@ -184,8 +187,8 @@ export default function TootCard({ toot }: TootCardProps) {
 							alt={media.description ?? ''}
 							className={
 								i === 0
-									? 'col-span-3 w-full rounded'
-									: 'aspect-square w-full rounded object-cover'
+									? 'col-span-3 w-full rounded-none'
+									: 'aspect-square w-full rounded-none object-cover'
 							}
 						/>
 					))}
@@ -193,12 +196,12 @@ export default function TootCard({ toot }: TootCardProps) {
 			)}
 
 			{/* Footer */}
-			<div className="flex justify-around border-t border-dracula-dracula px-4 py-2 text-sm">
+			<div className="flex justify-around border-t border-steel px-4 py-2 text-sm">
 				<a
 					href={toot.url}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="flex items-center gap-1 text-dracula-cullen hover:text-dracula-marcelin no-underline"
+					className="flex items-center gap-1 text-bone hover:text-blood no-underline"
 				>
 					<svg
 						className="h-4 w-4 fill-current"
@@ -206,7 +209,6 @@ export default function TootCard({ toot }: TootCardProps) {
 						height="24"
 						viewBox="0 -960 960 960"
 						width="24"
-						itle="icon-reply"
 						aria-hidden="true"
 					>
 						<path d="M760-200v-160q0-50-35-85t-85-35H273l144 144-57 56-240-240 240-240 57 56-144 144h367q83 0 141.5 58.5T840-360v160h-80Z"></path>
@@ -218,7 +220,7 @@ export default function TootCard({ toot }: TootCardProps) {
 					href={`${toot.url}/reblogs`}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="flex items-center gap-1 text-dracula-cullen hover:text-dracula-marcelin no-underline"
+					className="flex items-center gap-1 text-bone hover:text-blood no-underline"
 				>
 					<svg
 						className="h-4 w-4 fill-current"
@@ -226,7 +228,6 @@ export default function TootCard({ toot }: TootCardProps) {
 						height="24"
 						viewBox="0 -960 960 960"
 						width="24"
-						title="icon-retweet"
 						aria-hidden="true"
 					>
 						<path d="M280-80 120-240l160-160 56 58-62 62h406v-160h80v240H274l62 62-56 58Zm-80-440v-240h486l-62-62 56-58 160 160-160 160-56-58 62-62H280v160h-80Z"></path>
@@ -238,7 +239,7 @@ export default function TootCard({ toot }: TootCardProps) {
 					href={`${toot.url}/favourites`}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="flex items-center gap-1 text-dracula-cullen hover:text-dracula-marcelin no-underline"
+					className="flex items-center gap-1 text-bone hover:text-blood no-underline"
 				>
 					<svg
 						className="h-4 w-4 fill-current"
@@ -246,7 +247,6 @@ export default function TootCard({ toot }: TootCardProps) {
 						height="24"
 						viewBox="0 -960 960 960"
 						width="24"
-						title="icon-star"
 						aria-hidden="true"
 					>
 						<path d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143ZM233-120l65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Zm247-350Z"></path>
@@ -257,7 +257,7 @@ export default function TootCard({ toot }: TootCardProps) {
 
 			{/* Comments */}
 			{commentsTree.length > 0 && (
-				<div className="text-sm text-dracula-cullen whitespace-pre-wrap break-words px-4 py-4 prose-img:m-0">
+				<div className="text-sm text-bone whitespace-pre-wrap break-words px-4 py-4 prose-img:m-0">
 					{renderComments(commentsTree)}
 				</div>
 			)}

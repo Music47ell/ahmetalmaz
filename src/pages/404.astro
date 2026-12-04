@@ -9,7 +9,9 @@ import { displayDate } from '../utils/formatters'
 
 const posts = (await getCollection('posts')) as CollectionEntry<'posts'>[]
 
-const { title, excerpt } = Astro.props
+const title = 'Page not found'
+const excerpt = "Oops, this page doesn't exist."
+Astro.response.status = 404
 
 const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 ---
@@ -18,17 +20,17 @@ const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 	<section class="shell pt-20 pb-24 md:pt-32 md:pb-32">
 		<p class="eyebrow">404</p>
 		<h1
-			class="mt-4 max-w-3xl font-display text-6xl leading-[1.0] tracking-[-0.02em] text-ink md:text-8xl"
+			class="mt-4 max-w-3xl font-display text-6xl leading-[1.0] tracking-[-0.02em] text-bone md:text-8xl"
 		>
 			{title}
 		</h1>
-		<p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft">
+		<p class="mt-6 max-w-md text-base leading-relaxed text-ash">
 			The page you're after was moved, deleted or never existed. Here are five
 			random posts that do.
 		</p>
 		<a
 			href="/"
-			class="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper no-underline transition-colors hover:bg-accent"
+			class="mt-8 inline-flex items-center gap-2 rounded-none bg-blood px-5 py-3 text-sm font-medium text-bone no-underline transition-colors hover:bg-ember"
 		>
 			Back home
 			<span aria-hidden="true">→</span>
@@ -36,7 +38,7 @@ const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 
 		<div class="mt-16 max-w-3xl">
 			<h2 class="eyebrow">Try one of these</h2>
-			<ul class="mt-4 divide-y divide-line border-y border-line">
+			<ul class="mt-4 divide-y divide-steel border-y border-steel">
 				{
 					picks.map((post) => (
 						<li>
@@ -45,17 +47,17 @@ const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 								class="group grid grid-cols-[1fr_auto] items-baseline gap-4 py-5 no-underline"
 							>
 								<div>
-									<div class="text-lg text-ink transition-colors group-hover:text-accent">
+									<div class="text-lg text-bone transition-colors group-hover:text-blood">
 										{post.data.title}
 									</div>
 									<time
 										datetime={post.data.published.toISOString()}
-										class="mt-1 block font-mono text-[0.625rem] tracking-[0.08em] text-ink-mute uppercase"
+										class="mt-1 block font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase"
 									>
 										{displayDate(post.data.published.toISOString())}
 									</time>
 								</div>
-								<span class="font-mono text-[0.6875rem] text-ink-mute">
+								<span class="font-mono text-[0.6875rem] text-ash">
 									<Views slug={post.data.slug} /> views
 								</span>
 							</Link>
