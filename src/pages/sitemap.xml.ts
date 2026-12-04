@@ -2,6 +2,13 @@ import { getCollection } from 'astro:content'
 
 import siteMetadata from '../data/siteMetadata'
 
+// Pages that are not generated from the posts collection.
+const STATIC_PAGES = [
+	{ path: '/blog', priority: '0.90' },
+	{ path: '/stats', priority: '0.70' },
+	{ path: '/resume', priority: '0.90' },
+]
+
 async function generateSitemap() {
 	const content = await getCollection('posts')
 
@@ -13,6 +20,15 @@ async function generateSitemap() {
         <lastmod>${new Date().toISOString()}</lastmod>
         <priority>1.00</priority>
     </url>
+    ${STATIC_PAGES.map((page) =>
+			`
+            <url>
+                <loc>${siteMetadata.siteUrl}${page.path}</loc>
+                <lastmod>${new Date().toISOString()}</lastmod>
+                <priority>${page.priority}</priority>
+            </url>
+        `.trim(),
+		).join('')}
     ${content
 			.sort((a, b) => {
 				return (

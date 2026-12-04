@@ -12,5 +12,8 @@ export const onRequest = defineMiddleware((context, next) => {
 
 	const { protocol, pathname, search } = context.url
 
-	return context.redirect(`${protocol}//${CANONICAL_HOST}${pathname}${search}`, 308)
+	return context.redirect(
+		`${protocol}//${CANONICAL_HOST}${pathname}${search}`,
+		308,
+	)
 })
