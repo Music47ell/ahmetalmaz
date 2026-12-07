@@ -1,0 +1,108 @@
+---
+import type { GameIconName } from '../registry'
+
+export interface Props {
+	name: GameIconName
+}
+
+const { name } = Astro.props
+---
+
+<svg
+	viewBox="0 0 24 24"
+	width="20"
+	height="20"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="1.7"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+	focusable="false"
+	data-icon-name={name}
+>
+	{
+		name === 'snake' && (
+			<>
+				<path d="M4 17c0-3 2.5-3 5-3s5 0 5-3-2.5-3-5-3" />
+				<circle cx="18" cy="8" r="2" />
+				<path d="M4 20h16" />
+			</>
+		)
+	}
+	{
+		name === 'grid' && (
+			<>
+				<rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+				<rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+				<rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+				<rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+			</>
+		)
+	}
+	{
+		name === 'air' && (
+			<>
+				<path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5" />
+				<path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5" />
+				<path d="M3 16h8" />
+			</>
+		)
+	}
+	{
+		name === 'run' && (
+			<>
+				<circle cx="15.5" cy="4.5" r="2" />
+				<path d="M14 8.5 10 12l2.5 3.5L11 21" />
+				<path d="M10 12 6 13.5 4 17" />
+				<path d="M14.5 12.5 18 16l1 5" />
+			</>
+		)
+	}
+	{
+		name === 'trex' && (
+			<>
+				<path d="M4 20h9" />
+				<path d="M6 20v-5h5l2-2h1l2-3h4l-1-2h-4l-2 2H9L7 13H5l1 4v3Z" />
+				<circle cx="17" cy="8" r="0.6" fill="currentColor" stroke="none" />
+				<path d="M12 14v3M16 13v4" />
+			</>
+		)
+	}
+	{
+		name === 'blocks' && (
+			<>
+				<rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+				<rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+				<rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+				<rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+			</>
+		)
+	}
+	{
+		name === 'bricks' && (
+			<>
+				<path d="M4 5h6M12 5h8M4 9h9M15 9h5" />
+				<circle cx="8" cy="15" r="2" />
+				<path d="M4 20h11" />
+			</>
+		)
+	}
+	{
+		name === 'flag' && (
+			<>
+				<path d="M6 21V4" />
+				<path d="M6 5h11l-2 4 2 4H6Z" />
+			</>
+		)
+	}
+	{
+		name === 'pairs' && (
+			<>
+				<rect x="3.5" y="6.5" width="9" height="12" rx="2" />
+				<rect x="11.5" y="3.5" width="9" height="12" rx="2" />
+				<path d="M15.5 8.5h1M15.5 11.5h1" />
+			</>
+		)
+	}
+</svg>

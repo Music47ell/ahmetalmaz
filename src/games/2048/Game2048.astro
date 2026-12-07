@@ -1,0 +1,54 @@
+---
+/**
+ * Browser port of Game2048.kt from MorpheApp/morphe-manager.
+ * Original game and Kotlin source © 2026 Morphe, licensed GPL-3.0.
+ */
+import GameShell from '../shared/GameShell.astro'
+
+const tiles = Array.from({ length: 16 }, (_, index) => index)
+---
+
+<GameShell
+	slug="2048"
+	accent="#f59563"
+	boardLabel="2048 board. Use the arrow keys or swipe to move the tiles."
+	hint="Arrows / WASD · swipe · R restarts"
+	startText={null}
+	showPause={false}
+	background="#bbada0"
+>
+	<div slot="board" class="relative h-full w-full p-[2.4%]" data-2048-board>
+		<div class="grid h-full w-full grid-cols-4 grid-rows-4 gap-[2.4%]" data-2048-grid>
+			{
+				tiles.map(() => (
+					<div
+						class="relative flex items-center justify-center rounded-[9%] transition-colors duration-[120ms]"
+						data-2048-tile
+					>
+						<span
+							class="leading-none font-bold select-none"
+							data-2048-value
+						/>
+					</div>
+				))
+			}
+		</div>
+		<div
+			class="pointer-events-none absolute inset-x-0 bottom-4 text-center text-base font-bold text-[#edc22e]"
+			data-2048-win
+			hidden
+		>
+			2048!
+		</div>
+	</div>
+</GameShell>
+
+<script>
+	import { mount2048 } from './game2048'
+
+	for (const element of document.querySelectorAll<HTMLElement>(
+		'[data-game-slug="2048"]',
+	)) {
+		mount2048(element)
+	}
+</script>
