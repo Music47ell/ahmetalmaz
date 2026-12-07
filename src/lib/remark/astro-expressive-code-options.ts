@@ -10,10 +10,10 @@ export default function astroExpressiveCodeOptions(): AstroExpressiveCodeOptions
 			borderRadius: '0',
 			borderColor: '#26262b',
 			codeFontFamily:
-				"'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+				"'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, monospace",
 			codeFontSize: '0.85rem',
 			uiFontFamily:
-				"'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif",
+				"'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, monospace",
 			frames: {
 				frameBoxShadowCssValue: 'none',
 			},

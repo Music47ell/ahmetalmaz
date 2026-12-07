@@ -30,7 +30,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 ---
 
 <BaseLayout
-	title={`Resume — ${basics.name}`}
+	title="Resume"
 	excerpt={`${basics.headline} · ${basics.location}. Resume of ${basics.name}.`}
 	type="website"
 	slug="/resume"
@@ -164,7 +164,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 
 		{
 			volunteer.length > 0 && (
-				<section class="section-rule mt-12 pt-8">
+				<section class="section-rule mt-12 pt-8 print:break-before-page">
 					<h2 class="eyebrow">Volunteering</h2>
 					{volunteer.map((item) => (
 						<div class="mt-6">
@@ -181,7 +181,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 
 		{
 			projects.length > 0 && (
-				<section class="section-rule mt-12 pt-8 print:break-before-page">
+				<section class="section-rule mt-12 pt-8">
 					<h2 class="eyebrow">Projects</h2>
 					<ul class="project-grid mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
 						{projects.map((project) => (
@@ -314,6 +314,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 	}
 
 	@media print {
+		:global(html),
 		:global(body) {
 			background: #fff !important;
 			color: #111 !important;
@@ -348,6 +349,10 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 		:global(h2),
 		:global(h3),
 		:global(a),
+		:global(strong),
+		:global(em),
+		:global(b),
+		:global(code),
 		:global(dt),
 		:global(dd) {
 			color: #111 !important;
@@ -358,6 +363,56 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 
 		:global(.pill) {
 			border: 1px solid #ccc !important;
+		}
+
+		/* Compact the web résumé into a print document: the old layout fitted
+		   header, summary and the early sections on one page. */
+		:global(body),
+		:global(main),
+		:global(main > section),
+		:global(main > div) {
+			border: 0 !important;
+		}
+
+		:global(main > section:first-child) {
+			padding-top: 0 !important;
+			padding-bottom: 4mm !important;
+		}
+
+		:global(h1) {
+			font-size: 24pt !important;
+			line-height: 1.05 !important;
+		}
+
+		:global(.shell) {
+			padding-bottom: 0 !important;
+		}
+
+		.section-rule {
+			margin-top: 5mm !important;
+			padding-top: 2mm !important;
+		}
+
+		.eyebrow {
+			font-size: 8.5pt !important;
+			letter-spacing: 0.06em !important;
+		}
+
+		.resume-body {
+			font-size: 9pt !important;
+			line-height: 1.45 !important;
+		}
+
+		:global(h2) {
+			font-size: 12pt !important;
+		}
+
+		:global(h3) {
+			font-size: 10.5pt !important;
+		}
+
+		:global(li) {
+			break-inside: avoid;
 		}
 	}
 </style>

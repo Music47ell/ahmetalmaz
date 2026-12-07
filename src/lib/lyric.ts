@@ -16,16 +16,16 @@ export const lyricInitials = (band: string) =>
 /**
  * Largest display size (px) at which an excerpt fits the lyric area.
  *
- * Instrument Serif averages roughly 0.47em per glyph, so the visual line count
- * is estimated from the characters per line at each candidate size. The height
+ * Iosevka advances by roughly 0.5em per glyph, so the visual line count is
+ * estimated from the characters per line at each candidate size. The height
  * budget is deliberately conservative: the track line and buttons sit in a
  * fixed block below the quote, and the quote must never push them down.
  */
-export const fitLyric = (text: string, width = 560, height = 310): number => {
+export const fitLyric = (text: string, width = 560, height = 270): number => {
 	const lines = text.split('\n')
 
 	for (const size of [64, 56, 48, 42, 38, 34, 30, 26]) {
-		const perLine = Math.max(10, width / (size * 0.47))
+		const perLine = Math.max(10, width / (size * 0.5))
 		const visual = lines.reduce(
 			(total, line) => total + Math.max(1, Math.ceil(line.length / perLine)),
 			0,

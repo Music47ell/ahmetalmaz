@@ -171,7 +171,7 @@ const marqueeWords = Array.from(
 							</span>
 							<div class="service-panel-inner shell" data-panel-content>
 								<div>
-									<p class="service-panel-eyebrow">What I do</p>
+									<p class="section-title">What I do</p>
 								</div>
 								<div>
 									<h3 class="service-panel-title">{service.title}</h3>
@@ -214,9 +214,7 @@ const marqueeWords = Array.from(
 			to="var(--color-coal)"
 		/>
 		<div class="shell">
-			<div>
-				<p class="eyebrow">Toolbox</p>
-			</div>
+			<p class="section-title">Toolbox</p>
 
 			<dl
 				class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
@@ -249,17 +247,21 @@ const marqueeWords = Array.from(
 			to="var(--color-void)"
 		/>
 		<div class="shell">
-			<div class="flex items-center justify-between gap-4">
-			<p class="eyebrow">Writing</p>
-			<a
-				href="/blog"
-				class="link-draw hidden shrink-0 pb-1 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase no-underline hover:text-bone sm:inline-block"
-			>
-				All {totalWritings} posts →
-			</a>
-		</div>
+			<div class="flex flex-wrap items-end justify-between gap-4">
+				<p class="section-title">Writing</p>
+				<a
+					href="/blog"
+					class="link-draw hidden shrink-0 pb-1 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase no-underline hover:text-bone sm:inline-block"
+				>
+					All {totalWritings} posts →
+				</a>
+			</div>
 
-		<ul class="mt-8 divide-y divide-steel border-y border-steel" data-fluid>
+			<ul
+				class="writing-list mt-8 divide-y divide-steel border-y border-steel"
+				data-fluid
+				data-writing-liquid
+			>
 			{
 				latestPosts.map((post) => (
 					<li data-writing-row>

@@ -1,5 +1,6 @@
 const siteMetadata = {
 	name: 'Ahmet ALMAZ',
+	tagline: 'Full Stack Developer',
 	description: 'Full Stack Developer from Türkiye 🇹🇷',
 	username: 'Music47ell',
 	siteUrl: 'https://ahmetalmaz.com',
@@ -48,8 +49,7 @@ const siteMetadata = {
 		},
 		{
 			title: 'Open-source contribution',
-			description:
-				'Translating free and open-source projects since 2018.',
+			description: 'Translating free and open-source projects since 2018.',
 			builtWith: ['Cryptomator', 'Box Box', 'Quik', 'Pano Scrobbler'],
 		},
 	],

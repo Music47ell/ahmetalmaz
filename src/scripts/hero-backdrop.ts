@@ -153,6 +153,7 @@ export const initHeroBackdrop = (): HeroBackdrop | null => {
 		return null
 	}
 
+	// biome-ignore lint/correctness/useHookAtTopLevel: gl.useProgram is WebGL, not a React hook.
 	gl.useProgram(program)
 
 	const buffer = gl.createBuffer()

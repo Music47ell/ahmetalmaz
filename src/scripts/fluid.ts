@@ -51,8 +51,17 @@ const initFluid = () => {
 	const curves = Array.from(
 		document.querySelectorAll<SVGPathElement>('[data-curve-fill]'),
 	)
+	const liquidLists = Array.from(
+		document.querySelectorAll<HTMLElement>('[data-writing-liquid]'),
+	)
 
-	if (!blocks.length && !softBlocks.length && !curves.length) return
+	if (
+		!blocks.length &&
+		!softBlocks.length &&
+		!curves.length &&
+		!liquidLists.length
+	)
+		return
 
 	const limits = new WeakMap<HTMLElement, number>()
 	for (const element of blocks) limits.set(element, MAX_SKEW)
@@ -112,6 +121,15 @@ const initFluid = () => {
 				if (fill && path.getAttribute('fill') !== fill)
 					path.setAttribute('fill', fill)
 			}
+		}
+
+		for (const list of liquidLists) {
+			const shift = clamp(velocity * 4, -44, 44)
+			list.style.setProperty('--liquid-shift', `${shift.toFixed(2)}%`)
+			list.style.setProperty(
+				'--liquid-strength',
+				clamp(0.55 + Math.abs(velocity) / 26, 0.55, 0.95).toFixed(3),
+			)
 		}
 
 		if (velocity !== 0 || Math.abs(control - 80) > 0.05) {

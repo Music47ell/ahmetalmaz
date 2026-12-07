@@ -40,6 +40,7 @@ const start = () => {
 
 	let current = Number(root.dataset.lyricIndex ?? 0)
 	let played = false
+	let spinTimer = 0
 
 	const apply = (next: number, decode: boolean) => {
 		const item = items[next]
@@ -75,10 +76,20 @@ const start = () => {
 		}
 
 		if (decode && vinyl && !reducedMotion()) {
-			vinyl.style.animationDuration = '3s'
-			window.setTimeout(() => {
-				vinyl.style.animationDuration = ''
-			}, 1400)
+			const spin = vinyl
+				.getAnimations()
+				.find(
+					(animation) =>
+						animation instanceof CSSAnimation &&
+						animation.animationName === 'lyric-spin',
+				)
+			if (spin) {
+				spin.updatePlaybackRate(12)
+				window.clearTimeout(spinTimer)
+				spinTimer = window.setTimeout(() => {
+					if (spin.playState !== 'idle') spin.updatePlaybackRate(1)
+				}, 1400)
+			}
 		}
 	}
 

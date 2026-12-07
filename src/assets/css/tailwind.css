@@ -14,13 +14,9 @@
 	--color-blood: #e21b2d;
 	--color-ember: #ff4a57;
 
-	--font-display:
-		'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
-	--font-sans:
-		'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system,
-		'Segoe UI', Roboto, sans-serif;
-	--font-mono:
-		'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+	--font-display: 'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+	--font-sans: 'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+	--font-mono: 'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
 	--animate-halo: halo 9s ease-in-out infinite;
 }
@@ -89,6 +85,17 @@
 		color: var(--color-ash);
 	}
 
+	/* Section labels promoted to the display face: the existing titles
+	   (What I do, Toolbox, Writing, Lyric) rather than a new header block. */
+	.section-title {
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 3.2vw, 3.25rem);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		color: inherit;
+	}
+
 	.shell {
 		width: 100%;
 		max-width: 76rem;
@@ -113,6 +120,52 @@
 				transparent
 			)
 			1;
+	}
+
+	/* A blood-red highlight travels along the Writing rules with scroll
+	   velocity. fluid.ts owns the two custom properties. */
+	.writing-list {
+		--liquid-shift: 0%;
+		--liquid-strength: 0.55;
+		position: relative;
+	}
+
+	.writing-list > li {
+		position: relative;
+	}
+
+	.writing-list > li + li::after,
+	.writing-list::before,
+	.writing-list::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		height: 3px;
+		border-radius: 999px;
+		background:
+			radial-gradient(
+				ellipse 16% 160% at calc(50% + var(--liquid-shift)) 50%,
+				rgb(255 90 100 / 0.95),
+				rgb(226 27 45 / 0.5) 40%,
+				transparent 70%
+			),
+			radial-gradient(
+				ellipse 34% 180% at calc(50% + var(--liquid-shift)) 50%,
+				rgb(226 27 45 / 0.45),
+				transparent 75%
+			);
+		opacity: var(--liquid-strength);
+		filter: blur(0.5px);
+		pointer-events: none;
+	}
+
+	.writing-list > li + li::after,
+	.writing-list::before {
+		top: -2px;
+	}
+
+	.writing-list::after {
+		bottom: -2px;
 	}
 
 	.link-draw {
@@ -636,15 +689,6 @@ kbd {
 		color-mix(in srgb, var(--panel-ink) 10%, transparent)
 	);
 	pointer-events: none;
-}
-
-.service-panel-eyebrow {
-	font-family: var(--font-mono);
-	font-size: 0.8125rem;
-	font-weight: 500;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--panel-dim);
 }
 
 .service-panel-title {

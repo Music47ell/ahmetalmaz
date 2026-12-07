@@ -27,12 +27,12 @@ const {
 	noindex = false,
 } = Astro.props
 
-const pageTitle =
+// One document-title pattern everywhere: "<Page> — <Name>". The homepage
+// uses the name plus the role instead of repeating the name.
+const documentTitle =
 	title === siteMetadata.name
-		? siteMetadata.name
-		: type === 'article'
-			? title
-			: title
+		? `${siteMetadata.name} — ${siteMetadata.tagline}`
+		: `${title} — ${siteMetadata.name}`
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const canonicalHref = canonicalURL.toString()
 const twitter = {
@@ -64,7 +64,7 @@ const sameAs = siteMetadata.socials.map((social) => social.url)
 	name="robots"
 	content={`${noindex ? 'noindex, nofollow' : 'index, follow'}, max-image-preview:large, max-snippet:-1, max-video-preview:-1`}
 />
-{title ? <title>{pageTitle}</title> : null}
+{title ? <title>{documentTitle}</title> : null}
 {excerpt ? <meta name="description" content={excerpt} /> : null}
 <meta name="generator" content={Astro.generator} />
 {!noindex ? <link rel="canonical" href={canonicalHref} /> : null}

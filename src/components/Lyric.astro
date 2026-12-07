@@ -41,13 +41,14 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 
 				<div class="relative flex items-center gap-3">
 					<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
-					<p class="eyebrow">
-						Lyric <span class="text-steel">/</span>
-						<span data-lyric-index>{counter}</span>
-					</p>
+					<h2 class="section-title">Lyric</h2>
+					<span
+						class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
+						data-lyric-index>{counter}</span
+					>
 				</div>
 
-				<blockquote class="relative mt-7 max-w-[36rem]">
+				<blockquote class="relative mt-5 max-w-[36rem]">
 					<p
 						class="lyric-text whitespace-pre-line text-bone"
 						data-lyric

@@ -5,15 +5,13 @@ import type { ResumeData } from '../lib/content'
 
 const year = new Date().getFullYear()
 const data = resume as unknown as ResumeData
-const headline = data.basics.headline
 const email = data.basics.email
 
 const pages = siteMetadata.NavLinks.map(({ title, href }) => ({ title, href }))
 
 /**
  * 88x31 button badges from public/images/badges/. They mix tools (Astro, Caddy,
- * Debian), a host (Hetzner) and calls to action (GitHub, RSS, Donate), so they
- * are presented without a group heading.
+ * Debian), a host (Hetzner) and calls to action (GitHub, RSS, Donate).
  */
 const badges = [
 	{
@@ -65,23 +63,6 @@ const badges = [
 	</div>
 
 	<div class="shell flex flex-1 flex-col">
-		<!-- Masthead line -->
-		<div
-			class="flex flex-wrap items-center justify-between gap-3 border-b border-steel/60 py-5"
-		>
-			<p
-				class="flex items-center gap-3 font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
-			>
-				<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
-				{siteMetadata.name} — {headline}
-			</p>
-			<p
-				class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
-			>
-				{siteMetadata.hero.location} · UTC+3
-			</p>
-		</div>
-
 		<!-- Contact and index -->
 		<div class="flex flex-1 items-center">
 			<div
@@ -148,59 +129,47 @@ const badges = [
 			</div>
 		</div>
 
-		<!-- Colophon -->
-		<div
-			class="grid gap-8 border-t border-steel/60 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
-		>
-			<div>
-				<p class="eyebrow">Colophon</p>
-				<p class="mt-4 max-w-sm text-sm leading-relaxed text-ash">
-					Set in Instrument Serif, Inter and JetBrains Mono. Built with Astro,
-					running on Debian behind Caddy, deployed from GitHub Actions.
+		<!-- Button badges -->
+		<div class="border-t border-steel/60 py-8 md:py-10">
+			<div class="flex items-center justify-between gap-4">
+				<p class="eyebrow">Runs on</p>
+				<p
+					class="font-mono text-[0.5625rem] tracking-[0.12em] text-ash/60 uppercase"
+				>
+					88×31
 				</p>
 			</div>
-
-			<div class="lg:justify-self-end">
-				<div class="flex items-center justify-between gap-4 lg:justify-end">
-					<p class="eyebrow">Runs on</p>
-					<p
-						class="font-mono text-[0.5625rem] tracking-[0.12em] text-ash/60 uppercase"
-					>
-						88×31
-					</p>
-				</div>
-				<ul
-					class="mt-4 flex flex-wrap items-center gap-2 lg:justify-end"
-					aria-label="Button badges"
-				>
-					{
-						badges.map((badge) => (
-							<li>
-								<a
-									href={badge.url}
-									target={badge.url.startsWith('/') ? undefined : '_blank'}
-									rel={
-										badge.url.startsWith('/')
-											? undefined
-											: 'noopener noreferrer'
-									}
-									class="block transition-opacity duration-200 hover:opacity-70"
-									aria-label={badge.label}
-								>
-									<img
-										src={badge.img}
-										alt={badge.label}
-										width="88"
-										height="31"
-										class="h-[31px] w-[88px] object-contain"
-										loading="lazy"
-									/>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</div>
+			<ul
+				class="mt-4 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap sm:items-center lg:justify-end"
+				aria-label="Button badges"
+			>
+				{
+					badges.map((badge) => (
+						<li>
+							<a
+								href={badge.url}
+								target={badge.url.startsWith('/') ? undefined : '_blank'}
+								rel={
+									badge.url.startsWith('/')
+										? undefined
+										: 'noopener noreferrer'
+								}
+								class="block transition-opacity duration-200 hover:opacity-70"
+								aria-label={badge.label}
+							>
+								<img
+									src={badge.img}
+									alt={badge.label}
+									width="88"
+									height="31"
+									class="h-auto w-full object-contain sm:h-[31px] sm:w-[88px]"
+									loading="lazy"
+								/>
+							</a>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 
 		<!-- Bottom line -->

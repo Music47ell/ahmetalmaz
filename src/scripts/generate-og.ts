@@ -72,8 +72,11 @@ const CUSTOM_PAGES = [
 ]
 
 async function getFontData() {
-	const fontPath = path.resolve('src/lib/fonts/Inter-Regular.ttf')
-	return await fs.readFile(fontPath)
+	const regular = await fs.readFile(
+		path.resolve('src/lib/fonts/Iosevka-Regular.ttf'),
+	)
+	const bold = await fs.readFile(path.resolve('src/lib/fonts/Iosevka-Bold.ttf'))
+	return { regular, bold }
 }
 
 function OgTemplate({
@@ -96,7 +99,7 @@ function OgTemplate({
 				display: 'flex',
 				flexDirection: 'column',
 				background: `linear-gradient(135deg, ${colors.nosferatu} 0%, ${colors.aro} 100%)`,
-				fontFamily: 'Inter',
+				fontFamily: 'Iosevka',
 				color: colors.cullen,
 				border: `2px solid ${colors.dracula}`,
 				boxSizing: 'border-box',
@@ -186,7 +189,7 @@ async function generateOg(
 	pubdate: string,
 	outPath: string,
 ) {
-	const fontData = await getFontData()
+	const { regular, bold } = await getFontData()
 
 	const svg = await satori(
 		React.createElement(OgTemplate, {
@@ -200,9 +203,15 @@ async function generateOg(
 			height,
 			fonts: [
 				{
-					name: 'Inter',
-					data: fontData,
+					name: 'Iosevka',
+					data: regular,
 					weight: 400,
+					style: 'normal',
+				},
+				{
+					name: 'Iosevka',
+					data: bold,
+					weight: 700,
 					style: 'normal',
 				},
 			],
