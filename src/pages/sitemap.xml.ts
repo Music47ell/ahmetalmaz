@@ -6,6 +6,7 @@ import siteMetadata from '../data/siteMetadata'
 const STATIC_PAGES = [
 	{ path: '/blog', priority: '0.90' },
 	{ path: '/stats', priority: '0.70' },
+	{ path: '/games', priority: '0.60' },
 	{ path: '/resume', priority: '0.90' },
 ]
 

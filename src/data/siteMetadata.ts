@@ -62,6 +62,7 @@ const siteMetadata = {
 		{ title: 'Home', href: '/', activePath: /^\/$/ },
 		{ title: 'Blog', href: '/blog', activePath: /^\/blog/ },
 		{ title: 'Stats', href: '/stats', activePath: /^\/stats/ },
+		{ title: 'Games', href: '/games', activePath: /^\/games/ },
 		{
 			title: 'Resume',
 			href: '/resume',

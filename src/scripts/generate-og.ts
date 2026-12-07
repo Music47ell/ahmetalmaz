@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import matter from 'gray-matter'
 import { Resvg } from '@resvg/resvg-js'
-import satori from 'satori'
+import matter from 'gray-matter'
 import React from 'react'
+import satori from 'satori'
 
 const CONTENT_DIR = path.resolve('src/data/content')
 const OG_OUTPUT_DIR = path.resolve('public/images/og')
@@ -37,6 +37,12 @@ const CUSTOM_PAGES = [
 		slug: 'stats',
 		title: 'Stats',
 		excerpt: 'Live numbers from the services I run.',
+		pubdate: '',
+	},
+	{
+		slug: 'games',
+		title: 'Games',
+		excerpt: 'A small browser arcade of tiny games.',
 		pubdate: '',
 	},
 	{

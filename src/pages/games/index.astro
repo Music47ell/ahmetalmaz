@@ -1,0 +1,382 @@
+---
+import Game2048 from '../../games/2048/Game2048.astro'
+import BlocksGame from '../../games/blocks/BlocksGame.astro'
+import BricksGame from '../../games/bricks/BricksGame.astro'
+import ChromeDinoGame from '../../games/chrome-dino/ChromeDinoGame.astro'
+import DinoGame from '../../games/dino/DinoGame.astro'
+import FlappyGame from '../../games/flappy/FlappyGame.astro'
+import MinerGame from '../../games/miner/MinerGame.astro'
+import PairsGame from '../../games/pairs/PairsGame.astro'
+import { games } from '../../games/registry'
+import GameIcon from '../../games/shared/GameIcon.astro'
+import SnakeGame from '../../games/snake/SnakeGame.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+
+const defaultSlug = 'snake'
+---
+
+<BaseLayout
+	title="Games"
+	excerpt="A small browser arcade of tiny games. Pick a board, chase a record, no install and no account."
+	slug="/games"
+>
+	{/* ---------- Hero ---------- */}
+	<section class="shell pt-16 pb-12 md:pt-24">
+		<p class="eyebrow flex items-center gap-3" data-reveal>
+			<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
+			Playground
+		</p>
+		<h1
+			class="mt-6 max-w-4xl text-balance font-display text-5xl leading-[0.98] tracking-[-0.02em] text-bone md:text-7xl lg:text-[5rem]"
+			data-reveal
+			data-reveal-delay="60"
+		>
+			The arcade.
+		</h1>
+		<div
+			class="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+			data-reveal
+			data-reveal-delay="120"
+		>
+			<p class="max-w-2xl text-base leading-relaxed text-ash md:text-lg">
+				A small browser arcade of tiny games. Every board carries its own
+				credit, so the arcade can keep growing. No install, no account, just a
+				score and your best attempt.
+			</p>
+			<a
+				href="#picker"
+				class="group inline-flex shrink-0 items-center gap-2 self-start border border-white/12 px-6 py-3 text-sm text-bone no-underline transition-colors duration-300 hover:border-blood/60 hover:bg-white/4 md:self-auto"
+			>
+				Pick a game
+				<span
+					class="transition-transform duration-300 group-hover:translate-y-0.5"
+					aria-hidden="true">↓</span
+				>
+			</a>
+		</div>
+	</section>
+
+	{/* ---------- Picker ---------- */}
+	<section id="picker" class="shell scroll-mt-28 pt-4 pb-16 md:pb-20" data-reveal>
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<div>
+				<p class="eyebrow">The arcade</p>
+				<h2 class="mt-3 font-display text-3xl text-bone md:text-4xl">
+					Pick a game
+				</h2>
+			</div>
+			<p class="max-w-sm text-sm leading-relaxed text-ash">
+				Scores and records stay in this browser, and switching boards pauses
+				the one you leave.
+			</p>
+		</div>
+
+		<ul
+			class="mt-8 grid grid-cols-2 gap-px bg-steel lg:grid-cols-3"
+			data-fluid="soft"
+		>
+			{
+				games.map((game) => (
+					<li
+						class:list={[
+							'flex bg-panel',
+							game.slug === 'chrome-dino' && 'max-lg:col-span-2',
+						]}
+					>
+						<a
+							href={`#${game.slug}`}
+							class="group flex h-full w-full flex-col bg-panel p-4 no-underline transition-colors duration-300 hover:bg-white/[0.03] sm:p-5"
+							data-game-pick={game.slug}
+							data-active={game.slug === defaultSlug ? 'true' : 'false'}
+							aria-current={game.slug === defaultSlug ? 'true' : undefined}
+							style={`--accent:${game.accent}`}
+						>
+							<span class="flex items-center justify-between">
+								<span
+									class="flex h-10 w-10 items-center justify-center rounded-xl"
+									style={`background:${game.accent}2e;color:${game.accent}`}
+								>
+									{game.slug === 'chrome-dino' ? (
+										<span
+											class="chrome-dino-picker-icon"
+											aria-hidden="true"
+										/>
+									) : (
+										<GameIcon name={game.icon} />
+									)}
+								</span>
+								<span class="pick-state font-mono text-[0.5625rem] tracking-[0.14em] text-ash uppercase transition-colors">
+									{game.slug === defaultSlug ? 'Selected' : 'Play'}
+								</span>
+							</span>
+							<h3 class="mt-5 font-display text-2xl text-bone">
+								{game.title}
+							</h3>
+							<p class="mt-1.5 flex-1 text-sm leading-relaxed text-ash">
+								{game.subtitle}
+							</p>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	{/* ---------- Stage ---------- */}
+	<section id="stage" class="shell scroll-mt-24 pb-20 md:pb-24">
+		{
+			games.map((game) => (
+				<div
+					id={game.slug}
+					data-game-panel={game.slug}
+					hidden={game.slug !== defaultSlug}
+					class="scroll-mt-24"
+				>
+					<div class="flex flex-wrap items-end justify-between gap-4 border-b border-steel pb-5">
+						<div>
+							<p class="eyebrow">Now playing</p>
+							<h2 class="mt-2 font-display text-4xl text-bone md:text-5xl">
+								{game.title}
+							</h2>
+							<p class="mt-2 text-sm text-ash">{game.subtitle}</p>
+						</div>
+					</div>
+
+					<div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,40rem)_minmax(0,1fr)] lg:items-start">
+						<div class="border border-steel bg-coal p-3 sm:p-4">
+							{game.slug === 'snake' && <SnakeGame />}
+							{game.slug === '2048' && <Game2048 />}
+							{game.slug === 'flappy' && <FlappyGame />}
+							{game.slug === 'dino' && <DinoGame />}
+							{game.slug === 'chrome-dino' && <ChromeDinoGame />}
+							{game.slug === 'blocks' && <BlocksGame />}
+							{game.slug === 'bricks' && <BricksGame />}
+							{game.slug === 'miner' && <MinerGame />}
+							{game.slug === 'pairs' && <PairsGame />}
+						</div>
+
+						<aside class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+							<div class="border border-steel bg-panel p-5">
+								<h3 class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase">
+									About this port
+								</h3>
+								<p class="mt-3 text-sm leading-relaxed text-ash">
+									{game.about}
+								</p>
+							</div>
+
+							<div class="border border-steel bg-panel p-5">
+								<h3 class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase">
+									Controls
+								</h3>
+								<dl class="mt-3 space-y-2 text-sm text-ash">
+									{game.controls.map((control) => (
+										<div class="flex items-center justify-between gap-4">
+											<dt>{control.label}</dt>
+											<dd class="font-mono text-[0.6875rem] text-bone">
+												{control.value}
+											</dd>
+										</div>
+									))}
+								</dl>
+							</div>
+
+							<div class="border border-steel bg-panel p-5">
+								<h3 class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase">
+									Credit
+								</h3>
+								<p class="mt-3 text-sm leading-relaxed text-ash">
+									Original game and source by{' '}
+									<a
+										href={game.credit.authorUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="link-draw text-bone no-underline hover:text-ember"
+										>{game.credit.author}</a
+									>, licensed under{' '}
+									<a
+										href={game.credit.licenseUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="link-draw text-bone no-underline hover:text-ember"
+										>{game.credit.license}</a
+									>. This is an unofficial browser port.
+								</p>
+								<ul class="mt-4 space-y-2 text-sm">
+									<li>
+										<a
+											href={game.credit.repoUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="link-draw inline-flex items-center gap-1.5 text-ash no-underline hover:text-bone"
+										>
+											{game.credit.repoLabel} <span aria-hidden="true">↗</span>
+										</a>
+									</li>
+									<li>
+										<a
+											href={game.credit.sourceUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="link-draw inline-flex items-center gap-1.5 text-ash no-underline hover:text-bone"
+										>
+											{game.credit.sourceLabel} <span aria-hidden="true">↗</span>
+										</a>
+									</li>
+									<li>
+										<a
+											href={game.credit.licenseUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="link-draw inline-flex items-center gap-1.5 text-ash no-underline hover:text-bone"
+										>
+											{game.credit.license} license <span aria-hidden="true">↗</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</aside>
+					</div>
+				</div>
+			))
+		}
+	</section>
+</BaseLayout>
+
+<style>
+	[data-game-pick] {
+		position: relative;
+	}
+
+	[data-game-pick][data-active='true'] {
+		background-color: rgb(255 255 255 / 0.04);
+	}
+
+	[data-game-pick][data-active='true']::before {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 2px;
+		background: var(--accent);
+	}
+
+	[data-game-pick][data-active='true'] .pick-state {
+		color: var(--accent);
+	}
+
+	.chrome-dino-picker-icon {
+		display: block;
+		width: 21px;
+		height: 22px;
+		background-image: url('/games/chrome-dino/offline-sprite-2x.png');
+		background-repeat: no-repeat;
+		background-size: 572.4px 45.4px;
+		background-position: -392.7px -0.5px;
+		image-rendering: pixelated;
+	}
+</style>
+
+<script>
+	import { animate } from 'motion'
+
+	const panels = [
+		...document.querySelectorAll<HTMLElement>('[data-game-panel]'),
+	]
+	const picks = [
+		...document.querySelectorAll<HTMLAnchorElement>('[data-game-pick]'),
+	]
+	const stage = document.getElementById('stage')
+	const slugs = new Set(panels.map((panel) => panel.dataset.gamePanel))
+	let active: string | null = null
+
+	const slugFromHash = (): string | null => {
+		const raw = window.location.hash.replace(/^#/, '')
+		return slugs.has(raw) ? raw : null
+	}
+
+	const show = (
+		slug: string,
+		options: { push?: boolean; scroll?: boolean } = {},
+	) => {
+		if (!slugs.has(slug)) return
+
+		if (active === slug) {
+			if (options.push && window.location.hash !== `#${slug}`) {
+				window.history.pushState(null, '', `#${slug}`)
+			}
+			if (options.scroll) {
+				stage?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+			}
+			return
+		}
+
+		const previous = active
+		active = slug
+
+		for (const panel of panels) {
+			panel.hidden = panel.dataset.gamePanel !== slug
+		}
+
+		for (const link of picks) {
+			const isActive = link.dataset.gamePick === slug
+			link.dataset.active = String(isActive)
+			if (isActive) link.setAttribute('aria-current', 'true')
+			else link.removeAttribute('aria-current')
+			const state = link.querySelector<HTMLElement>('.pick-state')
+			if (state) state.textContent = isActive ? 'Selected' : 'Play'
+		}
+
+		if (previous) {
+			const oldPanel = panels.find(
+				(panel) => panel.dataset.gamePanel === previous,
+			)
+			oldPanel
+				?.querySelector<HTMLElement>('[data-game-root]')
+				?.dispatchEvent(new CustomEvent('game:deactivate', { bubbles: true }))
+		}
+
+		const nextPanel = panels.find((panel) => panel.dataset.gamePanel === slug)
+		nextPanel
+			?.querySelector<HTMLElement>('[data-game-root]')
+			?.dispatchEvent(new CustomEvent('game:activate', { bubbles: true }))
+
+		if (
+			nextPanel &&
+			!window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		) {
+			animate(
+				nextPanel,
+				{ opacity: [0, 1], y: [10, 0] },
+				{ duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+			)
+		}
+
+		if (options.push) {
+			window.history.pushState(null, '', `#${slug}`)
+		}
+
+		if (options.scroll) {
+			window.requestAnimationFrame(() => {
+				stage?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+			})
+		}
+	}
+
+	for (const link of picks) {
+		link.addEventListener('click', (event) => {
+			event.preventDefault()
+			const slug = link.dataset.gamePick
+			if (slug) show(slug, { push: true, scroll: true })
+		})
+	}
+
+	const onHistory = () => {
+		const slug = slugFromHash()
+		if (slug) show(slug, { scroll: true })
+	}
+
+	window.addEventListener('popstate', onHistory)
+	window.addEventListener('hashchange', onHistory)
+
+	show(slugFromHash() ?? 'snake', { scroll: Boolean(slugFromHash()) })
+</script>
