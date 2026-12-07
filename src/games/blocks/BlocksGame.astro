@@ -1,0 +1,38 @@
+---
+/**
+ * Browser port of BlocksGame.kt from MorpheApp/morphe-manager.
+ * Original game and Kotlin source © 2026 Morphe, licensed GPL-3.0.
+ *
+ * The game logic lives in ./blocks.ts; this file only declares the board.
+ */
+import GameShell from '../shared/GameShell.astro'
+---
+
+<GameShell
+	slug="blocks"
+	accent="#7e57c2"
+	aspectRatio={11 / 18}
+	boardLabel="Blocks game. Tap to rotate, drag to move, swipe down to drop."
+	hint="← → move · ↑ rotate · ↓ soft drop · Space hard drop · P pauses"
+	startText="Tap to rotate, swipe to move, swipe down to drop"
+	startBackground="rgba(0, 0, 0, 0.45)"
+	showPause
+	stats={[{ label: 'Level' }, { label: 'Lines' }]}
+	background="#11131c"
+>
+	<canvas
+		slot="board"
+		class="block h-full w-full"
+		data-game-canvas
+		data-blocks-canvas></canvas>
+</GameShell>
+
+<script>
+	import { mountBlocks } from './blocks'
+
+	for (const element of document.querySelectorAll<HTMLElement>(
+		'[data-game-slug="blocks"]',
+	)) {
+		mountBlocks(element)
+	}
+</script>

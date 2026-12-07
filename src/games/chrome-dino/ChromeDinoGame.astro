@@ -1,0 +1,90 @@
+---
+/**
+ * The current Chromium T-Rex Runner, ported to the browser.
+ *
+ * Original game and assets © 2014 The Chromium Authors, BSD 3-Clause.
+ * Upstream: https://github.com/chromium/chromium/tree/main/components/neterror/resources/dino_game
+ *
+ * The game uses Chromium's 2x sprite sheet and sounds. Its score, high score,
+ * night mode and game-over panel are drawn inside the canvas, as in Chrome.
+ */
+---
+
+<div class="chrome-dino" data-game-root data-game-slug="chrome-dino">
+	<div class="flex justify-center">
+		<div
+			class="w-full max-w-[40rem] overflow-hidden rounded-xl bg-[#f7f7f7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+			data-chrome-dino-stage
+			tabindex="0"
+			role="application"
+			aria-label="Chrome Dino. Press Space or Up to jump, Down to duck, Enter to restart."
+		>
+			<canvas
+				class="block h-auto w-full [image-rendering:pixelated]"
+				style="aspect-ratio:4/1"
+				data-chrome-dino-canvas
+				aria-hidden="true"></canvas>
+		</div>
+	</div>
+
+	<div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+		<div class="flex flex-wrap items-center gap-3">
+			<div class="flex gap-1 sm:hidden">
+				<button
+					type="button"
+					class="inline-flex h-9 items-center justify-center rounded-full border border-steel bg-panel px-4 text-xs font-medium text-ash transition-colors hover:border-bone/40 hover:text-bone"
+					data-chrome-dino-jump
+				>
+					Jump
+				</button>
+				<button
+					type="button"
+					class="inline-flex h-9 items-center justify-center rounded-full border border-steel bg-panel px-4 text-xs font-medium text-ash transition-colors hover:border-bone/40 hover:text-bone"
+					data-chrome-dino-duck
+				>
+					Duck
+				</button>
+			</div>
+			<p
+				class="font-mono text-[0.625rem] leading-relaxed tracking-[0.08em] text-ash uppercase"
+			>
+				Space / ↑ jump · ↓ duck · Enter restarts
+			</p>
+		</div>
+
+		<button
+			type="button"
+			class="inline-flex h-9 shrink-0 items-center gap-1.5 self-end rounded-full border border-steel bg-panel px-4 text-xs font-medium text-ash transition-colors hover:border-bone/40 hover:text-bone sm:self-auto"
+			data-chrome-dino-restart
+		>
+			<svg
+				viewBox="0 0 24 24"
+				width="14"
+				height="14"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+				focusable="false"
+			>
+				<path d="M20 11a8 8 0 1 0-2.3 5.7"></path>
+				<path d="M20 4v7h-7"></path>
+			</svg>
+			Start over
+		</button>
+	</div>
+
+	<p class="sr-only" role="status" aria-live="polite" data-chrome-dino-status></p>
+</div>
+
+<script>
+	import { mountChromeDino } from './chrome-dino'
+
+	for (const element of document.querySelectorAll<HTMLElement>(
+		'[data-game-slug="chrome-dino"]',
+	)) {
+		mountChromeDino(element)
+	}
+</script>

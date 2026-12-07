@@ -1,0 +1,38 @@
+---
+/**
+ * Browser port of FlappyGame.kt from MorpheApp/morphe-manager.
+ * Original game and Kotlin source © 2026 Morphe, licensed GPL-3.0.
+ *
+ * The game logic lives in ./flappy.ts; this file only declares the canvas the
+ * shared game shell draws the sky, pipes and bird onto.
+ */
+import GameShell from '../shared/GameShell.astro'
+---
+
+<GameShell
+	slug="flappy"
+	accent="#73c02a"
+	aspectRatio={1}
+	boardLabel="Flappy game. Tap or press Space to fly through the pipes."
+	hint="Tap / Space / ↑ to flap · P pauses · R restarts"
+	startText="Tap to fly"
+	startBackground="rgba(0, 0, 0, 0.28)"
+	showPause
+	background="#70c5ce"
+>
+	<canvas
+		slot="board"
+		class="block h-full w-full"
+		data-game-canvas
+		data-flappy-canvas></canvas>
+</GameShell>
+
+<script>
+	import { mountFlappy } from './flappy'
+
+	for (const element of document.querySelectorAll<HTMLElement>(
+		'[data-game-slug="flappy"]',
+	)) {
+		mountFlappy(element)
+	}
+</script>

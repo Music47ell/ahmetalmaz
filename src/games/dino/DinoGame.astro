@@ -1,0 +1,38 @@
+---
+/**
+ * Browser port of DinoGame.kt from MorpheApp/morphe-manager.
+ * Original game and Kotlin source © 2026 Morphe, licensed GPL-3.0.
+ *
+ * The game logic lives in ./dino.ts; this file only declares the board.
+ */
+import GameShell from '../shared/GameShell.astro'
+---
+
+<GameShell
+	slug="dino"
+	accent="#c8b060"
+	aspectRatio={1}
+	boardLabel="Dino game. Tap or press Space to jump over the cacti."
+	hint="Tap / Space / ↑ to jump · P pauses · R restarts"
+	startText="Tap to run"
+	startTextColor="rgba(245, 240, 232, 0.9)"
+	startBackground="rgba(66, 66, 66, 0.22)"
+	showPause
+	background="#f5f0e8"
+>
+	<canvas
+		slot="board"
+		class="block h-full w-full"
+		data-game-canvas
+		data-dino-canvas></canvas>
+</GameShell>
+
+<script>
+	import { mountDino } from './dino'
+
+	for (const element of document.querySelectorAll<HTMLElement>(
+		'[data-game-slug="dino"]',
+	)) {
+		mountDino(element)
+	}
+</script>

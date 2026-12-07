@@ -1,0 +1,38 @@
+---
+/**
+ * Browser port of BricksGame.kt from MorpheApp/morphe-manager.
+ * Original game and Kotlin source © 2026 Morphe, licensed GPL-3.0.
+ *
+ * The game logic lives in ./bricks.ts; this file only declares the board.
+ */
+import GameShell from '../shared/GameShell.astro'
+---
+
+<GameShell
+	slug="bricks"
+	accent="#ef5350"
+	aspectRatio={1}
+	boardLabel="Bricks game. Drag or use the arrow keys to aim, then tap to launch."
+	hint="Drag / ← → to aim · Space launches · P pauses"
+	startText="Drag to aim, tap to launch"
+	startBackground="rgba(0, 0, 0, 0.45)"
+	showPause
+	stats={[{ label: 'Lives', of: 3 }]}
+	background="#101828"
+>
+	<canvas
+		slot="board"
+		class="block h-full w-full"
+		data-game-canvas
+		data-bricks-canvas></canvas>
+</GameShell>
+
+<script>
+	import { mountBricks } from './bricks'
+
+	for (const element of document.querySelectorAll<HTMLElement>(
+		'[data-game-slug="bricks"]',
+	)) {
+		mountBricks(element)
+	}
+</script>

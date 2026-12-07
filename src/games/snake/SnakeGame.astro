@@ -1,0 +1,70 @@
+---
+/**
+ * Browser port of SnakeGame.kt from MorpheApp/morphe-manager.
+ * Original game and Kotlin source © 2026 Morphe, licensed GPL-3.0.
+ *
+ * The game logic lives in ./snake.ts; this file only declares the board and
+ * the controls that the shared game shell does not provide.
+ */
+import GameShell from '../shared/GameShell.astro'
+---
+
+<GameShell
+	slug="snake"
+	accent="#00afae"
+	boardLabel="Snake game board. Use the arrow keys or WASD to steer."
+	hint="Arrows / WASD · swipe · Space pauses · R restarts"
+	startText="Swipe to start"
+	showPause
+	background="#0b1a2e"
+>
+	<canvas slot="board" class="block h-full w-full" data-snake-canvas></canvas>
+
+	<div slot="controls" class="grid grid-cols-3 grid-rows-3 gap-1" aria-label="Direction controls">
+		<button
+			type="button"
+			class="col-start-2 row-start-1 flex h-9 w-9 items-center justify-center rounded-md border border-steel bg-panel text-bone transition-colors hover:border-bone/40 hover:bg-white/5 active:bg-blood/40"
+			data-snake-dir="up"
+			aria-label="Steer up"
+		>
+			↑
+		</button>
+		<button
+			type="button"
+			class="col-start-1 row-start-2 flex h-9 w-9 items-center justify-center rounded-md border border-steel bg-panel text-bone transition-colors hover:border-bone/40 hover:bg-white/5 active:bg-blood/40"
+			data-snake-dir="left"
+			aria-label="Steer left"
+		>
+			←
+		</button>
+		<span class="col-start-2 row-start-2 flex h-9 w-9 items-center justify-center" aria-hidden="true">
+			<span class="h-1 w-1 bg-steel"></span>
+		</span>
+		<button
+			type="button"
+			class="col-start-3 row-start-2 flex h-9 w-9 items-center justify-center rounded-md border border-steel bg-panel text-bone transition-colors hover:border-bone/40 hover:bg-white/5 active:bg-blood/40"
+			data-snake-dir="right"
+			aria-label="Steer right"
+		>
+			→
+		</button>
+		<button
+			type="button"
+			class="col-start-2 row-start-3 flex h-9 w-9 items-center justify-center rounded-md border border-steel bg-panel text-bone transition-colors hover:border-bone/40 hover:bg-white/5 active:bg-blood/40"
+			data-snake-dir="down"
+			aria-label="Steer down"
+		>
+			↓
+		</button>
+	</div>
+</GameShell>
+
+<script>
+	import { mountSnake } from './snake'
+
+	for (const element of document.querySelectorAll<HTMLElement>(
+		'[data-game-slug="snake"]',
+	)) {
+		mountSnake(element)
+	}
+</script>

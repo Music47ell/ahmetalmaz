@@ -1,0 +1,81 @@
+---
+/**
+ * Browser port of MinerGame.kt from MorpheApp/morphe-manager.
+ * Original game and Kotlin source © 2026 Morphe, licensed GPL-3.0.
+ *
+ * The game logic lives in ./miner.ts; this file only declares the DOM grid
+ * that the shared game shell does not provide.
+ */
+import GameShell from '../shared/GameShell.astro'
+
+const cells = Array.from({ length: 81 }, (_, index) => index)
+---
+
+<GameShell
+	slug="miner"
+	accent="#64b5f6"
+	aspectRatio={1}
+	boardLabel="Miner game. Click a cell to open it, or right-click / hold to place a flag."
+	hint="Click to open · right-click or hold to flag · R restarts"
+	startText={null}
+	showPause={false}
+	stats={[{ label: 'Flags', of: 10 }]}
+	background="#1a1d29"
+>
+	<div slot="board" class="flex h-full w-full items-center justify-center p-[4px]">
+		<div
+			class="grid grid-cols-9 grid-rows-9 gap-px p-px"
+			data-mine-grid
+			style="width:0;height:0"
+		>
+			{
+				cells.map((index) => (
+					<button
+						type="button"
+						class="relative flex appearance-none items-center justify-center rounded-[14%] border-0 bg-[#39415C] p-0 leading-none"
+						data-mine-cell={index}
+						aria-label={`Cell ${index + 1}: hidden`}
+					>
+						<span
+							class="font-bold leading-none select-none"
+							style="display:none"
+							data-mine-number
+							aria-hidden="true"
+						/>
+						<span
+							class="h-[56%] w-[56%] text-[#FFB74D]"
+							style="display:none"
+							data-mine-flag
+							aria-hidden="true"
+						>
+							<svg
+								viewBox="0 -960 960 960"
+								class="h-full w-full"
+								fill="currentColor"
+								focusable="false"
+							>
+								<path d="M320-80h-80v-800h360l20 80h220v440H520l-20-80H320v360Z" />
+							</svg>
+						</span>
+						<span
+							class="h-[42%] w-[42%] rounded-full bg-black"
+							style="display:none"
+							data-mine-dot
+							aria-hidden="true"
+						/>
+					</button>
+				))
+			}
+		</div>
+	</div>
+</GameShell>
+
+<script>
+	import { mountMiner } from './miner'
+
+	for (const element of document.querySelectorAll<HTMLElement>(
+		'[data-game-slug="miner"]',
+	)) {
+		mountMiner(element)
+	}
+</script>
