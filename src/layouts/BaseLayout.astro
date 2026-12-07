@@ -39,12 +39,36 @@ const {
 			type={type}
 			noindex={noindex}
 		/>
+		<!-- Hide `[data-reveal]` before the first paint so there is no flash,
+		     but never hide it when JS is off or motion is reduced. The timeout
+		     is a failsafe for a script that fails to load. -->
+		<script is:inline>
+			;(() => {
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+					return
+				document.documentElement.classList.add('reveal-ready')
+				setTimeout(() => {
+					if (!window.__revealReady)
+						document.documentElement.classList.remove('reveal-ready')
+				}, 3500)
+			})()
+		</script>
 	</head>
 	<body class="relative isolate flex min-h-screen flex-col antialiased">
+		<div
+			class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 print:hidden"
+			aria-hidden="true"
+		>
+			<div
+				class="h-full origin-left bg-blood"
+				style="transform: scaleX(0)"
+				data-reading-progress></div>
+		</div>
 		<!-- Shared top glow: the red haze behind the header on every page.
 		     Clipped by a wrapper so the halo's scale animation cannot widen the page. -->
 		<div
 			class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] overflow-hidden"
+			data-halo
 			aria-hidden="true"
 		>
 			<div
@@ -59,9 +83,18 @@ const {
 			Skip to content
 		</a>
 		<Header />
-		<main id="content" class="flex-1 pt-24 md:pt-28">
+		<main
+		id="content"
+		class={slug === '/' ? 'flex-1' : 'flex-1 pt-24 md:pt-28'}
+	>
 			<slot />
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<script>
+	import '../scripts/smooth-scroll.ts'
+	import '../scripts/fluid.ts'
+	import '../scripts/reading-progress.ts'
+</script>

@@ -105,7 +105,10 @@ const AnalyticsStats = ({
 						Cities · all time
 					</h2>
 				</div>
-				<div className="flex h-[458px] justify-center overflow-hidden">
+				<div
+					className="flex h-[458px] justify-center overflow-hidden"
+					data-globe
+				>
 					<CitiesGlobe width={458} height={458} />
 				</div>
 			</div>

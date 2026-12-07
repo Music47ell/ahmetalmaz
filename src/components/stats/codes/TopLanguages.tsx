@@ -42,12 +42,13 @@ const TopLanguages: React.FC<TopLanguagesProps> = ({ topLanguages }) => {
 					<div className="relative flex gap-3 mt-2">
 						<div className="h-3 flex-1 bg-steel">
 							<span
-								className="absolute left-0 top-0 h-3"
+								className="absolute left-0 top-0 h-3 origin-left"
 								style={{
 									width: `${language.percent}%`,
 									backgroundColor: language.color,
 									transition: 'width 0.8s',
 								}}
+								data-bar
 							>
 								&ensp;
 							</span>

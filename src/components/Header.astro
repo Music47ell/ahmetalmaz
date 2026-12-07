@@ -25,7 +25,7 @@ const tagline = shortQuotes[Math.floor(Math.random() * shortQuotes.length)] ??
 ---
 
 <header
-	class="fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[padding] duration-500 ease-[var(--ease-out-expo)] data-[scrolled=true]:pt-2 sm:px-5 sm:pt-4 print:hidden"
+	class="fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-[padding] duration-500 ease-[var(--ease-out-expo)] will-change-transform data-[scrolled=true]:pt-2 sm:px-5 sm:pt-4 print:hidden"
 	data-site-header
 	data-scrolled="false"
 >
@@ -88,7 +88,7 @@ const tagline = shortQuotes[Math.floor(Math.random() * shortQuotes.length)] ??
 		<nav aria-label="Main" class="ml-auto hidden md:block">
 			<ul class="relative flex items-center gap-1" data-nav-list>
 				<li
-					class="pointer-events-none absolute top-1/2 left-0 h-9 rounded-none bg-blood shadow-[0_0_24px_-6px_rgb(226_27_45/0.8)] opacity-0 transition-[transform,width,opacity] duration-500 ease-[var(--ease-out-expo)] data-[visible=true]:opacity-100"
+					class="pointer-events-none absolute top-[calc(50%_-_1.125rem)] left-0 h-9 rounded-none bg-blood shadow-[0_0_24px_-6px_rgb(226_27_45/0.8)] opacity-0 transition-opacity duration-300 data-[visible=true]:opacity-100"
 					data-nav-pill
 					data-visible="false"
 					aria-hidden="true"

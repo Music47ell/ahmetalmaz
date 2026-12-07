@@ -1,0 +1,30 @@
+---
+/**
+ * Curved boundary between two sections.
+ *
+ * The SVG is 160px tall and centred on the boundary. It holds a single path
+ * that closes back on its own baseline, so the filled lens sits on whichever
+ * side the curve bends. `fluid.ts` moves the quadratic control point and swaps
+ * the fill: scrolling down fills the lens with the previous section's colour
+ * (the edge sags into the next section), scrolling up fills it with the next
+ * section's colour (the edge rises into the previous one). At rest the path is
+ * zero-area, so the sections simply meet at the boundary.
+ */
+interface Props {
+	from: string
+	to: string
+}
+
+const { from, to } = Astro.props
+---
+
+<div class="section-curve" aria-hidden="true">
+	<svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+		<path
+			d="M0 80 Q720 80 1440 80 Z"
+			fill={to}
+			data-curve-fill
+			data-curve-from={from}
+			data-curve-to={to}></path>
+	</svg>
+</div>

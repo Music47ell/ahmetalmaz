@@ -17,7 +17,9 @@ const volunteer = sections.volunteer.items
 const references = sections.references.items
 
 const contact = [
-	{ label: 'Email', text: basics.email, href: `mailto:${basics.email}` },
+	...(basics.email
+		? [{ label: 'Email', text: basics.email, href: `mailto:${basics.email}` }]
+		: []),
 	...basics.customFields.map((field) => {
 		const label = field.link.includes('linkedin') ? 'LinkedIn' : 'GitHub'
 		return { label, text: label, href: field.link }
@@ -33,7 +35,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 	type="website"
 	slug="/resume"
 >
-	<section class="shell pt-16 pb-10 md:pt-24">
+	<section class="shell pt-16 pb-10 md:pt-24" data-reveal>
 		<p class="eyebrow">Resume</p>
 
 		<div class="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">

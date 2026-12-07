@@ -21,6 +21,7 @@ const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 		<p class="eyebrow">404</p>
 		<h1
 			class="mt-4 max-w-3xl font-display text-6xl leading-[1.0] tracking-[-0.02em] text-bone md:text-8xl"
+			data-scramble
 		>
 			{title}
 		</h1>
@@ -38,7 +39,7 @@ const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 
 		<div class="mt-16 max-w-3xl">
 			<h2 class="eyebrow">Try one of these</h2>
-			<ul class="mt-4 divide-y divide-steel border-y border-steel">
+			<ul class="mt-4 divide-y divide-steel border-y border-steel" data-fluid="soft">
 				{
 					picks.map((post) => (
 						<li>
@@ -68,3 +69,24 @@ const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 		</div>
 	</section>
 </BaseLayout>
+
+<script>
+	import { onReady, reducedMotion } from '../scripts/ready'
+	import { scrambleText } from '../scripts/scramble'
+
+	onReady(() => {
+		const heading = document.querySelector<HTMLElement>('[data-scramble]')
+		if (!heading || heading.dataset.motionBound || reducedMotion()) return
+		heading.dataset.motionBound = 'true'
+
+		const start = () => scrambleText(heading, 900)
+
+		// Measure the final height only after webfonts settle, otherwise the
+		// layout lock used by the decode can be a line off.
+		if (document.fonts?.ready) {
+			document.fonts.ready.then(start)
+		} else {
+			start()
+		}
+	})
+</script>

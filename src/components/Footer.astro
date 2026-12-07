@@ -1,7 +1,14 @@
 ---
+import resume from '../data/resume/index.json'
 import siteMetadata from '../data/siteMetadata'
+import type { ResumeData } from '../lib/content'
 
 const year = new Date().getFullYear()
+const data = resume as unknown as ResumeData
+const headline = data.basics.headline
+const email = data.basics.email
+
+const pages = siteMetadata.NavLinks.map(({ title, href }) => ({ title, href }))
 
 /**
  * 88x31 button badges from public/images/badges/. They mix tools (Astro, Caddy,
@@ -48,66 +55,174 @@ const badges = [
 ]
 ---
 
-<footer class="relative mt-16 border-t border-steel print:hidden">
+<footer
+	class="relative flex min-h-[100svh] flex-col border-t border-steel/60 print:hidden"
+>
 	<!-- Red hairline that reads as the seam of the footer. -->
 	<div
 		class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-blood/60 to-transparent"
 	>
 	</div>
 
-	<!-- Badge row: the retro 88x31 buttons, right-aligned opposite the copyright. -->
-	<div>
+	<div class="shell flex flex-1 flex-col">
+		<!-- Masthead line -->
 		<div
-			class="shell flex flex-col gap-5 py-8 lg:flex-row lg:items-center lg:justify-between"
+			class="flex flex-wrap items-center justify-between gap-3 border-b border-steel/60 py-5"
 		>
-			<div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-				<p>© {year} {siteMetadata.name}</p>
-				<p class="flex items-center gap-2">
-					<span class="h-1 w-6 bg-blood" aria-hidden="true"></span>
-					Made in {siteMetadata.hero.location}
+			<p
+				class="flex items-center gap-3 font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
+			>
+				<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
+				{siteMetadata.name} — {headline}
+			</p>
+			<p
+				class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
+			>
+				{siteMetadata.hero.location} · UTC+3
+			</p>
+		</div>
+
+		<!-- Contact and index -->
+		<div class="flex flex-1 items-center">
+			<div
+				class="grid w-full gap-14 py-14 md:py-16 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20"
+			>
+			<div>
+				<p class="eyebrow">Contact</p>
+				<h2
+					class="mt-5 max-w-xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-[-0.02em] text-balance text-bone"
+				>
+					Have something{' '}
+					<span class="text-blood italic">worth building?</span>
+				</h2>
+				<p class="mt-5 max-w-md text-sm leading-relaxed text-ash md:text-base">
+					Back ends, infrastructure, or the whole thing. Tell me what you’re
+					trying to put in production.
+				</p>
+				{email && (
+					<div class="mt-8">
+						<a
+							href={`mailto:${email}`}
+							class="group inline-flex items-center gap-2 bg-blood px-6 py-3 text-sm font-medium text-bone no-underline shadow-[0_0_32px_-10px_rgb(226_27_45/0.85)] transition-[scale] duration-300 hover:scale-[1.02]"
+						>
+							Contact me
+							<span
+								class="transition-transform duration-300 group-hover:translate-x-1"
+								aria-hidden="true">→</span
+							>
+						</a>
+					</div>
+				)}
+			</div>
+
+			<nav aria-label="Navigate">
+				<p class="eyebrow">Navigate</p>
+				<ul class="mt-4">
+					{
+						pages.map((page, index) => (
+							<li class="border-t border-steel/60 last:border-b">
+								<a
+									href={page.href}
+									class="group flex items-center justify-between gap-4 py-3 no-underline"
+								>
+									<span class="flex items-baseline gap-3">
+										<span class="font-mono text-[0.5625rem] tracking-[0.12em] text-ash/70">
+											{String(index + 1).padStart(2, '0')}
+										</span>
+										<span class="font-display text-xl text-bone transition-colors duration-200 group-hover:text-blood">
+											{page.title}
+										</span>
+									</span>
+									<span
+										class="text-ash transition-all duration-200 group-hover:translate-x-1 group-hover:text-blood"
+										aria-hidden="true"
+									>
+										→
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+			</div>
+		</div>
+
+		<!-- Colophon -->
+		<div
+			class="grid gap-8 border-t border-steel/60 py-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
+		>
+			<div>
+				<p class="eyebrow">Colophon</p>
+				<p class="mt-4 max-w-sm text-sm leading-relaxed text-ash">
+					Set in Instrument Serif, Inter and JetBrains Mono. Built with Astro,
+					running on Debian behind Caddy, deployed from GitHub Actions.
 				</p>
 			</div>
 
-			<ul
-				class="flex flex-wrap items-center gap-2"
-				aria-label="Button badges"
+			<div class="lg:justify-self-end">
+				<div class="flex items-center justify-between gap-4 lg:justify-end">
+					<p class="eyebrow">Runs on</p>
+					<p
+						class="font-mono text-[0.5625rem] tracking-[0.12em] text-ash/60 uppercase"
+					>
+						88×31
+					</p>
+				</div>
+				<ul
+					class="mt-4 flex flex-wrap items-center gap-2 lg:justify-end"
+					aria-label="Button badges"
+				>
+					{
+						badges.map((badge) => (
+							<li>
+								<a
+									href={badge.url}
+									target={badge.url.startsWith('/') ? undefined : '_blank'}
+									rel={
+										badge.url.startsWith('/')
+											? undefined
+											: 'noopener noreferrer'
+									}
+									class="block transition-opacity duration-200 hover:opacity-70"
+									aria-label={badge.label}
+								>
+									<img
+										src={badge.img}
+										alt={badge.label}
+										width="88"
+										height="31"
+										class="h-[31px] w-[88px] object-contain"
+										loading="lazy"
+									/>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+
+		<!-- Bottom line -->
+		<div
+			class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-steel/60 py-5"
+		>
+			<p
+				class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
 			>
-				{
-					badges.map((badge) => (
-						<li>
-							<a
-								href={badge.url}
-								target={badge.url.startsWith('/') ? undefined : '_blank'}
-								rel={
-									badge.url.startsWith('/') ? undefined : 'noopener noreferrer'
-								}
-								class="block transition-opacity duration-200 hover:opacity-70"
-								aria-label={badge.label}
-							>
-								<img
-									src={badge.img}
-									alt={badge.label}
-									width="88"
-									height="31"
-									class="h-[31px] w-[88px] object-contain"
-									loading="lazy"
-								/>
-							</a>
-						</li>
-					))
-				}
-			</ul>
+				© {year} {siteMetadata.name}
+			</p>
+			<p
+				class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
+			>
+				Made in {siteMetadata.hero.location}
+			</p>
+			<a
+				href="#content"
+				class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase no-underline transition-colors duration-200 hover:text-bone"
+			>
+				Back to top ↑
+			</a>
 		</div>
 	</div>
 </footer>
-
-<style>
-	/* Keep the copyright line in the same small mono style as the rest. */
-	footer .shell > div > div > p {
-		font-family: var(--font-mono);
-		font-size: 0.625rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--color-ash);
-	}
-</style>

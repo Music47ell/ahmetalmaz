@@ -18,6 +18,8 @@ const path = slug.startsWith('/') ? slug : `/blog/${slug}`
 >—</span>
 
 <script>
+	import { animate } from 'motion'
+
 	const spans = document.querySelectorAll<HTMLSpanElement>('span[data-views-path]')
 
 	for (const span of spans) {
@@ -45,8 +47,28 @@ const path = slug.startsWith('/') ? slug : `/blog/${slug}`
 		}
 
 		const render = (views: number) => {
-			span.textContent = String(views)
+			const current = Number(span.getAttribute('data-views'))
 			span.setAttribute('data-views', String(views))
+
+			if (
+				!Number.isFinite(current) ||
+				current === views ||
+				window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			) {
+				span.textContent = String(views)
+				return
+			}
+
+			animate(current, views, {
+				duration: 0.7,
+				ease: 'easeOut',
+				onUpdate: (latest) => {
+					span.textContent = String(Math.round(latest))
+				},
+				onComplete: () => {
+					span.textContent = String(views)
+				},
+			})
 		}
 
 		const loadViews = async () => {

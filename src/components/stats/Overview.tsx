@@ -1,15 +1,9 @@
 import type React from 'react'
+import { CountUp } from './CountUp'
 
 interface OverviewItemProps {
 	label: string
 	value?: number | undefined
-}
-
-const formatNumberWithCommas = (num?: number | null): string => {
-	if (num === undefined || num === null || Number.isNaN(num)) {
-		return '—'
-	}
-	return num.toLocaleString('en')
 }
 
 const OverviewItem: React.FC<OverviewItemProps> = ({ label, value }) => {
@@ -19,7 +13,7 @@ const OverviewItem: React.FC<OverviewItemProps> = ({ label, value }) => {
 				{label}
 			</span>
 			<span className="font-display text-4xl leading-none text-bone">
-				{value === undefined ? '—' : formatNumberWithCommas(value)}
+				<CountUp value={value} />
 			</span>
 		</div>
 	)

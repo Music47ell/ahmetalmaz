@@ -20,6 +20,7 @@ const posts = content.sort(
 	<section class="shell pt-16 pb-10 md:pt-24">
 		<h1
 			class="text-balance font-display text-5xl leading-[1.02] tracking-[-0.02em] text-bone md:text-7xl"
+			data-scramble
 		>
 			Blog
 		</h1>
@@ -28,19 +29,26 @@ const posts = content.sort(
 	<div class="shell pb-24 md:pb-32">
 		<ul class="divide-y divide-steel border-t border-steel">
 			{
-				posts.map((post) => (
-					<li>
+				posts.map((post, index) => (
+					<li
+						data-reveal
+						data-reveal-delay={String((index % 8) * 35)}
+					>
 						<a
 							href={`/blog/${post.data.slug}`}
-							class="group block py-6 no-underline"
+							class="group relative block py-6 no-underline"
+							data-fluid="soft"
 						>
+							<span
+								class="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-blood transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+								aria-hidden="true"></span>
 							<time
 								datetime={post.data.published.toISOString()}
-								class="font-mono text-[0.6875rem] tracking-[0.08em] text-ash uppercase"
+								class="font-mono text-[0.6875rem] tracking-[0.08em] text-ash uppercase transition-colors duration-300 group-hover:text-blood"
 							>
 								{displayDate(post.data.published.toISOString())}
 							</time>
-							<h2 class="mt-2 text-lg leading-snug text-bone transition-colors group-hover:text-blood md:text-xl">
+							<h2 class="mt-2 text-lg leading-snug text-bone transition-[translate,color] duration-300 group-hover:translate-x-2 group-hover:text-blood md:text-xl">
 								{post.data.title}
 							</h2>
 							{post.data.excerpt && (
@@ -48,7 +56,7 @@ const posts = content.sort(
 									{post.data.excerpt}
 								</p>
 							)}
-							<span class="mt-3 block font-mono text-[0.625rem] text-ash">
+							<span class="mt-3 block font-mono text-[0.625rem] text-ash transition-colors duration-300 group-hover:text-blood">
 								<Views slug={post.data.slug} /> views
 							</span>
 						</a>
@@ -58,3 +66,20 @@ const posts = content.sort(
 		</ul>
 	</div>
 </BaseLayout>
+
+<script>
+	import { onReady, reducedMotion } from '../../scripts/ready'
+	import { scrambleText } from '../../scripts/scramble'
+
+	onReady(() => {
+		const heading = document.querySelector<HTMLElement>('[data-scramble]')
+		if (!heading || heading.dataset.motionBound || reducedMotion()) return
+		heading.dataset.motionBound = 'true'
+
+		if (document.fonts?.ready) {
+			document.fonts.ready.then(() => scrambleText(heading, 900))
+		} else {
+			scrambleText(heading, 900)
+		}
+	})
+</script>

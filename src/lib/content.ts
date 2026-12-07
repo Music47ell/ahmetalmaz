@@ -53,7 +53,7 @@ export interface ResumeData {
 	basics: {
 		name: string
 		headline: string
-		email: string
+		email?: string
 		location: string
 		customFields: { text: string; link: string }[]
 	}

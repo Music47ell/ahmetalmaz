@@ -135,7 +135,7 @@ export const Section = ({
 	errorHint?: string | undefined
 	children: React.ReactNode
 }) => (
-	<section className="flex flex-col gap-3">
+	<section className="flex flex-col gap-3" data-reveal>
 		<div className="flex flex-wrap items-center justify-between gap-2">
 			<span className="eyebrow">{title}</span>
 			{action}

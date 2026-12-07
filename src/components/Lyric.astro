@@ -1,0 +1,214 @@
+---
+import lyrics from '../data/lyrics/index.json'
+import { fitLyric, lyricInitials, type LyricItem } from '../lib/lyric'
+import SectionCurve from './SectionCurve.astro'
+
+const items = lyrics as LyricItem[]
+const start = items.length ? Math.floor(Math.random() * items.length) : 0
+const lyric = items[start] ?? {
+	song: '',
+	band: '',
+	lyric: '',
+}
+
+const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`
+---
+
+<section
+	class="home-panel relative overflow-x-clip scroll-mt-24 bg-panel"
+	data-lyric-scene
+	data-lyric-index={start}
+>
+	<SectionCurve from="var(--color-void)" to="var(--color-panel)" />
+
+	<div
+		class="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_78%_52%,rgb(226_27_45/0.18),transparent_70%)]"
+		aria-hidden="true"
+	>
+	</div>
+
+	<div class="shell relative">
+		<div
+			class="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20"
+		>
+			<div class="relative flex flex-col lg:h-[32rem]">
+				<span
+					class="pointer-events-none absolute -top-16 -left-3 select-none font-display text-[9rem] leading-none text-blood/10 md:-top-24 md:text-[13rem]"
+					aria-hidden="true"
+				>
+					“
+				</span>
+
+				<div class="relative flex items-center gap-3">
+					<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
+					<p class="eyebrow">
+						Lyric <span class="text-steel">/</span>
+						<span data-lyric-index>{counter}</span>
+					</p>
+				</div>
+
+				<blockquote class="relative mt-7 max-w-[36rem]">
+					<p
+						class="lyric-text whitespace-pre-line text-bone"
+						data-lyric
+						style={`--lyric-size:${fitLyric(lyric.lyric)}px`}
+					>
+						{lyric.lyric}
+					</p>
+				</blockquote>
+
+				<div class="relative mt-auto pt-10">
+					<p
+						class="flex flex-wrap items-center gap-3 font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
+					>
+						<span data-lyric-band>{lyric.band}</span>
+						<span class="text-steel" aria-hidden="true">·</span>
+						<span class="text-bone" data-lyric-song>{lyric.song}</span>
+					</p>
+					<div class="mt-6 flex flex-wrap items-center gap-3">
+						<button
+							type="button"
+							data-lyric-shuffle
+							class="group inline-flex items-center gap-2 border border-steel px-5 py-3 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase transition-colors duration-200 hover:border-blood/60 hover:text-bone"
+						>
+							<span
+								class="inline-block transition-transform duration-500 group-hover:rotate-180"
+								aria-hidden="true">↻</span
+							>
+							Shuffle
+						</button>
+						<span data-lyric-link-wrap hidden={!lyric.link}>
+							<a
+								data-lyric-link
+								href={lyric.link ?? '#'}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group inline-flex items-center gap-2 border border-steel px-5 py-3 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase no-underline transition-colors duration-200 hover:border-blood/60 hover:text-bone"
+								aria-label={lyric.link ? `Listen to ${lyric.song} by ${lyric.band}` : undefined}
+							>
+								Listen
+								<span
+									class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+									aria-hidden="true">↗</span
+								>
+							</a>
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="flex items-center justify-center lg:justify-end">
+				<div class="lyric-vinyl" data-vinyl aria-hidden="true">
+					<div class="lyric-vinyl-label">
+						<span class="lyric-vinyl-initials" data-vinyl-initials>
+							{lyricInitials(lyric.band)}
+						</span>
+						<span class="lyric-vinyl-band" data-vinyl-band>
+							{lyric.band}
+						</span>
+					</div>
+					<span class="lyric-vinyl-hole"></span>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script
+		is:inline
+		type="application/json"
+		data-lyrics-data
+		set:html={JSON.stringify(items)}
+	></script>
+</section>
+
+<script>
+	import '../scripts/lyric.ts'
+</script>
+
+<style>
+	.lyric-text {
+		font-family: var(--font-display);
+		font-size: min(var(--lyric-size, 2.4rem), calc(1.4rem + 3.6vw));
+		line-height: 1.08;
+		letter-spacing: -0.01em;
+	}
+
+	.lyric-vinyl {
+		position: relative;
+		width: min(76vw, 26rem);
+		aspect-ratio: 1;
+		border-radius: 999px;
+		background:
+			repeating-radial-gradient(
+				circle at 50% 50%,
+				#0a0a0c 0 1px,
+				#191920 1px 3px
+			),
+			radial-gradient(
+				circle at 35% 28%,
+				rgb(255 255 255 / 0.09),
+				transparent 45%
+			),
+			#08080a;
+		box-shadow:
+			0 0 0 1px rgb(255 255 255 / 0.06),
+			0 50px 100px -45px rgb(0 0 0 / 0.95),
+			inset 0 0 90px rgb(0 0 0 / 0.7);
+		animation: lyric-spin 36s linear infinite;
+	}
+
+	.lyric-vinyl:hover {
+		animation-play-state: paused;
+	}
+
+	.lyric-vinyl-label {
+		position: absolute;
+		inset: 33%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.2rem;
+		padding: 12%;
+		border-radius: 999px;
+		background: var(--color-blood);
+		text-align: center;
+		box-shadow: inset 0 0 0 2px rgb(7 7 8 / 0.18);
+	}
+
+	.lyric-vinyl-initials {
+		font-family: var(--font-display);
+		font-size: clamp(2.2rem, 4.4vw, 3.25rem);
+		line-height: 0.85;
+		color: var(--color-void);
+	}
+
+	.lyric-vinyl-band {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.2;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: rgb(7 7 8 / 0.68);
+	}
+
+	.lyric-vinyl-hole {
+		position: absolute;
+		inset: 49%;
+		border-radius: 999px;
+		background: var(--color-void);
+		box-shadow: 0 0 0 2px rgb(0 0 0 / 0.3);
+	}
+
+	@keyframes lyric-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.lyric-vinyl {
+			animation: none;
+		}
+	}
+</style>
