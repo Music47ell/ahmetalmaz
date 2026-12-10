@@ -82,6 +82,10 @@ const initHeaderState = () => {
 		} else if (menu && !menu.classList.contains('hidden')) {
 			// Never hide the bar while the mobile menu is open.
 			setHidden(false)
+		} else if (document.documentElement.dataset.themePickerOpen === 'true') {
+			// The picker is only closed from its icon, so keep that icon reachable
+			// while the page scrolls under the open sheet.
+			setHidden(false)
 		} else if (y > lastY + 4) {
 			setHidden(true)
 		} else if (y < lastY - 4) {
@@ -122,14 +126,22 @@ const initNavIndicator = () => {
 				? { duration: 0 }
 				: { type: 'spring', stiffness: 520, damping: 40, mass: 0.6 },
 		)
+		if (currentLink && currentLink !== link)
+			delete currentLink.dataset.navPillUnder
+		link.dataset.navPillUnder = 'true'
+		currentLink = link
 		pill.dataset.visible = 'true'
 	}
+
+	let currentLink: HTMLElement | null = null
 
 	const active = list.querySelector<HTMLElement>('[aria-current="page"]')
 
 	const place = (instant = false) => {
 		if (!active) {
 			pill.dataset.visible = 'false'
+			if (currentLink) delete currentLink.dataset.navPillUnder
+			currentLink = null
 			return
 		}
 		moveTo(active, instant)

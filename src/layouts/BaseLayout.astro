@@ -3,6 +3,14 @@ import '../assets/css/tailwind.css'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import Meta from '../components/Meta.astro'
+import ThemePanel from '../components/ThemePanel.astro'
+import ThemeStyles from '../components/ThemeStyles.astro'
+import {
+	defaultTheme,
+	themeHeroEffects,
+	themeIds,
+	themeSchemes,
+} from '../data/themes'
 
 export interface Props {
 	title: string
@@ -39,6 +47,29 @@ const {
 			type={type}
 			noindex={noindex}
 		/>
+		<ThemeStyles />
+		<!-- Apply the saved theme before the first paint. The :root fallback in
+		     the generated CSS already paints the default theme, so this only
+		     needs to swap to a different choice. -->
+		<script is:inline define:vars={{ defaultTheme: defaultTheme.id, themeIds, themeSchemes, themeHeroEffects }}>
+			;(() => {
+				const setTheme = (theme) => {
+					document.documentElement.dataset.theme = theme
+					document.documentElement.dataset.scheme =
+						themeSchemes[theme] ?? 'dark'
+					document.documentElement.dataset.heroEffect =
+						themeHeroEffects[theme] ? 'on' : 'off'
+				}
+				try {
+					const stored = localStorage.getItem('theme')
+					if (stored && themeIds.includes(stored)) {
+						setTheme(stored)
+						return
+					}
+				} catch {}
+				setTheme(defaultTheme)
+			})()
+		</script>
 		<!-- Hide `[data-reveal]` before the first paint so there is no flash,
 		     but never hide it when JS is off or motion is reduced. The timeout
 		     is a failsafe for a script that fails to load. -->
@@ -60,11 +91,11 @@ const {
 			aria-hidden="true"
 		>
 			<div
-				class="h-full origin-left bg-blood"
+				class="gradient-primary h-full origin-left"
 				style="transform: scaleX(0)"
 				data-reading-progress></div>
 		</div>
-		<!-- Shared top glow: the red haze behind the header on every page.
+		<!-- Shared top glow: the green haze behind the header on every page.
 		     Clipped by a wrapper so the halo's scale animation cannot widen the page. -->
 		<div
 			class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] overflow-hidden"
@@ -72,24 +103,27 @@ const {
 			aria-hidden="true"
 		>
 			<div
-				class="absolute inset-0 animate-halo bg-[radial-gradient(60%_60%_at_70%_8%,rgb(226_27_45/0.28),transparent_70%)] motion-reduce:animate-none"
+				class="halo-primary absolute inset-0 animate-halo motion-reduce:animate-none"
 			>
 			</div>
 		</div>
 		<a
 			href="#content"
-			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-none focus:bg-blood focus:px-4 focus:py-2 focus:text-sm focus:text-bone"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-none focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-on-primary"
 		>
 			Skip to content
 		</a>
 		<Header />
-		<main
-		id="content"
-		class={slug === '/' ? 'flex-1' : 'flex-1 pt-24 md:pt-28'}
-	>
-			<slot />
-		</main>
-		<Footer />
+		<ThemePanel />
+		<div class="flex flex-1 flex-col" data-page-content>
+			<main
+				id="content"
+				class={slug === '/' ? 'flex-1' : 'flex-1 pt-24 md:pt-28'}
+			>
+				<slot />
+			</main>
+			<Footer />
+		</div>
 	</body>
 </html>
 

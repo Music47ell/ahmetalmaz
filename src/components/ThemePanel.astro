@@ -1,0 +1,59 @@
+---
+import { themes } from '../data/themes'
+
+const swatch = (theme: (typeof themes)[number]) => {
+	const colors = theme.colors
+	return {
+		base: colors.background,
+		alt: colors.backgroundAlt ?? colors.surface,
+		primary: colors.primary,
+		accent: colors.accent,
+		muted: colors.muted ?? colors.text,
+		text: colors.text,
+		hover: colors.primarySoft ?? colors.primary,
+		border: `color-mix(in srgb, ${colors.text} 18%, transparent)`,
+	}
+}
+---
+
+<div
+	id="theme-menu"
+	class="theme-picker-sheet absolute inset-x-0 top-0 z-[70]"
+	data-theme-panel
+	aria-hidden="true"
+	inert
+>
+	<h2 class="sr-only">Theme</h2>
+	<div class="overflow-x-auto">
+		<ul class="mx-auto flex w-max items-start gap-6 px-4 py-4 sm:gap-8">
+			{
+				themes.map((theme) => {
+					const colors = swatch(theme)
+					return (
+						<li class="shrink-0 transition-transform duration-150 hover:rotate-2">
+							<button
+								type="button"
+								data-theme-id={theme.id}
+								data-background={colors.base}
+								data-surface={colors.alt}
+								data-primary={colors.primary}
+								data-accent={colors.accent}
+								aria-pressed="false"
+								class="flex flex-col items-center rounded border border-[color:var(--swatch-border)] bg-[var(--swatch-base)] px-5 py-3 text-sm text-[var(--swatch-text)] transition-all duration-200 hover:bg-[var(--swatch-alt)] hover:text-[var(--swatch-hover)] data-[active=true]:scale-110 data-[active=true]:shadow-[0_0_0_2px_var(--swatch-primary)]"
+								style={`--swatch-base:${colors.base};--swatch-alt:${colors.alt};--swatch-primary:${colors.primary};--swatch-accent:${colors.accent};--swatch-muted:${colors.muted};--swatch-text:${colors.text};--swatch-hover:${colors.hover};--swatch-border:${colors.border}`}
+							>
+								<span class="font-mono tracking-[0.08em]">{theme.name}</span>
+								<span class="mt-4 flex -space-x-2" aria-hidden="true">
+									<span class="h-8 w-8 rounded-full border border-[color:var(--swatch-border)] bg-[var(--swatch-primary)]" />
+									<span class="h-8 w-8 rounded-full border border-[color:var(--swatch-border)] bg-[var(--swatch-alt)]" />
+									<span class="h-8 w-8 rounded-full border border-[color:var(--swatch-border)] bg-[var(--swatch-accent)]" />
+									<span class="h-8 w-8 rounded-full border border-[color:var(--swatch-border)] bg-[var(--swatch-muted)]" />
+								</span>
+							</button>
+						</li>
+					)
+				})
+			}
+		</ul>
+	</div>
+</div>

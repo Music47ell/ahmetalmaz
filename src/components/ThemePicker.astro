@@ -1,0 +1,155 @@
+---
+import { defaultTheme } from '../data/themes'
+
+const swatch = [
+	{ key: 'background', color: defaultTheme.colors.background },
+	{ key: 'surface', color: defaultTheme.colors.surface },
+	{ key: 'primary', color: defaultTheme.colors.primary },
+	{ key: 'accent', color: defaultTheme.colors.accent },
+]
+---
+
+<div data-theme-picker>
+	<button
+		type="button"
+		class="flex h-9 w-9 items-center justify-center border border-bone/10 text-ash transition-colors duration-300 hover:border-primary-soft/60 hover:text-bone"
+		aria-label="Choose a theme"
+		title="Theme"
+		aria-expanded="false"
+		aria-controls="theme-menu"
+		data-theme-toggle
+	>
+		<span
+			class="grid h-4 w-4 grid-cols-2 overflow-hidden border border-bone/20"
+			data-theme-dots
+			aria-hidden="true"
+		>
+			{
+				swatch.map((dot) => (
+					<span
+						data-theme-dot={dot.key}
+						style={`background:${dot.color}`}
+					/>
+				))
+			}
+		</span>
+	</button>
+</div>
+
+<script>
+	import {
+		defaultTheme,
+		themeHeroEffects,
+		themeIds,
+		themeSchemes,
+	} from '../data/themes'
+
+	const STORAGE_KEY = 'theme'
+	const root = document.documentElement
+
+	const current = () => {
+		try {
+			const stored = localStorage.getItem(STORAGE_KEY)
+			return stored && themeIds.includes(stored) ? stored : defaultTheme.id
+		} catch {
+			return defaultTheme.id
+		}
+	}
+
+	const save = (id: string) => {
+		try {
+			localStorage.setItem(STORAGE_KEY, id)
+		} catch {
+			// Private mode or storage disabled: the theme still applies for the
+			// rest of this page view.
+		}
+	}
+
+	const toggle = document.querySelector<HTMLButtonElement>(
+		'[data-theme-toggle]',
+	)
+	const panel = document.getElementById('theme-menu')
+	const dots = document.querySelector<HTMLElement>('[data-theme-dots]')
+	const options = Array.from(
+		document.querySelectorAll<HTMLButtonElement>('[data-theme-id]'),
+	)
+
+	const paint = (id: string) => {
+		root.dataset.theme = id
+		root.dataset.scheme = themeSchemes[id] ?? 'dark'
+		root.dataset.heroEffect = themeHeroEffects[id] ? 'on' : 'off'
+
+		for (const option of options) {
+			const active = option.dataset.themeId === id
+			option.dataset.active = String(active)
+			option.setAttribute('aria-pressed', String(active))
+		}
+
+		const active = options.find((option) => option.dataset.themeId === id)
+		if (dots && active) {
+			for (const dot of dots.querySelectorAll<HTMLElement>(
+				'[data-theme-dot]',
+			)) {
+				const key = dot.dataset.themeDot as
+					| 'background'
+					| 'surface'
+					| 'primary'
+					| 'accent'
+				const value = active.dataset[key]
+				if (value) dot.style.backgroundColor = value
+			}
+		}
+	}
+
+	const updatePickerHeight = () => {
+		if (!panel) return
+		root.style.setProperty(
+			'--theme-picker-height',
+			`${panel.offsetHeight}px`,
+		)
+	}
+
+	const setOpen = (open: boolean) => {
+		if (!toggle) return
+		if (open && window.scrollY > 0) {
+			const lenis = (
+				window as Window & {
+					__lenis?: {
+						scrollTo: (
+							target: number,
+							options?: { immediate?: boolean },
+						) => void
+					}
+				}
+			).__lenis
+			if (lenis) lenis.scrollTo(0, { immediate: true })
+			else window.scrollTo(0, 0)
+		}
+		root.dataset.themePickerOpen = String(open)
+		toggle.setAttribute('aria-expanded', String(open))
+		if (panel) {
+			panel.toggleAttribute('inert', !open)
+			panel.setAttribute('aria-hidden', String(!open))
+		}
+		if (open) updatePickerHeight()
+	}
+
+	updatePickerHeight()
+	window.addEventListener('resize', updatePickerHeight, { passive: true })
+	document.fonts?.ready.then(updatePickerHeight)
+
+	paint(current())
+
+	toggle?.addEventListener('click', () =>
+		setOpen(root.dataset.themePickerOpen !== 'true'),
+	)
+
+	for (const option of options) {
+		option.addEventListener('click', () => {
+			const id = option.dataset.themeId
+			if (!id) return
+			paint(id)
+			save(id)
+		})
+	}
+</script>
