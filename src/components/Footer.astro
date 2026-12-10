@@ -56,11 +56,8 @@ const badges = [
 <footer
 	class="relative flex min-h-[100svh] flex-col border-t border-steel/60 print:hidden"
 >
-	<!-- Red hairline that reads as the seam of the footer. -->
-	<div
-		class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-blood/60 to-transparent"
-	>
-	</div>
+	<!-- Red-to-green hairline that reads as the seam of the footer. -->
+	<div class="footer-seam absolute inset-x-0 top-0 h-0.5"></div>
 
 	<div class="shell flex flex-1 flex-col">
 		<!-- Contact and index -->
@@ -74,7 +71,7 @@ const badges = [
 					class="mt-5 max-w-xl font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-[-0.02em] text-balance text-bone"
 				>
 					Have something{' '}
-					<span class="text-blood italic">worth building?</span>
+					<span class="text-accent italic">worth building?</span>
 				</h2>
 				<p class="mt-5 max-w-md text-sm leading-relaxed text-ash md:text-base">
 					Back ends, infrastructure, or the whole thing. Tell me what you’re
@@ -84,7 +81,7 @@ const badges = [
 					<div class="mt-8">
 						<a
 							href={`mailto:${email}`}
-							class="group inline-flex items-center gap-2 bg-blood px-6 py-3 text-sm font-medium text-bone no-underline shadow-[0_0_32px_-10px_rgb(226_27_45/0.85)] transition-[scale] duration-300 hover:scale-[1.02]"
+							class="gradient-accent glow-accent-soft group inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-on-accent no-underline transition-[scale,filter] duration-300 hover:scale-[1.02] hover:brightness-110"
 						>
 							Contact me
 							<span
@@ -107,15 +104,15 @@ const badges = [
 									class="group flex items-center justify-between gap-4 py-3 no-underline"
 								>
 									<span class="flex items-baseline gap-3">
-										<span class="font-mono text-[0.5625rem] tracking-[0.12em] text-ash/70">
+										<span class="font-mono text-[0.5625rem] tracking-[0.12em] text-ash">
 											{String(index + 1).padStart(2, '0')}
 										</span>
-										<span class="font-display text-xl text-bone transition-colors duration-200 group-hover:text-blood">
+										<span class="font-display text-xl text-bone transition-colors duration-200 group-hover:text-primary-soft">
 											{page.title}
 										</span>
 									</span>
 									<span
-										class="text-ash transition-all duration-200 group-hover:translate-x-1 group-hover:text-blood"
+										class="text-ash transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary-soft"
 										aria-hidden="true"
 									>
 										→
@@ -132,9 +129,14 @@ const badges = [
 		<!-- Button badges -->
 		<div class="border-t border-steel/60 py-8 md:py-10">
 			<div class="flex items-center justify-between gap-4">
-				<p class="eyebrow">Runs on</p>
+				<div class="flex items-center gap-3">
+					<span
+						class="dot-primary h-1.5 w-1.5 rounded-full bg-primary-soft"
+						aria-hidden="true"></span>
+					<p class="eyebrow">Runs on</p>
+				</div>
 				<p
-					class="font-mono text-[0.5625rem] tracking-[0.12em] text-ash/60 uppercase"
+					class="font-mono text-[0.5625rem] tracking-[0.12em] text-ash uppercase"
 				>
 					88×31
 				</p>

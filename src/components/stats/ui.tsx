@@ -65,7 +65,7 @@ export const PoweredBy = ({
 	children: React.ReactNode
 }) => {
 	const pill = (
-		<span className="group relative inline-flex h-7 w-7 items-center justify-center rounded-none border border-steel text-ash transition-colors duration-200 hover:border-blood/60 hover:text-bone">
+		<span className="group relative inline-flex h-7 w-7 items-center justify-center rounded-none border border-steel text-ash transition-colors duration-200 hover:border-primary-soft/60 hover:text-bone">
 			<span className="flex h-4 w-4 items-center justify-center [&_svg]:h-4 [&_svg]:w-4">
 				{children}
 			</span>

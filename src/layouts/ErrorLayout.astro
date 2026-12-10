@@ -23,7 +23,7 @@ const { title, excerpt } = Astro.props
 		<p class="mt-6 max-w-md text-base leading-relaxed text-ash">{excerpt}</p>
 		<a
 			href="/"
-			class="mt-8 inline-flex items-center gap-2 rounded-none bg-blood px-5 py-3 text-sm font-medium text-bone no-underline transition-colors hover:bg-ember"
+			class="gradient-accent glow-accent-soft mt-8 inline-flex items-center gap-2 rounded-none px-5 py-3 text-sm font-medium text-on-accent no-underline transition-[filter] hover:brightness-110"
 		>
 			Back home
 			<span aria-hidden="true">→</span>
@@ -38,7 +38,7 @@ const { title, excerpt } = Astro.props
 							<div class="flex items-baseline justify-between gap-4 py-5">
 								<Link
 									href={`/blog/${post.data.slug}`}
-									class="text-lg text-bone no-underline hover:text-blood"
+									class="text-lg text-bone no-underline hover:text-accent"
 								>
 									{post.data.title}
 								</Link>

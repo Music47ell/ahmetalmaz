@@ -1,7 +1,7 @@
 /**
  * Hero backdrop.
  *
- * A single raw WebGL shader for the molten blood surface behind the hero. It
+ * A single raw WebGL shader for the molten accent surface behind the hero. It
  * deliberately avoids three.js so the homepage does not pay for the whole
  * library. If WebGL is unavailable the canvas removes itself and the CSS halo
  * behind the hero keeps the page looking right.
@@ -87,13 +87,13 @@ void main() {
 	float ridge = pow(contour, 4.0);
 	float sheen = pow(max(sin(n * 8.0 + q.x * 3.0), 0.0), 12.0);
 
-	vec3 dark = vec3(0.045, 0.004, 0.010);
-	vec3 blood = vec3(0.886, 0.106, 0.176);
-	vec3 ember = vec3(1.000, 0.360, 0.300);
-	vec3 hot = vec3(1.000, 0.760, 0.700);
+	vec3 dark = vec3(0.098, 0.106, 0.110);
+	vec3 accent = vec3(0.780, 0.282, 0.282);
+	vec3 accentSoft = vec3(0.890, 0.427, 0.427);
+	vec3 hot = vec3(0.969, 0.965, 0.949);
 
-	vec3 color = mix(dark, blood, ridge);
-	color = mix(color, ember, pow(ridge, 2.0) * 0.45);
+	vec3 color = mix(dark, accent, ridge);
+	color = mix(color, accentSoft, pow(ridge, 2.0) * 0.45);
 	color = mix(color, hot, sheen * 0.40);
 	color *= 0.92;
 

@@ -36,7 +36,7 @@ const WatchedAnime: React.FC<WatchedAnimeProps> = ({ anime }) => {
 							{show.title}
 						</p>
 						{show.rating !== null && (
-							<p className="text-xs text-blood">Rating: {show.rating} ♥</p>
+							<p className="text-xs text-accent">Rating: {show.rating} ♥</p>
 						)}
 					</div>
 				</a>

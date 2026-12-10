@@ -22,7 +22,7 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 	<SectionCurve from="var(--color-void)" to="var(--color-panel)" />
 
 	<div
-		class="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_78%_52%,rgb(226_27_45/0.18),transparent_70%)]"
+		class="lyric-glow pointer-events-none absolute inset-0"
 		aria-hidden="true"
 	>
 	</div>
@@ -33,14 +33,17 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 		>
 			<div class="relative flex flex-col lg:h-[32rem]">
 				<span
-					class="pointer-events-none absolute -top-16 -left-3 select-none font-display text-[9rem] leading-none text-blood/10 md:-top-24 md:text-[13rem]"
+					class="pointer-events-none absolute -top-16 -left-3 select-none font-display text-[9rem] leading-none text-accent/10 md:-top-24 md:text-[13rem]"
 					aria-hidden="true"
 				>
 					“
 				</span>
 
 				<div class="relative flex items-center gap-3">
-					<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
+					<span class="flex items-center gap-1.5" aria-hidden="true">
+						<span class="h-px w-8 bg-primary-soft"></span>
+						<span class="h-1 w-1 rounded-full bg-accent"></span>
+					</span>
 					<h2 class="section-title">Lyric</h2>
 					<span
 						class="font-mono text-[0.625rem] tracking-[0.14em] text-ash uppercase"
@@ -70,7 +73,7 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 						<button
 							type="button"
 							data-lyric-shuffle
-							class="group inline-flex items-center gap-2 border border-steel px-5 py-3 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase transition-colors duration-200 hover:border-blood/60 hover:text-bone"
+							class="group inline-flex items-center gap-2 border border-steel px-5 py-3 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase transition-colors duration-200 hover:border-primary-soft/60 hover:text-bone"
 						>
 							<span
 								class="inline-block transition-transform duration-500 group-hover:rotate-180"
@@ -84,7 +87,7 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 								href={lyric.link ?? '#'}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="group inline-flex items-center gap-2 border border-steel px-5 py-3 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase no-underline transition-colors duration-200 hover:border-blood/60 hover:text-bone"
+								class="group inline-flex items-center gap-2 border border-steel px-5 py-3 font-mono text-[0.6875rem] tracking-[0.12em] text-ash uppercase no-underline transition-colors duration-200 hover:border-primary-soft/60 hover:text-bone"
 								aria-label={lyric.link ? `Listen to ${lyric.song} by ${lyric.band}` : undefined}
 							>
 								Listen
@@ -142,19 +145,19 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 		background:
 			repeating-radial-gradient(
 				circle at 50% 50%,
-				#0a0a0c 0 1px,
-				#191920 1px 3px
+				var(--color-void) 0 1px,
+				var(--color-coal) 1px 3px
 			),
 			radial-gradient(
 				circle at 35% 28%,
-				rgb(255 255 255 / 0.09),
+				color-mix(in srgb, var(--color-bone) 9%, transparent),
 				transparent 45%
 			),
-			#08080a;
+			var(--color-void);
 		box-shadow:
-			0 0 0 1px rgb(255 255 255 / 0.06),
-			0 50px 100px -45px rgb(0 0 0 / 0.95),
-			inset 0 0 90px rgb(0 0 0 / 0.7);
+			0 0 0 1px color-mix(in srgb, var(--color-bone) 6%, transparent),
+			0 50px 100px -45px color-mix(in srgb, var(--color-shadow) 95%, transparent),
+			inset 0 0 90px color-mix(in srgb, var(--color-shadow) 70%, transparent);
 		animation: lyric-spin 36s linear infinite;
 	}
 
@@ -172,16 +175,16 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 		gap: 0.2rem;
 		padding: 12%;
 		border-radius: 999px;
-		background: var(--color-blood);
+		background: var(--color-accent);
 		text-align: center;
-		box-shadow: inset 0 0 0 2px rgb(7 7 8 / 0.18);
+		box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
 	}
 
 	.lyric-vinyl-initials {
 		font-family: var(--font-display);
 		font-size: clamp(2.2rem, 4.4vw, 3.25rem);
 		line-height: 0.85;
-		color: var(--color-void);
+		color: var(--color-on-accent);
 	}
 
 	.lyric-vinyl-band {
@@ -190,7 +193,7 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 		line-height: 1.2;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: rgb(7 7 8 / 0.68);
+		color: color-mix(in srgb, var(--color-on-accent) 68%, transparent);
 	}
 
 	.lyric-vinyl-hole {
@@ -198,7 +201,7 @@ const counter = `${String(start + 1).padStart(2, '0')} / ${String(items.length).
 		inset: 49%;
 		border-radius: 999px;
 		background: var(--color-void);
-		box-shadow: 0 0 0 2px rgb(0 0 0 / 0.3);
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-shadow) 30%, transparent);
 	}
 
 	@keyframes lyric-spin {

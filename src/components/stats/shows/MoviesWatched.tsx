@@ -43,7 +43,7 @@ const WatchedMovies: React.FC<WatchedMoviesProps> = ({ movies }) => {
 							{movie.title}
 						</p>
 						{movie.rating !== null && (
-							<p className="text-xs text-blood">Rating: {movie.rating} ♥</p>
+							<p className="text-xs text-accent">Rating: {movie.rating} ♥</p>
 						)}
 					</div>
 				</a>

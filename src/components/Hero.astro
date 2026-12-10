@@ -15,14 +15,22 @@ const heroWords =
 		aria-hidden="true"
 	>
 		<canvas class="block h-full w-full" data-hero-fx></canvas>
+		<div
+			class="hero-glow absolute -bottom-48 -left-32 h-[36rem] w-[36rem] rounded-full blur-3xl"
+		>
+		</div>
 	</div>
 
 	<div class="shell relative z-10" data-hero-content>
 		<p class="eyebrow flex items-center gap-3" data-reveal>
 			<span
-				class="h-px w-8 origin-left bg-blood"
+				class="flex origin-left items-center gap-1.5"
 				data-hero-rule
-				aria-hidden="true"></span>
+				aria-hidden="true"
+			>
+				<span class="h-px w-8 bg-primary-soft"></span>
+				<span class="h-1 w-1 rounded-full bg-accent"></span>
+			</span>
 			{hero.eyebrow}
 		</p>
 		<h1
@@ -55,7 +63,7 @@ const heroWords =
 				<a
 					href="/blog"
 					data-magnetic
-					class="group relative inline-flex items-center gap-2 overflow-hidden rounded-none bg-blood px-6 py-3 text-sm font-medium text-bone no-underline shadow-[0_0_32px_-8px_rgb(226_27_45/0.9)] transition-[scale] duration-300 hover:scale-[1.03]"
+					class="gradient-accent glow-accent group relative inline-flex items-center gap-2 overflow-hidden rounded-none px-6 py-3 text-sm font-medium text-on-accent no-underline transition-[scale,filter] duration-300 hover:scale-[1.03] hover:brightness-110"
 				>
 					<span class="relative z-10">Read the blog</span>
 					<span
@@ -63,13 +71,16 @@ const heroWords =
 						aria-hidden="true">→</span
 					>
 					<span
-						class="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+						class="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-bone/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
 						aria-hidden="true"></span>
 				</a>
 				<a
 					href="/stats"
-					class="inline-flex items-center gap-2 rounded-none border border-white/12 px-6 py-3 text-sm text-bone no-underline transition-colors duration-300 hover:border-blood/60 hover:bg-white/4"
+					class="inline-flex items-center gap-2 rounded-none border border-primary-soft px-6 py-3 text-sm text-bone no-underline transition-colors duration-300 hover:bg-primary/10"
 				>
+					<span
+						class="dot-primary h-1.5 w-1.5 rounded-full bg-primary-soft"
+						aria-hidden="true"></span>
 					Live stats
 				</a>
 			</div>
@@ -92,7 +103,7 @@ const heroWords =
 					class="relative block h-8 w-px overflow-hidden bg-steel/70"
 					aria-hidden="true"
 				>
-					<span class="scroll-cue absolute inset-x-0 top-0 h-3 bg-blood"
+					<span class="scroll-cue absolute inset-x-0 top-0 h-3 bg-primary-soft"
 					></span>
 				</span>
 			</a>

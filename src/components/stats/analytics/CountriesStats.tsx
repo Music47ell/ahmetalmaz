@@ -32,7 +32,7 @@ const CountryList: React.FC<Countries> = ({ title, loaded, countries }) => {
 							className="relative flex items-center gap-3 px-5 py-2.5"
 						>
 							<span
-								className="absolute inset-y-0 left-0 bg-blood/6"
+								className="absolute inset-y-0 left-0 bg-accent/15"
 								style={{ width: `${(total / max) * 100}%` }}
 								data-bar
 								aria-hidden="true"

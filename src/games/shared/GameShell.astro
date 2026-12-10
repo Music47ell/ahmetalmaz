@@ -26,7 +26,7 @@ const {
 	boardLabel,
 	hint,
 	startText = null,
-	startTextColor = '#ffffff',
+	startTextColor = '#f7f6f2',
 	startBackground = 'rgba(0, 0, 0, 0.3)',
 	showPause = true,
 	stats = [],
@@ -115,7 +115,7 @@ const maxWidth = `min(100%, ${(78 * aspectRatio).toFixed(2)}vh)`
 	</div>
 
 	<div
-		class="relative mx-auto mt-3 w-full touch-none overflow-hidden rounded-xl select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+		class="relative mx-auto mt-3 w-full touch-none overflow-hidden rounded-xl select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 		style={`aspect-ratio:${aspectRatio};background:${background}`}
 		data-game-frame
 		tabindex="0"
@@ -160,7 +160,7 @@ const maxWidth = `min(100%, ${(78 * aspectRatio).toFixed(2)}vh)`
 				</div>
 				<button
 					type="button"
-					class="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-blood px-5 text-sm font-semibold text-bone transition-colors hover:bg-ember"
+					class="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary transition-colors hover:brightness-110"
 					data-game-action
 				>
 					<svg

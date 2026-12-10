@@ -14,7 +14,7 @@ const isCurrent = url.href === Astro.url.href
 	class:list={[
 		className,
 		isExternal && 'inline-flex items-center gap-1',
-		'text-bone transition-colors hover:text-blood',
+		'text-bone transition-colors hover:text-primary-soft',
 	]}
 	aria-current={isCurrent ? 'page' : null}
 	rel={`${rel ?? ''}${isExternal ? ' noopener noreferrer' : ''}`}

@@ -38,7 +38,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 				{/* WPM */}
 				<div className="flex flex-col">
 					<span className="text-xs text-ash uppercase tracking-wider">WPM</span>
-					<span className="text-2xl font-semibold text-white">
+					<span className="text-2xl font-semibold text-bone">
 						{stats.bestRecord.wpm}
 					</span>
 				</div>
@@ -48,7 +48,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 					<span className="text-xs text-ash uppercase tracking-wider">
 						Accuracy
 					</span>
-					<span className="text-2xl font-semibold text-white">
+					<span className="text-2xl font-semibold text-bone">
 						{stats.bestRecord.accuracy}%
 					</span>
 				</div>
@@ -58,7 +58,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 					<span className="text-xs text-ash uppercase tracking-wider">
 						Raw WPM
 					</span>
-					<span className="text-2xl font-semibold text-white">
+					<span className="text-2xl font-semibold text-bone">
 						{stats.bestRecord.rawWpm}
 					</span>
 				</div>
@@ -68,7 +68,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 					<span className="text-xs text-ash uppercase tracking-wider">
 						Consistency
 					</span>
-					<span className="text-2xl font-semibold text-white">
+					<span className="text-2xl font-semibold text-bone">
 						{stats.bestRecord.consistency}%
 					</span>
 				</div>
@@ -82,7 +82,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 						<span className="text-xs text-ash uppercase tracking-wider">
 							Total Tests
 						</span>
-						<span className="text-lg font-semibold text-white">
+						<span className="text-lg font-semibold text-bone">
 							{stats.totalTests}
 						</span>
 					</div>
@@ -92,7 +92,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 						<span className="text-xs text-ash uppercase tracking-wider">
 							Total Words
 						</span>
-						<span className="text-lg font-semibold text-white">
+						<span className="text-lg font-semibold text-bone">
 							{stats.totalWords.toLocaleString()}
 						</span>
 					</div>
@@ -102,7 +102,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 						<span className="text-xs text-ash uppercase tracking-wider">
 							Time Typing
 						</span>
-						<span className="text-lg font-semibold text-white">
+						<span className="text-lg font-semibold text-bone">
 							{formatTime(stats.totalTimeTyping)}
 						</span>
 					</div>
@@ -112,7 +112,7 @@ const MonkeyTypeStatsDisplay = ({ stats }: { stats: MonkeyTypeStats }) => {
 						<span className="text-xs text-ash uppercase tracking-wider">
 							Date
 						</span>
-						<span className="text-lg font-semibold text-white">
+						<span className="text-lg font-semibold text-bone">
 							{formatDate(stats.bestRecord.timestamp)}
 						</span>
 					</div>

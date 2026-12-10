@@ -31,7 +31,7 @@ const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 		</p>
 		<a
 			href="/"
-			class="mt-8 inline-flex items-center gap-2 rounded-none bg-blood px-5 py-3 text-sm font-medium text-bone no-underline transition-colors hover:bg-ember"
+			class="gradient-accent glow-accent-soft mt-8 inline-flex items-center gap-2 rounded-none px-5 py-3 text-sm font-medium text-on-accent no-underline transition-[filter] hover:brightness-110"
 		>
 			Back home
 			<span aria-hidden="true">→</span>
@@ -48,7 +48,7 @@ const picks = posts.sort(() => Math.random() - 0.5).slice(0, 5)
 								class="group grid grid-cols-[1fr_auto] items-baseline gap-4 py-5 no-underline"
 							>
 								<div>
-									<div class="text-lg text-bone transition-colors group-hover:text-blood">
+									<div class="text-lg text-bone transition-colors group-hover:text-accent">
 										{post.data.title}
 									</div>
 									<time

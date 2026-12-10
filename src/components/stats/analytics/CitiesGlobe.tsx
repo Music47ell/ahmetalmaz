@@ -17,13 +17,13 @@ interface CitiesGlobeProps {
 	classNames?: string
 }
 
-// Blood palette (matches the redesign tokens in tailwind.css)
+// Flag palette (matches the tokens in tailwind.css)
 const PALETTE = {
-	surface: '#000000',
-	borders: '#e21b2d',
-	atmosphere: '#e21b2d',
-	stars: '#6d1519',
-	cities: '#ff4a57',
+	surface: '#191b1d',
+	borders: '#5d8e80',
+	atmosphere: '#5d8e80',
+	stars: '#2f6d5b',
+	cities: '#c74848',
 } as const
 
 const CitiesGlobe = ({

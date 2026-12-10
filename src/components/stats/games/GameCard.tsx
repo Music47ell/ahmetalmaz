@@ -31,7 +31,7 @@ const GameCard: React.FC<GameCardProps> = ({ game, playtimeLabel }) => {
 						className="h-full w-full object-cover"
 					/>
 					{playtimeLabel && (
-						<span className="absolute top-2 right-2 flex shrink-0 items-center gap-1.5 rounded-none border border-steel bg-void/80 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-blood backdrop-blur-md">
+						<span className="absolute top-2 right-2 flex shrink-0 items-center gap-1.5 rounded-none border border-steel bg-void/80 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-primary-soft backdrop-blur-md">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
 								viewBox="0 0 24 24"

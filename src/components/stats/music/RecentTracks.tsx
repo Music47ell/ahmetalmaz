@@ -16,7 +16,7 @@ interface RecentTracksProps {
 }
 
 // Local fallback shown when no service has usable cover art.
-const PLACEHOLDER_IMAGE = '/images/others/black-square.png'
+const PLACEHOLDER_IMAGE = '/images/emblems/black-square.png'
 
 // Cover Art Archive has no scan for some releases and answers 404, and Last.fm
 // occasionally serves a `.png` URL whose file only exists as `.jpg`. Walk the chain:
@@ -127,7 +127,7 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 						/>
 
 						{track.lastfmPlaycount !== undefined && (
-							<div className="absolute bottom-0 left-0 flex items-center gap-1 px-2 py-1 rounded-none backdrop-blur-md bg-black/60 text-xs font-medium text-blood">
+							<div className="absolute bottom-0 left-0 flex items-center gap-1 px-2 py-1 rounded-none backdrop-blur-md bg-void/80 text-xs font-medium text-primary-soft">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									viewBox="0 0 24 24"
@@ -170,7 +170,7 @@ const RecentTracks: React.FC<RecentTracksProps> = ({ tracks }) => {
 								<button
 									type="button"
 									onClick={() => togglePlay(index)}
-									className="rounded-none bg-blood px-3 py-1 text-bone shadow-md transition-colors hover:bg-ember"
+									className="rounded-none bg-primary px-3 py-1 text-on-primary shadow-md transition-colors hover:brightness-110"
 								>
 									{playingIndex === index &&
 									audioRefs.current[index]?.paused === false

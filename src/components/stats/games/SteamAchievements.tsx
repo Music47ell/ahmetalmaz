@@ -56,14 +56,14 @@ const SteamAchievements: React.FC<SteamAchievementsProps> = ({
 							<div className="flex flex-col gap-1 w-full">
 								<p className="text-base font-semibold text-bone md:text-lg">
 									{achievement.name}
-									<span className="ml-2 text-xs font-normal text-blood">
+									<span className="ml-2 text-xs font-normal text-primary-soft">
 										{achievement.gameName}
 									</span>
 								</p>
 								{achievement.description && (
 									<p className="text-sm text-ash">{achievement.description}</p>
 								)}
-								<p className="text-xs text-blood">
+								<p className="text-xs text-primary-soft">
 									Rare: {achievement.percent}% of players · Unlocked{' '}
 									{formatDate(achievement.unlockTime)}
 								</p>

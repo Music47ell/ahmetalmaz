@@ -8,7 +8,7 @@ interface Slug {
 
 const Spinner = () => (
 	<div className="flex items-center justify-center py-10">
-		<div className="h-8 w-8 animate-spin rounded-none border-2 border-steel border-t-accent" />
+		<div className="h-8 w-8 animate-spin rounded-none border-2 border-steel border-t-primary-soft" />
 	</div>
 )
 
@@ -33,7 +33,7 @@ const SlugList: React.FC<Slug> = ({ title, loaded, slugs }) => {
 							className="relative flex items-center gap-3 px-5 py-2.5"
 						>
 							<span
-								className="absolute inset-y-0 left-0 bg-blood/6"
+								className="absolute inset-y-0 left-0 bg-primary-soft/15"
 								style={{ width: `${(total / max) * 100}%` }}
 								data-bar
 								aria-hidden="true"
@@ -43,7 +43,7 @@ const SlugList: React.FC<Slug> = ({ title, loaded, slugs }) => {
 							</span>
 							<a
 								href={`${siteMetadata.siteUrl}${slug}`}
-								className="relative flex-1 truncate text-sm text-bone no-underline hover:text-blood"
+								className="relative flex-1 truncate text-sm text-bone no-underline hover:text-primary-soft"
 							>
 								{title.replace(`| ${siteMetadata.name}`, '')}
 							</a>

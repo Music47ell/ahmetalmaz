@@ -56,7 +56,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 							<li>
 								<a
 									href={item.href}
-									class="pill no-underline transition-colors hover:border-blood hover:text-bone"
+									class="pill no-underline transition-colors hover:border-primary-soft hover:text-bone"
 									aria-label={item.label}
 								>
 									{item.text}
@@ -72,7 +72,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 
 			<a
 				href={resumePdf}
-				class="no-print inline-flex shrink-0 items-center gap-2 self-start rounded-none bg-blood px-6 py-3 text-sm font-medium text-bone no-underline transition-colors hover:bg-ember md:self-auto"
+				class="gradient-accent glow-accent-soft no-print inline-flex shrink-0 items-center gap-2 self-start rounded-none px-6 py-3 text-sm font-medium text-on-accent no-underline transition-[filter] hover:brightness-110 md:self-auto"
 				download
 			>
 				Download PDF
@@ -150,7 +150,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 									href={item.website.url}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="flex flex-col no-underline transition-colors hover:text-blood"
+									class="flex flex-col no-underline transition-colors hover:text-primary-soft"
 								>
 									<span class="text-base text-bone">{item.name}</span>
 									<span class="mt-0.5 text-sm text-ash">{item.position}</span>
@@ -190,7 +190,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 									href={project.website.url}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="font-display text-xl leading-tight text-bone no-underline transition-colors hover:text-blood"
+									class="font-display text-xl leading-tight text-bone no-underline transition-colors hover:text-primary-soft"
 								>
 									{project.name.trim()}
 								</a>
@@ -255,7 +255,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 									rel="noopener noreferrer"
 									class="group flex h-full flex-col no-underline transition-colors"
 								>
-									<span class="text-base leading-snug text-bone transition-colors group-hover:text-blood">
+									<span class="text-base leading-snug text-bone transition-colors group-hover:text-primary-soft">
 										{item.title}
 									</span>
 									<span class="mt-1 font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase">
@@ -280,7 +280,7 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 									href={item.website.url}
 									class="group flex flex-col gap-1 py-4 no-underline sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
 								>
-									<span class="text-base text-bone transition-colors group-hover:text-blood">
+									<span class="text-base text-bone transition-colors group-hover:text-primary-soft">
 										{item.title}
 									</span>
 									<span class="shrink-0 font-mono text-[0.6875rem] tracking-[0.08em] text-ash uppercase">
@@ -305,9 +305,9 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 		}
 	}
 
-	/* Print: this page doubles as a PDF, so flatten it to black on white and
-	   drop the chrome. @page must stay top level — nesting it inside the media
-	   query invalidates the whole block. */
+	/* Print: this page doubles as a PDF, so flatten it to charcoal on cream
+	   and drop the chrome. @page must stay top level — nesting it inside the
+	   media query invalidates the whole block. */
 	@page {
 		size: A4;
 		margin: 14mm;
@@ -316,8 +316,8 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 	@media print {
 		:global(html),
 		:global(body) {
-			background: #fff !important;
-			color: #111 !important;
+			background: #f7f6f2 !important;
+			color: #24282a !important;
 		}
 
 		:global(main) {
@@ -355,14 +355,14 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 		:global(code),
 		:global(dt),
 		:global(dd) {
-			color: #111 !important;
+			color: #24282a !important;
 			background: transparent !important;
-			border-color: #bbb !important;
+			border-color: #c6c5c2 !important;
 			box-shadow: none !important;
 		}
 
 		:global(.pill) {
-			border: 1px solid #ccc !important;
+			border: 1px solid #c6c5c2 !important;
 		}
 
 		/* Compact the web résumé into a print document: the old layout fitted
@@ -391,6 +391,8 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 		.section-rule {
 			margin-top: 5mm !important;
 			padding-top: 2mm !important;
+			border-image: none !important;
+			border-top: 1px solid #c6c5c2 !important;
 		}
 
 		.eyebrow {

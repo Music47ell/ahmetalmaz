@@ -3,14 +3,16 @@ import { getLastfmApiKey, getUsername } from '../env'
 import { logError } from '../utils/helpers'
 
 // Used when no cover art is available from any source.
-const PLACEHOLDER_IMAGE = '/images/others/black-square.png'
+const PLACEHOLDER_IMAGE = '/images/emblems/black-square.png'
 
 // Last.fm serves this exact image (all sizes) for releases it has no artwork for, so it
 // must never be used as a real cover.
 const LASTFM_PLACEHOLDER_HASH = '2a96cbd8b46e442fc41c2b86b821562f'
 
 const isRealArtwork = (url: string | undefined): url is string =>
-	typeof url === 'string' && url.length > 0 && !url.includes(LASTFM_PLACEHOLDER_HASH)
+	typeof url === 'string' &&
+	url.length > 0 &&
+	!url.includes(LASTFM_PLACEHOLDER_HASH)
 
 // Cover Art Archive is content addressed by MusicBrainz release id, so the browser and
 // any CDN in between can cache it forever.

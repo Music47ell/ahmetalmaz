@@ -7,14 +7,17 @@ const excerpt = 'Thank you for your support!'
 
 <BaseLayout title={title} excerpt={excerpt} slug="/success">
 	<div class="shell flex flex-col items-center justify-center gap-5 py-24 text-center">
-		<span class="text-5xl" aria-hidden="true">🤘</span>
+		<span
+			class="drop-glow-primary text-5xl"
+			aria-hidden="true">🤘</span
+		>
 		<h1 class="font-display text-4xl text-bone md:text-5xl">{title}</h1>
 		<p class="max-w-md text-base leading-relaxed text-ash">
 			Thank you for your support! Your payment has been processed successfully.
 		</p>
 		<a
 			href="/"
-			class="mt-2 inline-flex items-center gap-2 rounded-none bg-blood px-5 py-2.5 text-sm font-medium text-bone no-underline transition-colors hover:bg-ember"
+			class="gradient-primary glow-primary-strong mt-2 inline-flex items-center gap-2 rounded-none px-5 py-2.5 text-sm font-medium text-on-primary no-underline transition-[filter] hover:brightness-110"
 		>
 			Go home
 			<span aria-hidden="true">→</span>

@@ -23,7 +23,10 @@ const defaultSlug = 'snake'
 	{/* ---------- Hero ---------- */}
 	<section class="shell pt-16 pb-12 md:pt-24">
 		<p class="eyebrow flex items-center gap-3" data-reveal>
-			<span class="h-px w-8 bg-blood" aria-hidden="true"></span>
+			<span class="flex items-center gap-1.5" aria-hidden="true">
+				<span class="h-px w-8 bg-primary-soft"></span>
+				<span class="h-1 w-1 rounded-full bg-accent"></span>
+			</span>
 			Playground
 		</p>
 		<h1
@@ -45,7 +48,7 @@ const defaultSlug = 'snake'
 			</p>
 			<a
 				href="#picker"
-				class="group inline-flex shrink-0 items-center gap-2 self-start border border-white/12 px-6 py-3 text-sm text-bone no-underline transition-colors duration-300 hover:border-blood/60 hover:bg-white/4 md:self-auto"
+				class="group inline-flex shrink-0 items-center gap-2 self-start border border-bone/12 px-6 py-3 text-sm text-bone no-underline transition-colors duration-300 hover:border-primary/60 hover:bg-bone/4 md:self-auto"
 			>
 				Pick a game
 				<span
@@ -85,7 +88,7 @@ const defaultSlug = 'snake'
 					>
 						<a
 							href={`#${game.slug}`}
-							class="group flex h-full w-full flex-col bg-panel p-4 no-underline transition-colors duration-300 hover:bg-white/[0.03] sm:p-5"
+							class="group flex h-full w-full flex-col bg-panel p-4 no-underline transition-colors duration-300 hover:bg-bone/[0.03] sm:p-5"
 							data-game-pick={game.slug}
 							data-active={game.slug === defaultSlug ? 'true' : 'false'}
 							aria-current={game.slug === defaultSlug ? 'true' : undefined}
@@ -191,14 +194,14 @@ const defaultSlug = 'snake'
 										href={game.credit.authorUrl}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="link-draw text-bone no-underline hover:text-ember"
+										class="link-draw text-bone no-underline hover:text-accent"
 										>{game.credit.author}</a
 									>, licensed under{' '}
 									<a
 										href={game.credit.licenseUrl}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="link-draw text-bone no-underline hover:text-ember"
+										class="link-draw text-bone no-underline hover:text-accent"
 										>{game.credit.license}</a
 									>. This is an unofficial browser port.
 								</p>
@@ -249,7 +252,7 @@ const defaultSlug = 'snake'
 	}
 
 	[data-game-pick][data-active='true'] {
-		background-color: rgb(255 255 255 / 0.04);
+		background-color: rgb(247 246 242 / 0.04);
 	}
 
 	[data-game-pick][data-active='true']::before {

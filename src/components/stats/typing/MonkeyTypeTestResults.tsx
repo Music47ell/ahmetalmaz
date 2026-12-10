@@ -53,7 +53,7 @@ const MonkeyTypeTestResults: React.FC<MonkeyTypeTestResultsProps> = ({
 						{/* Main Stats */}
 						<div className="flex grow items-center gap-6 ml-4">
 							<div className="flex flex-col gap-1">
-								<span className="text-lg font-bold text-white">
+								<span className="text-lg font-bold text-bone">
 									{result.wpm}
 								</span>
 								<span className="text-xs text-ash">WPM</span>
@@ -67,13 +67,13 @@ const MonkeyTypeTestResults: React.FC<MonkeyTypeTestResultsProps> = ({
 						{/* Secondary Stats */}
 						<div className="flex gap-6 ml-auto">
 							<div className="flex flex-col items-end">
-								<span className="text-sm font-semibold text-white">
+								<span className="text-sm font-semibold text-bone">
 									{result.accuracy}%
 								</span>
 								<span className="text-xs text-ash">Accuracy</span>
 							</div>
 							<div className="flex flex-col items-end">
-								<span className="text-sm font-semibold text-white">
+								<span className="text-sm font-semibold text-bone">
 									{result.consistency}%
 								</span>
 								<span className="text-xs text-ash">Consistency</span>

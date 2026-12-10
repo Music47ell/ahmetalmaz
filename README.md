@@ -39,6 +39,41 @@ npm start        # run the production server
 - Pre-configured security headers
 - SEO friendly with RSS feed, sitemaps and more!
 
+## Themes
+
+The site ships with a theme picker in the header. Themes live in
+[`src/data/themes.ts`](./src/data/themes.ts) and are the single source of truth
+for the picker, the pre-paint boot script and the generated CSS.
+
+To add a theme, append one object to the `themes` array. Only `background`,
+`surface`, `text`, `primary` and `accent` are required; every other shade is
+derived, and a theme can override any token with an exact value. Set
+`heroEffect: false` to hide the dark WebGL hero backdrop on a theme that
+already has a strong background:
+
+```ts
+{
+	id: 'my-theme',
+	name: 'My theme',
+	scheme: 'dark',
+	colors: {
+		background: '#101010',
+		surface: '#181818',
+		text: '#f5f5f5',
+		primary: '#2f855a',
+		accent: '#e53e3e',
+	},
+}
+```
+
+The first theme (`Sage`) is the default and the no-JS fallback. Its colours are
+cream `#F7F6F2`, red `#C74848`, green `#165C48` and charcoal `#24282A`. The
+second theme (`Scarlet`) uses red `#C8102E` and white `#FFFFFF`. The `Dracula`
+theme uses the published Dracula palette. The
+`Doom` theme uses colours from the
+[DOOM PLAYPAL](https://doomwiki.org/wiki/PLAYPAL). The `Mocha` theme uses the
+[Catppuccin Mocha palette](https://catppuccin.com/palette/).
+
 ## Running Locally
 
 ```bash

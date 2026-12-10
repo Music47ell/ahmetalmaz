@@ -126,6 +126,7 @@ const initFluid = () => {
 		for (const list of liquidLists) {
 			const shift = clamp(velocity * 4, -44, 44)
 			list.style.setProperty('--liquid-shift', `${shift.toFixed(2)}%`)
+			list.style.setProperty('--liquid-tail', `${(shift * 0.55).toFixed(2)}%`)
 			list.style.setProperty(
 				'--liquid-strength',
 				clamp(0.55 + Math.abs(velocity) / 26, 0.55, 0.95).toFixed(3),

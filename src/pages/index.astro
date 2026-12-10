@@ -25,71 +25,71 @@ const serviceIndex = (i: number) => String(i + 1).padStart(2, '0')
 const serviceTotal = String(services.length).padStart(2, '0')
 const totalWritings = posts.length
 
-// One full-screen sheet per service. Most are dark with a red bloom; one is
-// bone and one is blood so the stack has a colour shift.
+// One full-screen sheet per service. Most are dark with a primary bloom; one
+// is bone and one is accent-deep so the stack has a colour shift. Everything
+// is expressed in theme tokens, so the stack follows the selected theme.
 const defaultPanelTheme = {
-	bg: '#09090b',
-	glow: 'rgb(226 27 45 / 0.20)',
-	ink: '#f2f0ec',
-	dim: '#8a8a92',
-	accent: '#e21b2d',
-	word: 'rgb(242 240 236 / 0.10)',
+	bg: 'var(--color-void)',
+	glow: 'color-mix(in srgb, var(--color-primary) 30%, transparent)',
+	ink: 'var(--color-bone)',
+	dim: 'var(--color-ash)',
+	accent: 'var(--color-primary-soft)',
+	word: 'color-mix(in srgb, var(--color-bone) 8%, transparent)',
 	stroke: '1px',
 }
 const panelThemes = [
 	{
-		bg: '#09090b',
-		glow: 'rgb(226 27 45 / 0.20)',
-		ink: '#f2f0ec',
-		dim: '#8a8a92',
-		accent: '#e21b2d',
-		word: 'rgb(242 240 236 / 0.10)',
+		bg: 'var(--color-void)',
+		glow: 'color-mix(in srgb, var(--color-primary) 30%, transparent)',
+		ink: 'var(--color-bone)',
+		dim: 'var(--color-ash)',
+		accent: 'var(--color-primary-soft)',
+		word: 'color-mix(in srgb, var(--color-bone) 8%, transparent)',
 		stroke: '1px',
 	},
 	{
-		bg: '#1c0b0f',
-		glow: 'rgb(255 74 87 / 0.28)',
-		ink: '#f2f0ec',
-		dim: '#b9a6a9',
-		accent: '#ff4a57',
-		word: 'rgb(242 240 236 / 0.10)',
+		bg: 'var(--color-primary-deep)',
+		glow: 'color-mix(in srgb, var(--color-primary) 35%, transparent)',
+		ink: 'var(--color-on-primary)',
+		dim: 'color-mix(in srgb, var(--color-on-primary) 72%, transparent)',
+		accent: 'var(--color-on-primary)',
+		word: 'color-mix(in srgb, var(--color-on-primary) 10%, transparent)',
 		stroke: '1px',
 	},
 	{
-		bg: '#131316',
-		glow: 'rgb(226 27 45 / 0.18)',
-		ink: '#f2f0ec',
-		dim: '#8a8a92',
-		accent: '#e21b2d',
-		word: 'rgb(242 240 236 / 0.10)',
+		bg: 'var(--color-bone)',
+		glow: 'color-mix(in srgb, var(--color-accent) 10%, transparent)',
+		ink: 'var(--color-void)',
+		dim: 'color-mix(in srgb, var(--color-void) 65%, var(--color-bone))',
+		accent: 'var(--color-accent)',
+		word: 'color-mix(in srgb, var(--color-void) 12%, transparent)',
 		stroke: '1px',
 	},
 	{
-		bg: '#f2f0ec',
-		glow: 'rgb(226 27 45 / 0.10)',
-		ink: '#070708',
-		dim: '#5c5a57',
-		accent: '#e21b2d',
-		// Black at 10% vanishes on bone, so light panels get a stronger mark.
-		word: 'rgb(7 7 8 / 0.38)',
-		stroke: '2px',
-	},
-	{
-		bg: '#e21b2d',
-		glow: 'rgb(255 74 87 / 0.30)',
-		ink: '#f2f0ec',
-		dim: '#ffd7db',
-		accent: '#f2f0ec',
-		word: 'rgb(242 240 236 / 0.12)',
+		bg: 'var(--color-panel)',
+		glow: 'color-mix(in srgb, var(--color-accent) 28%, transparent)',
+		ink: 'var(--color-bone)',
+		dim: 'var(--color-ash)',
+		accent: 'var(--color-accent)',
+		word: 'color-mix(in srgb, var(--color-bone) 8%, transparent)',
 		stroke: '1px',
 	},
 	{
-		bg: '#0b0b0d',
-		glow: 'rgb(226 27 45 / 0.18)',
-		ink: '#f2f0ec',
-		dim: '#8a8a92',
-		accent: '#e21b2d',
-		word: 'rgb(242 240 236 / 0.10)',
+		bg: 'var(--color-accent-deep)',
+		glow: 'color-mix(in srgb, var(--color-accent) 35%, transparent)',
+		ink: 'var(--color-on-accent)',
+		dim: 'color-mix(in srgb, var(--color-on-accent) 72%, transparent)',
+		accent: 'var(--color-on-accent)',
+		word: 'color-mix(in srgb, var(--color-on-accent) 12%, transparent)',
+		stroke: '1px',
+	},
+	{
+		bg: 'var(--color-coal)',
+		glow: 'color-mix(in srgb, var(--color-accent) 25%, transparent)',
+		ink: 'var(--color-bone)',
+		dim: 'var(--color-ash)',
+		accent: 'var(--color-accent)',
+		word: 'color-mix(in srgb, var(--color-bone) 8%, transparent)',
 		stroke: '1px',
 	},
 ]
@@ -275,7 +275,7 @@ const marqueeWords = Array.from(
 							>
 								{displayDate(post.data.published.toISOString())}
 							</time>
-							<h3 class="col-span-2 row-start-2 text-lg leading-snug text-bone transition-colors group-hover:text-blood md:col-span-1 md:col-start-2 md:row-start-1">
+							<h3 class="col-span-2 row-start-2 text-lg leading-snug text-bone transition-colors group-hover:text-primary-soft md:col-span-1 md:col-start-2 md:row-start-1">
 								{post.data.title}
 							</h3>
 							<span class="justify-self-end font-mono text-[0.6875rem] text-ash">

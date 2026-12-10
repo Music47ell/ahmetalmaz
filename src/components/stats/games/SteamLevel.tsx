@@ -93,7 +93,7 @@ const SteamLevel: React.FC<SteamLevelProps> = ({ level }) => {
 								<BadgeDescription description={badge.description} />
 							)}
 						</p>
-						<p className="text-xs text-blood">
+						<p className="text-xs text-primary-soft">
 							Level {badge.level} · {badge.xp} XP · Earned{' '}
 							{formatDate(badge.completionTime)}
 						</p>

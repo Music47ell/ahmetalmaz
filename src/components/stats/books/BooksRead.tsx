@@ -12,7 +12,7 @@ interface BooksReadProps {
 	books: Book[]
 }
 
-const PLACEHOLDER_IMAGE = '/images/others/black-square.png'
+const PLACEHOLDER_IMAGE = '/images/emblems/black-square.png'
 
 const BooksRead: React.FC<BooksReadProps> = ({ books }) => {
 	if (!books.length) {

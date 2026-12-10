@@ -12,12 +12,12 @@ const width = 1200
 const height = 630
 
 const colors = {
-	nosferatu: '#070708',
-	aro: '#0d0d0f',
-	cullen: '#f2f0ec',
-	dracula: '#e21b2d',
-	lincoln: '#f2f0ec',
-	marcelin: '#ff4a57',
+	charcoalDeep: '#191b1d',
+	charcoal: '#24282a',
+	cream: '#f7f6f2',
+	green: '#165c48',
+	redDeep: '#9a3333',
+	red: '#c74848',
 }
 
 const CUSTOM_PAGES = [
@@ -98,10 +98,10 @@ function OgTemplate({
 				height: '100%',
 				display: 'flex',
 				flexDirection: 'column',
-				background: `linear-gradient(135deg, ${colors.nosferatu} 0%, ${colors.aro} 100%)`,
+				background: `linear-gradient(135deg, ${colors.charcoalDeep} 0%, ${colors.charcoal} 100%)`,
 				fontFamily: 'Iosevka',
-				color: colors.cullen,
-				border: `2px solid ${colors.dracula}`,
+				color: colors.cream,
+				border: `2px solid ${colors.green}`,
 				boxSizing: 'border-box',
 			},
 		},
@@ -145,7 +145,7 @@ function OgTemplate({
 			style: {
 				width: '100%',
 				height: '2px',
-				background: colors.dracula,
+				background: `linear-gradient(90deg, ${colors.redDeep} 0%, ${colors.red} 100%)`,
 			},
 		}),
 		React.createElement(
@@ -163,7 +163,7 @@ function OgTemplate({
 				'div',
 				{
 					style: {
-						color: colors.lincoln,
+						color: colors.cream,
 						textShadow: '2px 2px 5px rgba(0,0,0,0.2)',
 					},
 				},
@@ -173,7 +173,7 @@ function OgTemplate({
 				'div',
 				{
 					style: {
-						color: colors.marcelin,
+						color: colors.red,
 						textShadow: '2px 2px 5px rgba(0,0,0,0.2)',
 					},
 				},

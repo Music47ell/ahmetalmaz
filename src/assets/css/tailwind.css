@@ -3,17 +3,26 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-	/* Metal palette: near-black, one saturated red, bone white.
-	   Kept tiny on purpose, every colour on the site comes from these. */
-	--color-void: #070708;
-	--color-coal: #0d0d0f;
-	--color-panel: #131316;
-	--color-steel: #26262b;
-	--color-ash: #8a8a92;
-	--color-bone: #f2f0ec;
-	--color-blood: #e21b2d;
-	--color-ember: #ff4a57;
+	/* Every utility reads a `--theme-*` token, so switching the theme only
+	   changes values on <html> and never requires new Tailwind classes. */
+	--color-void: var(--theme-void);
+	--color-coal: var(--theme-coal);
+	--color-panel: var(--theme-panel);
+	--color-steel: var(--theme-steel);
+	--color-ash: var(--theme-ash);
+	--color-bone: var(--theme-bone);
+	--color-primary: var(--theme-primary);
+	--color-primary-soft: var(--theme-primary-soft);
+	--color-primary-deep: var(--theme-primary-deep);
+	--color-accent: var(--theme-accent);
+	--color-accent-soft: var(--theme-accent-soft);
+	--color-accent-deep: var(--theme-accent-deep);
+	--color-on-primary: var(--theme-on-primary);
+	--color-on-accent: var(--theme-on-accent);
+	--color-shadow: var(--theme-shadow);
+}
 
+@theme {
 	--font-display: 'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 	--font-sans: 'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 	--font-mono: 'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -50,15 +59,18 @@
 		background-color: var(--color-void);
 		color: var(--color-bone);
 		-webkit-font-smoothing: antialiased;
+		transition:
+			background-color 0.35s ease,
+			color 0.35s ease;
 	}
 
 	::selection {
-		background-color: var(--color-blood);
-		color: var(--color-bone);
+		background-color: var(--color-primary);
+		color: var(--color-on-primary);
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-ember);
+		outline: 2px solid var(--color-accent);
 		outline-offset: 3px;
 	}
 
@@ -122,10 +134,106 @@
 			1;
 	}
 
-	/* A blood-red highlight travels along the Writing rules with scroll
-	   velocity. fluid.ts owns the two custom properties. */
+	/* Supplied surface gradients, kept to the palette. */
+	/* Flag gradients, built from the active theme's primary and accent. */
+	.gradient-accent {
+		background-image: linear-gradient(
+			135deg,
+			var(--color-accent-deep),
+			var(--color-accent)
+		);
+	}
+
+	.gradient-primary {
+		background-image: linear-gradient(
+			135deg,
+			var(--color-primary-deep),
+			var(--color-primary)
+		);
+	}
+
+	/* Green-to-red flag seam used at the top of the footer. */
+	.footer-seam {
+		background: linear-gradient(
+			90deg,
+			transparent,
+			color-mix(in srgb, var(--color-accent) 85%, transparent) 30%,
+			color-mix(in srgb, var(--color-primary) 85%, transparent) 70%,
+			transparent
+		);
+	}
+
+	/* Decorative glows. Colours are mixed from the theme so every theme gets
+	   its own light without duplicating the gradients in component markup. */
+	.halo-primary {
+		background-image: radial-gradient(
+			60% 60% at 70% 8%,
+			color-mix(in srgb, var(--color-primary) 22%, transparent),
+			transparent 70%
+		);
+	}
+
+	.hero-glow {
+		background-image: radial-gradient(
+			circle at center,
+			color-mix(in srgb, var(--color-primary) 30%, transparent),
+			transparent 70%
+		);
+	}
+
+	.lyric-glow {
+		background-image: radial-gradient(
+			50% 60% at 78% 52%,
+			color-mix(in srgb, var(--color-primary) 18%, transparent),
+			transparent 70%
+		);
+	}
+
+	.content-sheen {
+		background-image: linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--color-primary) 16%, transparent),
+			color-mix(in srgb, var(--color-primary) 4%, transparent) 45%,
+			transparent 75%
+		);
+	}
+
+	.glow-accent-soft {
+		box-shadow: 0 0 32px -10px
+			color-mix(in srgb, var(--color-accent) 45%, transparent);
+	}
+
+	.glow-accent {
+		box-shadow: 0 0 32px -8px
+			color-mix(in srgb, var(--color-accent) 45%, transparent);
+	}
+
+	.glow-primary-nav {
+		box-shadow: 0 0 24px -6px
+			color-mix(in srgb, var(--color-primary) 45%, transparent);
+	}
+
+	.glow-primary-strong {
+		box-shadow: 0 0 32px -10px
+			color-mix(in srgb, var(--color-primary) 55%, transparent);
+	}
+
+	.dot-primary {
+		box-shadow: 0 0 8px
+			color-mix(in srgb, var(--color-primary-soft) 80%, transparent);
+	}
+
+	.drop-glow-primary {
+		filter: drop-shadow(
+			0 0 18px color-mix(in srgb, var(--color-primary-soft) 55%, transparent)
+		);
+	}
+
+	/* Green primary with a red trailing accent, driven by scroll velocity.
+	   fluid.ts owns the liquid custom properties. */
 	.writing-list {
 		--liquid-shift: 0%;
+		--liquid-tail: 0%;
 		--liquid-strength: 0.55;
 		position: relative;
 	}
@@ -145,13 +253,19 @@
 		background:
 			radial-gradient(
 				ellipse 16% 160% at calc(50% + var(--liquid-shift)) 50%,
-				rgb(255 90 100 / 0.95),
-				rgb(226 27 45 / 0.5) 40%,
+				color-mix(in srgb, var(--color-primary-soft) 95%, transparent),
+				color-mix(in srgb, var(--color-primary) 50%, transparent) 40%,
 				transparent 70%
 			),
 			radial-gradient(
+				ellipse 24% 180% at calc(50% + var(--liquid-tail)) 50%,
+				color-mix(in srgb, var(--color-accent) 85%, transparent),
+				color-mix(in srgb, var(--color-accent) 30%, transparent) 45%,
+				transparent 72%
+			),
+			radial-gradient(
 				ellipse 34% 180% at calc(50% + var(--liquid-shift)) 50%,
-				rgb(226 27 45 / 0.45),
+				color-mix(in srgb, var(--color-primary) 45%, transparent),
 				transparent 75%
 			);
 		opacity: var(--liquid-strength);
@@ -195,7 +309,7 @@
 		letter-spacing: 0.06em;
 		line-height: 1.4;
 		color: var(--color-bone);
-		background-color: rgb(19 19 22 / 0.7);
+		background-color: color-mix(in srgb, var(--color-panel) 70%, transparent);
 	}
 
 	/*
@@ -205,18 +319,18 @@
 	 * Never animate backdrop-filter itself (it re-samples every frame).
 	 */
 	.glass {
-		background-color: rgb(19 19 22 / 0.62);
+		background-color: color-mix(in srgb, var(--color-panel) 72%, transparent);
 		-webkit-backdrop-filter: blur(18px) saturate(150%);
 		backdrop-filter: blur(18px) saturate(150%);
-		border: 1px solid rgb(255 255 255 / 0.08);
+		border: 1px solid color-mix(in srgb, var(--color-bone) 8%, transparent);
 		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.06),
-			0 10px 40px -12px rgb(0 0 0 / 0.8);
+			inset 0 1px 0 color-mix(in srgb, var(--color-bone) 6%, transparent),
+			0 10px 40px -12px color-mix(in srgb, var(--color-shadow) 80%, transparent);
 	}
 
 	@supports not (backdrop-filter: blur(1px)) {
 		.glass {
-			background-color: rgb(19 19 22 / 0.96);
+			background-color: color-mix(in srgb, var(--color-panel) 96%, transparent);
 		}
 	}
 
@@ -234,7 +348,7 @@
 	.article {
 		font-size: 1.0625rem;
 		line-height: 1.75;
-		color: #c9c7c2;
+		color: var(--color-ash);
 	}
 
 	.article > * + * {
@@ -282,16 +396,20 @@
 	}
 
 	.article a {
-		color: var(--color-ember);
+		color: var(--color-accent);
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 3px;
-		text-decoration-color: rgb(255 74 87 / 0.35);
+		text-decoration-color: color-mix(
+			in srgb,
+			var(--color-accent) 35%,
+			transparent
+		);
 		transition: text-decoration-color 0.2s ease;
 	}
 
 	.article a:hover {
-		text-decoration-color: var(--color-ember);
+		text-decoration-color: var(--color-accent);
 	}
 
 	.article a[target='_blank']::after {
@@ -312,7 +430,7 @@
 	}
 
 	.article ul li::marker {
-		color: var(--color-blood);
+		color: var(--color-primary-soft);
 	}
 
 	.article ol {
@@ -324,7 +442,7 @@
 	}
 
 	.article blockquote {
-		border-left: 2px solid var(--color-blood);
+		border-left: 2px solid var(--color-accent);
 		padding: 0.25em 0 0.25em 1.25em;
 		font-family: var(--font-display);
 		font-size: 1.35rem;
@@ -339,7 +457,7 @@
 		border: 1px solid var(--color-steel);
 		border-radius: 0;
 		padding: 0.1em 0.35em;
-		color: var(--color-ember);
+		color: var(--color-accent);
 	}
 
 	.article hr {
@@ -396,7 +514,7 @@
 	.resume-body {
 		font-size: 0.875rem;
 		line-height: 1.65;
-		color: #b8b6b1;
+		color: var(--color-ash);
 	}
 
 	.resume-body > * + * {
@@ -431,7 +549,7 @@
 		width: 0.35em;
 		height: 0.35em;
 		border-radius: 0;
-		background: var(--color-blood);
+		background: var(--color-primary-soft);
 	}
 
 	.resume-body li p {
@@ -446,32 +564,56 @@
 	}
 
 	.resume-body a:hover {
-		color: var(--color-ember);
+		color: var(--color-accent);
 	}
 
+	/* Theme-aware typography for the Mastodon card. The plugin's default prose
+	   colours are fixed, so map its variables to the active theme instead. */
+	.prose.prose-theme {
+		--tw-prose-body: var(--color-ash);
+		--tw-prose-headings: var(--color-bone);
+		--tw-prose-lead: var(--color-ash);
+		--tw-prose-links: var(--color-accent);
+		--tw-prose-bold: var(--color-bone);
+		--tw-prose-counters: var(--color-ash);
+		--tw-prose-bullets: var(--color-primary-soft);
+		--tw-prose-hr: var(--color-steel);
+		--tw-prose-quotes: var(--color-bone);
+		--tw-prose-quote-borders: var(--color-accent);
+		--tw-prose-captions: var(--color-ash);
+		--tw-prose-code: var(--color-bone);
+		--tw-prose-pre-code: var(--color-bone);
+		--tw-prose-pre-bg: var(--color-panel);
+		--tw-prose-th-borders: var(--color-bone);
+		--tw-prose-td-borders: var(--color-steel);
+	}
+
+	/* Code blocks are their own dark island: the syntax theme is fixed, so the
+	   frame keeps the same charcoal surface in every site theme rather than
+	   putting light-on-light text in the Cream theme. */
 	.expressive-code {
 		margin-top: 1.25em;
 		margin-bottom: 1.25em;
 		--ec-frm-frameBoxShdCssVal: none;
-		--ec-codeBg: #0b0b0d;
-		--ec-frm-edBg: #0b0b0d;
-		--ec-frm-edTabBarBg: #131316;
-		--ec-frm-edActTabBg: #0b0b0d;
-		--ec-frm-edActTabIndTopCol: var(--color-blood);
-		--ec-frm-edTabBarBrdBtmCol: var(--color-steel);
-		--ec-frm-edTabBrdCol: var(--color-steel);
-		--ec-frm-trmBg: #0b0b0d;
-		--ec-frm-trmTtbBg: #131316;
-		--ec-frm-trmTtbBgActive: #131316;
-		--ec-frm-trmTtbBrdBtmCol: var(--color-steel);
-		--ec-frm-inlBtnBg: var(--color-blood);
-		--ec-frm-inlBtnFg: var(--color-bone);
+		--ec-codeBg: #191b1d;
+		--ec-frm-edBg: #191b1d;
+		--ec-frm-edTabBarBg: #24282a;
+		--ec-frm-edActTabBg: #191b1d;
+		--ec-frm-edActTabIndTopCol: #165c48;
+		--ec-frm-edTabBarBrdBtmCol: #3a3e3f;
+		--ec-frm-edTabBrdCol: #3a3e3f;
+		--ec-frm-trmBg: #191b1d;
+		--ec-frm-trmTtbBg: #24282a;
+		--ec-frm-trmTtbBgActive: #24282a;
+		--ec-frm-trmTtbBrdBtmCol: #3a3e3f;
+		--ec-frm-inlBtnBg: #c74848;
+		--ec-frm-inlBtnFg: #f7f6f2;
 		--ec-frm-inlBtnBrd: transparent;
-		--ec-uiSelBg: rgb(226 27 45 / 0.3);
-		--ec-uiSelFg: var(--color-bone);
-		--ec-focusBrd: var(--color-ember);
-		--ec-tm-markBg: rgb(226 27 45 / 0.16);
-		--ec-tm-markBrdCol: var(--color-blood);
+		--ec-uiSelBg: rgb(199 72 72 / 0.25);
+		--ec-uiSelFg: #f7f6f2;
+		--ec-focusBrd: #c74848;
+		--ec-tm-markBg: rgb(22 92 72 / 0.18);
+		--ec-tm-markBrdCol: #165c48;
 	}
 
 	.expressive-code a,
@@ -487,9 +629,9 @@
 	.article .expressive-code .frame,
 	.article .expressive-code .frame .header,
 	.article .expressive-code .frame.is-terminal .header {
-		background-color: #131316;
-		border-color: #26262b;
-		color: #c9c7c2;
+		background-color: #24282a;
+		border-color: #3a3e3f;
+		color: #c6c5c2;
 	}
 
 	.expressive-code .frame.is-terminal .header::before {
@@ -497,12 +639,13 @@
 	}
 
 	.expressive-code .copy button {
-		background: var(--color-panel);
-		border-color: var(--color-steel);
+		background: #24282a;
+		border-color: #3a3e3f;
+		color: #f7f6f2;
 	}
 
 	.expressive-code .copy button:hover {
-		background: var(--color-steel);
+		background: #3a3e3f;
 	}
 }
 
@@ -599,6 +742,13 @@ kbd {
 	opacity: 1;
 }
 
+/* The molten backdrop is a dark-only layer; on light themes it would wash the
+   cream page grey, so the CSS halo and hero glow carry the hero instead. */
+html[data-scheme='light'] [data-hero-fx],
+html[data-hero-effect='off'] [data-hero-fx] {
+	display: none;
+}
+
 /* ---------- Skills marquee ---------- */
 .marquee-track {
 	display: flex;
@@ -622,11 +772,12 @@ kbd {
 	text-transform: uppercase;
 	white-space: nowrap;
 	color: transparent;
-	-webkit-text-stroke: 1px rgb(242 240 236 / 0.2);
+	-webkit-text-stroke: 1px var(--color-ash);
+	-webkit-text-stroke: 1px color-mix(in srgb, var(--color-ash) 75%, transparent);
 }
 
 .marquee-dot {
-	color: var(--color-blood);
+	color: var(--color-primary-soft);
 	font-size: 1.25rem;
 	line-height: 1;
 }
@@ -895,9 +1046,9 @@ html.lenis {
 	::view-transition-new(root) {
 		animation: 0.85s cubic-bezier(0.76, 0, 0.24, 1) both page-sheet;
 		box-shadow:
-			0 2px 0 rgb(226 27 45 / 0.75),
-			0 24px 90px rgb(226 27 45 / 0.16),
-			0 40px 120px rgb(0 0 0 / 0.7);
+			0 2px 0 color-mix(in srgb, var(--color-accent) 60%, transparent),
+			0 24px 90px color-mix(in srgb, var(--color-accent) 16%, transparent),
+			0 40px 120px color-mix(in srgb, var(--color-shadow) 70%, transparent);
 	}
 }
 
@@ -942,7 +1093,7 @@ html.lenis {
 [data-scrambling]::after {
 	content: '▌';
 	margin-left: 0.08em;
-	color: var(--color-blood);
+	color: var(--color-primary-soft);
 	animation: cipher-caret 0.9s steps(1) infinite;
 }
 
@@ -971,4 +1122,102 @@ html.lenis {
 .article .expressive-code .ec-line ins::before,
 .article .expressive-code .ec-line del::before {
 	border-radius: 0;
+}
+
+/* ---------- Theme-specific brand emblems ----------
+   The black square is the default logo. Hovering swaps it for the current
+   theme's emblem, or the Doomguy face on the Doom theme. */
+.avatar-hover {
+	opacity: 0;
+	transition: opacity 300ms ease;
+}
+
+.group:hover .avatar-hover-doom {
+	opacity: 1;
+}
+
+html:not([data-theme]) .group:hover .avatar-hover-doom,
+html[data-theme='sage'] .group:hover .avatar-hover-doom,
+html[data-theme='scarlet'] .group:hover .avatar-hover-doom,
+html[data-theme='dracula'] .group:hover .avatar-hover-doom,
+html[data-theme='mocha'] .group:hover .avatar-hover-doom {
+	opacity: 0;
+}
+
+html:not([data-theme]) .group:hover .avatar-hover-sage,
+html[data-theme='sage'] .group:hover .avatar-hover-sage,
+html[data-theme='scarlet'] .group:hover .avatar-hover-scarlet,
+html[data-theme='dracula'] .group:hover .avatar-hover-dracula,
+html[data-theme='mocha'] .group:hover .avatar-hover-mocha {
+	opacity: 1;
+}
+
+/* The link under the sliding nav pill flips to on-primary ink. This rule is
+   deliberately unlayered so it outranks the text utilities on the link. */
+[data-nav-list] a[data-nav-pill-under='true'] {
+	color: var(--color-on-primary);
+}
+
+/* ---------- Theme picker ----------
+   A full-width sheet at the very top. The header and page content shift down
+   while it is open, so the sheet pushes the site instead of covering it. */
+:root {
+	--theme-picker-height: 7.75rem;
+}
+
+.theme-picker-sheet {
+	background-color: var(--color-coal);
+	border-bottom: 1px solid
+		color-mix(in srgb, var(--color-bone) 10%, transparent);
+	box-shadow: 0 1px 2px 0
+		color-mix(in srgb, var(--color-shadow) 18%, transparent);
+	transform: translateY(-100%);
+	opacity: 0;
+	pointer-events: none;
+	will-change: transform;
+	transition:
+		transform 200ms ease-in,
+		opacity 200ms ease-in;
+}
+
+html[data-theme-picker-open='true'] .theme-picker-sheet {
+	transform: translateY(0);
+	opacity: 1;
+	pointer-events: auto;
+	transition:
+		transform 400ms ease-out,
+		opacity 400ms ease-out;
+}
+
+[data-site-header] {
+	transition-property: padding, top;
+	transition-duration: 200ms;
+	transition-timing-function: ease-in;
+}
+
+[data-page-content] {
+	position: relative;
+	top: 0;
+	transition: top 200ms ease-in;
+}
+
+html[data-theme-picker-open='true'] [data-site-header] {
+	position: absolute;
+	top: var(--theme-picker-height);
+	transition-duration: 400ms;
+	transition-timing-function: ease-out;
+}
+
+html[data-theme-picker-open='true'] [data-page-content] {
+	top: var(--theme-picker-height);
+	transition-duration: 400ms;
+	transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.theme-picker-sheet,
+	[data-site-header],
+	[data-page-content] {
+		transition: none;
+	}
 }

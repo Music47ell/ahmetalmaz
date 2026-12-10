@@ -44,11 +44,11 @@ const {
 
 			<!-- Metadata list, shaped like the original design: label column + value. -->
 			<div
-				class="relative mt-6 space-y-1.5 overflow-hidden rounded-none border border-steel bg-[linear-gradient(135deg,rgb(226_27_45/0.16),rgb(226_27_45/0.04)_45%,transparent_75%)] px-5 py-4 text-sm"
+				class="content-sheen relative mt-6 space-y-1.5 overflow-hidden rounded-none border border-steel px-5 py-4 text-sm"
 			>
 				<!-- Soft red bloom in the top-left corner. -->
 				<div
-					class="pointer-events-none absolute -top-16 -left-16 h-40 w-40 rounded-none bg-blood/25 blur-3xl"
+					class="pointer-events-none absolute -top-16 -left-16 h-40 w-40 rounded-none bg-primary-soft/25 blur-3xl"
 					aria-hidden="true"
 				>
 				</div>
@@ -59,7 +59,7 @@ const {
 					<span class="min-w-0">
 						<Link
 							href={`${siteMetadata.siteUrl}/blog/${slug}`}
-							class="break-all text-bone no-underline hover:text-blood"
+							class="break-all text-bone no-underline hover:text-primary-soft"
 						>
 							{siteMetadata.siteUrl}/blog/{slug}
 						</Link>

@@ -47,7 +47,7 @@ export const getTopLanguages = async () => {
 			color:
 				githubColors.JavaScript?.color ||
 				githubColors.TypeScript?.color ||
-				'#ffffff',
+				'#f7f6f2',
 		})
 	}
 
@@ -62,7 +62,7 @@ export const getTopLanguages = async () => {
 		const color =
 			githubColors[language]?.color ||
 			githubColors[baseName]?.color ||
-			'#ffffff'
+			'#f7f6f2'
 
 		languages.push({
 			name: language,
