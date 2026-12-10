@@ -6,8 +6,14 @@ const siteMetadata = {
 	siteUrl: 'https://ahmetalmaz.com',
 	bmcUrl: 'https://buymeacoffee.com/music47ell',
 	locale: 'en-US',
-	avatar: '/images/others/black-square.png',
-	altAvatar: '/images/others/doomface.gif',
+	avatar: '/images/emblems/black-square.png',
+	altAvatar: '/images/emblems/doomface.gif',
+	themeEmblems: {
+		sage: '/images/emblems/star.svg',
+		scarlet: '/images/emblems/crescent_star.svg',
+		dracula: '/images/emblems/Dracula.svg',
+		mocha: '/images/emblems/Catppuccin.webp',
+	},
 	// Homepage copy. Edit freely, the layout adapts to the text length.
 	hero: {
 		eyebrow: 'Hello — I’m Ahmet.',
