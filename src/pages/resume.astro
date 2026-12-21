@@ -140,41 +140,23 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 		}
 
 		{
-			references.length > 0 && (
+			skills.length > 0 && (
 				<section class="section-rule mt-12 pt-8">
-					<h2 class="eyebrow">References</h2>
-					<ul class="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-						{references.map((item) => (
-							<li>
-								<a
-									href={item.website.url}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="flex flex-col no-underline transition-colors hover:text-primary-soft"
-								>
-									<span class="text-base text-bone">{item.name}</span>
-									<span class="mt-0.5 text-sm text-ash">{item.position}</span>
-								</a>
-							</li>
+					<h2 class="eyebrow">Skills</h2>
+					<dl class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+						{skills.map((group) => (
+							<div>
+								<dt class="font-mono text-[0.625rem] tracking-[0.12em] text-ash uppercase">
+									{group.name}
+								</dt>
+								<dd class="mt-3 flex flex-wrap gap-1.5">
+									{group.keywords.map((keyword) => (
+										<span class="pill">{keyword}</span>
+									))}
+								</dd>
+							</div>
 						))}
-					</ul>
-				</section>
-			)
-		}
-
-		{
-			volunteer.length > 0 && (
-				<section class="section-rule mt-12 pt-8 print:break-before-page">
-					<h2 class="eyebrow">Volunteering</h2>
-					{volunteer.map((item) => (
-						<div class="mt-6">
-							<h3 class="text-lg leading-snug text-bone">{item.organization}</h3>
-							<p class="mt-0.5 font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase">
-								{item.location} · {item.period}
-							</p>
-							<div class="resume-body mt-3" set:html={item.description} />
-						</div>
-					))}
+					</dl>
 				</section>
 			)
 		}
@@ -198,46 +180,6 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 							</li>
 						))}
 					</ul>
-				</section>
-			)
-		}
-
-		{
-			languages.length > 0 && (
-				<section class="section-rule mt-12 pt-8">
-					<h2 class="eyebrow">Languages</h2>
-					<ul class="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-						{languages.map((item) => (
-							<li class="flex items-baseline justify-between gap-3 border-b border-steel pb-2 text-sm">
-								<span class="text-bone">{item.language}</span>
-								<span class="font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase">
-									{item.fluency}
-								</span>
-							</li>
-						))}
-					</ul>
-				</section>
-			)
-		}
-
-		{
-			skills.length > 0 && (
-				<section class="section-rule mt-12 pt-8">
-					<h2 class="eyebrow">Skills</h2>
-					<dl class="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-						{skills.map((group) => (
-							<div>
-								<dt class="font-mono text-[0.625rem] tracking-[0.12em] text-ash uppercase">
-									{group.name}
-								</dt>
-								<dd class="mt-3 flex flex-wrap gap-1.5">
-									{group.keywords.map((keyword) => (
-										<span class="pill">{keyword}</span>
-									))}
-								</dd>
-							</div>
-						))}
-					</dl>
 				</section>
 			)
 		}
@@ -270,6 +212,24 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 		}
 
 		{
+			languages.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Languages</h2>
+					<ul class="mt-6 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+						{languages.map((item) => (
+							<li class="flex items-baseline justify-between gap-3 border-b border-steel pb-2 text-sm">
+								<span class="text-bone">{item.language}</span>
+								<span class="font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase">
+									{item.fluency}
+								</span>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{
 			publications.length > 0 && (
 				<section class="section-rule mt-12 pt-8">
 					<h2 class="eyebrow">Publications</h2>
@@ -286,6 +246,46 @@ const resumePdf = '/ahmetalmaz-resume.pdf'
 									<span class="shrink-0 font-mono text-[0.6875rem] tracking-[0.08em] text-ash uppercase">
 										{item.date}
 									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		{
+			volunteer.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">Volunteering</h2>
+					{volunteer.map((item) => (
+						<div class="mt-6">
+							<h3 class="text-lg leading-snug text-bone">{item.organization}</h3>
+							<p class="mt-0.5 font-mono text-[0.625rem] tracking-[0.08em] text-ash uppercase">
+								{item.location} · {item.period}
+							</p>
+							<div class="resume-body mt-3" set:html={item.description} />
+						</div>
+					))}
+				</section>
+			)
+		}
+
+		{
+			references.length > 0 && (
+				<section class="section-rule mt-12 pt-8">
+					<h2 class="eyebrow">References</h2>
+					<ul class="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+						{references.map((item) => (
+							<li>
+								<a
+									href={item.website.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="flex flex-col no-underline transition-colors hover:text-primary-soft"
+								>
+									<span class="text-base text-bone">{item.name}</span>
+									<span class="mt-0.5 text-sm text-ash">{item.position}</span>
 								</a>
 							</li>
 						))}
